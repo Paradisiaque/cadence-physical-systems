@@ -1,0 +1,21 @@
+{
+  "frames": 180,
+  "stationary_placements": 3,
+  "median_cm": [
+    16.34021,
+    35.39519,
+    17.93814
+  ],
+  "distinct_distances_by_placement": [
+    11,
+    6,
+    2
+  ],
+  "qualified_navigation_frames": 180,
+  "median_navigation_ms": 2.9075,
+  "same_position_checks_with_seen_range": 54,
+  "recorded_fresh_near": 60,
+  "threshold_cm": 25.8677,
+  "threshold_same_position_correct": 60,
+  "threshold_fresh_near": 60
+}

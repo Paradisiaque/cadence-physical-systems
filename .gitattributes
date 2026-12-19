@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# Preserve the original recorder's CRLF bytes for the published checksums.
+experiments/**/raw/*.csv -text diff whitespace=cr-at-eol

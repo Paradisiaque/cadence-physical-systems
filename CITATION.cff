@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please credit this repository, the experiment ID and the commit used. Cite Cadence separately."
+title: Cadence in Physical Systems
+authors:
+  - name: Paradisiaque
+    website: https://github.com/Paradisiaque
+repository-code: https://github.com/Paradisiaque/cadence-physical-systems
+license: GPL-3.0-only
+type: software
+date-released: "2026-12-19"

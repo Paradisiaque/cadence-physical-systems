@@ -1,0 +1,38 @@
+name: Replication or new measurement
+description: Share a physical trial, an analysis discrepancy or a negative result.
+title: "[Measurement] "
+body:
+  - type: markdown
+    attributes:
+      value: This is public. Review any linked recordings for private information first.
+  - type: input
+    id: source
+    attributes:
+      label: Experiment ID and commit, or new research question
+      placeholder: "001 · XRP distance"
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Hardware and software
+      description: Include firmware, host, Cadence version, seed and whether hardware or simulation was used.
+    validations:
+      required: true
+  - type: textarea
+    id: procedure
+    attributes:
+      label: Procedure and comparison
+      description: Describe the measurements, independent trials, training split and baseline.
+  - type: textarea
+    id: results
+    attributes:
+      label: Observations and limitations
+      description: Include failures, missing readings, sample counts, uncertainty and differences from the published result.
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Public data link, attribution and license
+      description: Optional. Link a reviewed dataset or pull request and specify the credit line.

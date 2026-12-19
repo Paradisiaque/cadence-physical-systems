@@ -1,0 +1,28 @@
+{
+  "labels_by_recording": {
+    "usb-20261219-153354.csv": "Near",
+    "target-20261219-153640.csv": "Far"
+  },
+  "median_cm": [
+    16.34021,
+    35.39519
+  ],
+  "train": "First 30 frames of each recording. Range only.",
+  "lessons": 70,
+  "evaluation": "Last 30 frames of each recording. Same two setups, correlated frames.",
+  "frames": 60,
+  "before_correct": 30,
+  "after_correct": 60,
+  "qualified": true,
+  "confusion_actual_rows_predicted_columns": [
+    [
+      30,
+      0
+    ],
+    [
+      0,
+      30
+    ]
+  ],
+  "limitation": "Two distance clusters only. A threshold also separates them. No independent navigation trial."
+}

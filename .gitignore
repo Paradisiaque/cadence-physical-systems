@@ -1,0 +1,16 @@
+# Local runs and generated artifacts are private by default.
+data/
+outputs/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.env
+.env.*
+*.npz
+*.log
+*.lock
+.DS_Store
+.vscode/
+.idea/

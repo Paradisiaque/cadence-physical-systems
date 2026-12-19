@@ -1,0 +1,44 @@
+{
+  "id": "001-xrp-distance",
+  "recorded_date": "2026-12-19",
+  "system": "XRP v1, SparkFun XRP Controller RP2350",
+  "firmware": "MicroPython 1.25.0-preview",
+  "xrplib": "2.0.0",
+  "transport": "USB-C serial",
+  "host": "macOS arm64, Python 3.12.16",
+  "cadence_net": "0.110.1",
+  "numpy": "2.5.5",
+  "backend": "cpu",
+  "seed": 12,
+  "motor_power": false,
+  "data_license": "CC-BY-4.0",
+  "runs": [
+    {
+      "file": "usb-20261219-153354.csv",
+      "sha256": "4e34c379c05d66bcf62ee5275ba279685166affc91bab821d371a8ad723545cc",
+      "placement": "initial",
+      "approx_target_cm": null,
+      "class": "Near",
+      "rows": 60,
+      "training_rows_from_start": 30
+    },
+    {
+      "file": "target-20261219-153640.csv",
+      "sha256": "a393613e598d058ad89833c1eae0c4a315138b282339a2a9aed3151a152b10a5",
+      "placement": "farther",
+      "approx_target_cm": 40,
+      "class": "Far",
+      "rows": 60,
+      "training_rows_from_start": 30
+    },
+    {
+      "file": "target-20261219-153818.csv",
+      "sha256": "2db51917f268668f2b5d27fbcb75774a3b7362a3047af50e4290dcb4c6192b52",
+      "placement": "fresh",
+      "approx_target_cm": 18,
+      "class": "Near",
+      "rows": 60,
+      "training_rows_from_start": 0
+    }
+  ]
+}
