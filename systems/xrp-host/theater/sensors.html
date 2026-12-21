@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cadence · Sensor stream</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="sensor.css">
+</head>
+<body>
+<header>
+  <a id="brand" href="http://127.0.0.1:8792/brain#xrp" title="Return to the XRP brain"><img src="mark.svg" alt="" width="29"><b>Cadence</b><span> / </span>XRP</a>
+  <h1 id="streamTitle">Sensor stream</h1>
+  <div id="layouts" class="switch" role="group" aria-label="Viewer layout" hidden>
+    <button data-layout="brain" aria-pressed="false">Brain</button>
+    <button data-layout="split" aria-pressed="true">Split</button>
+    <button data-layout="map" aria-pressed="false">Map</button>
+  </div>
+  <div class="tools">
+    <div class="switch" aria-label="Learning mode"><button id="learn" aria-pressed="true" title="Learn from each new outcome">Learn</button><button id="test" aria-pressed="false" title="Score with learned weights held fixed">Test</button></div>
+    <button id="pause" class="outline" aria-label="Pause sampling"><svg viewBox="0 0 20 20"><path id="toggle" d="M7 4v12M13 4v12"/></svg><span>Pause</span></button>
+    <a href="data.csv" class="outline" title="Download the latest 100,000 samples" aria-label="Download data CSV"><svg viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 13v3h14v-3"/></svg><span>CSV</span></a>
+    <button id="help" title="How to run the experiment" aria-label="How to run the experiment"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M7.6 7a2.5 2.5 0 1 1 3.7 2.2Q10 10 10 11m0 2.5v.1"/></svg></button>
+  </div>
+</header>
+<main>
+ <section id="stage" aria-label="XRP brain">
+  <div id="scene"></div>
+  <div id="scenehead">
+    <div id="connection" role="status" class="idle"><i></i><span id="status">Connecting</span></div>
+    <div class="switch" id="layers"><button data-layer="activity" aria-pressed="true">Activity</button><button data-layer="changes" aria-pressed="false">Weight changes</button><button data-layer="chassis" aria-pressed="false">Robot</button></div>
+  </div>
+  <div id="legend"><span>Sensor input</span><span>Memory</span><span>Output</span></div>
+  <div id="error" role="status" hidden></div>
+  <div id="scenebase">
+    <div><div class="title">XRP<span> / </span>Cadence</div><div id="sceneinfo">281 neurons · 8,368 synapses</div></div>
+    <div class="tools">
+     <button id="orbit" class="outline" aria-pressed="false"><svg viewBox="0 0 20 20"><ellipse cx="10" cy="10" rx="9" ry="4.5" transform="rotate(-27 10 10)"/><circle cx="10" cy="10" r="1.1"/></svg>Orbit</button>
+     <button id="reset" class="outline" title="Reset camera" aria-label="Reset camera"><svg viewBox="0 0 20 20"><path d="M3 7V3h4m6 0h4v4m0 6v4h-4m-6 0H3v-4"/><circle cx="10" cy="10" r="2.5"/></svg></button>
+    </div>
+  </div>
+ </section>
+ <section id="sonar" aria-labelledby="mapTitle" hidden>
+   <div class="spread">
+     <div><h2 id="mapTitle">Sonar map</h2><span id="scanState" role="status">Waiting</span></div>
+     <div class="tools">
+       <button class="outline" id="saveScan" aria-label="Download current scan as JSON" title="Download current scan as JSON" disabled>
+         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v3h14v-3"/></svg>JSON
+       </button>
+       <button class="outline" id="resetScan" title="Clear the scan and set a new starting bearing" disabled>
+         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4v5h5M3.4 8a7 7 0 1 1 1 6"/></svg>Reset scan
+       </button>
+     </div>
+   </div>
+   <div id="polar">
+     <canvas id="mapCanvas" role="img" aria-label="Sonar echoes relative to the starting direction"></canvas>
+     <div id="echoTip" hidden></div>
+   </div>
+   <div id="scanStats">
+     <div>Bearing<b id="bearing">—</b></div>
+     <div>Front echo<b id="frontEcho">—</b></div>
+     <div title="Directions with a stored echo, out of 120 possible directions">Measured<b id="coverage">0 / 120</b></div>
+   </div>
+   <div class="foot" id="mapCaption">
+     <div id="mapStatus">Waiting for the first scan.</div>
+     <div>Blank areas are unknown. <button id="mapHelp">How to scan</button></div>
+   </div>
+ </section>
+ <section id="readings">
+   <div class="sensor">
+     <div class="spread"><h2 id="sensorTitle">Live sensors</h2><div id="hz">— Hz</div></div>
+     <div id="range"><strong id="cm">—</strong> cm <span id="band">—</span></div>
+     <div class="meter"><i id="pointer"></i></div>
+     <div id="labels"><span>0</span><span>25</span><span>35</span><span>60+ cm</span></div>
+     <div class="lines">
+       <div><div class="spread">Left line <b id="left">—</b></div><canvas id="leftline"></canvas></div>
+       <div><div class="spread">Right line <b id="right">—</b></div><canvas id="rightline"></canvas></div>
+     </div>
+   </div>
+   <aside id="preview" hidden>
+     <div><span>Action preview</span><small>Wheel and arm outputs disabled</small></div>
+     <strong id="proposal">Wait</strong>
+   </aside>
+   <div id="forecast">
+     <div class="spread"><h2>Next reading</h2><span id="result">Waiting</span></div>
+     <div class="bands"><div>Near<small>&lt; 25 cm</small></div><div>Middle<small>25 to &lt; 35</small></div><div>Far<small>≥ 35 cm</small></div></div>
+     <div class="spread"><span>Settle time</span><b id="settle">—</b></div>
+     <div class="spread"><span>Weight updates</span><b id="updates">—</b></div>
+     <div class="spread"><span>Synapses changed last</span><b id="edges">—</b></div>
+   </div>
+ </section>
+ <section id="timeline">
+   <div class="spread"><h2>Distance <span> / cm</span></h2><div id="symbols"><span>Sonar</span><span>Miss</span><span>Weight update</span></div></div>
+   <div class="chart"><canvas id="distance" aria-label="Measured distance over time with marks for missed predictions and weight updates"></canvas><div id="tip" hidden></div></div>
+   <div class="spread foot"><span id="hint">Keep motor power off. Move a flat target between 19, 30 and 44 cm.</span><span id="span"></span></div>
+ </section>
+ <section id="scores">
+  <div class="spread"><h2>Accuracy</h2><div class="switch"><button id="all" aria-pressed="true">All</button><button id="transitions" aria-pressed="false">Band changes</button></div></div>
+  <div id="bars">
+    <div id="predicted">Cadence <div><i></i></div><b>—</b></div>
+    <div id="frozen">Frozen copy <div><i></i></div><b>—</b></div>
+    <div id="repeat">Repeat last <div><i></i></div><b>—</b></div>
+  </div>
+  <div class="foot" id="samplecount">Waiting for two fresh readings</div>
+ </section>
+</main>
+<footer><div><svg viewBox="0 0 20 20"><path d="m10 2 6 2v6c0 4-6 8-6 8s-6-4-6-8V4zM7 10l2 2 4-4"/></svg><span id="power">Sensor only</span></div><span id="transportNote"></span><div id="save">Local experiment</div></footer>
+<dialog id="guide">
+ <form method="dialog"><button aria-label="Close">×</button></form>
+ <h2 id="guideTitle">Test continuous learning</h2>
+ <div id="mapGuide" hidden>
+   <p><b>Scan from one spot.</b> Never touch a powered XRP. Use a stable, level support with both wheels raised. Only if safe, slowly rotate the support itself around the robot’s center. Keep clear of the wheels and arm. The XRP must stay fixed on the support.</p>
+   <p>The first direction is <b>0°</b>. The IMU estimates rotation clockwise from that direction and may drift. The front sonar supplies approximate distances. Blue dots mark earlier echoes, and an orange dot marks the current echo. Blank areas are unknown. The XRP cannot track a change of location in this view. Select <b>Reset scan</b> after moving it or when starting over.</p>
+ </div>
+ <p id="legacyGuide">Keep the XRP still, connected over Bluetooth or USB, with motor power <b>off</b>. Move a flat target from 19 to 30 to 44 cm, holding it at each position for about five seconds. Return to 19 cm and repeat. Leave the line sensors over the same patch of floor.</p>
+ <p id="trackingGuide" hidden>With motor power <b>off</b>, keep the XRP still and move a flat target in front of the sonar. Try 9, 11 and 14 cm. The shaded band marks the target range, including both 10 and 12 cm. The action preview shows what the controller proposes. This viewer sends no wheel or arm commands.</p>
+ <p><b>Learn</b> scores the previous prediction against the next sampled distance band. Cadence can change its weights on a surprise. The three forecast neurons sit above the sonar. Only the forecast receives a lesson. The three motor and servo decisions are never sent to the XRP.</p>
+ <p><b>Test</b> holds learned weights fixed. Try the same sequence again. Each switch starts a fresh sequence. The frozen copy uses the same starting network and receives no lessons. Repeat last always predicts the current band. Check <b>Band changes</b> to exclude easy, stationary readings.</p>
+ <p><b>Weight changes</b> highlights the strongest connections from the latest update. Green means an increase in signed weight and orange means a decrease. Activity uses recorded steps from Cadence, stretched for visibility. Drag the robot to rotate it.</p>
+ <p>Distance and both reflectance sensors feed the forecast. <span id="legacyInputs">IMU and encoder data are unavailable in this stream. </span>A gap clears the pending forecast. Learned weights persist on this Mac. The dashboard keeps the latest 100,000 samples for CSV export.</p>
+ <p><b>Pause</b> stops sampling. Closing this tab leaves the local recorder running while its process is open. The existing driving policy stays separate.</p>
+</dialog>
+<script type="module" src="sensor-ui.mjs"></script>
+</body>
+</html>
