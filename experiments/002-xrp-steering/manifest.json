@@ -1,0 +1,137 @@
+{
+  "id": "002-xrp-steering",
+  "creator": "Paradisiaque",
+  "version": "1.0.0",
+  "data_license": "CC-BY-4.0",
+  "software": {
+    "python": "3.12",
+    "cadence_net": "0.110.1",
+    "numpy": "2.5.5",
+    "backend": "cpu"
+  },
+  "units": {
+    "left_right": "Normalized reflectance in [0, 1].",
+    "distance": "Centimeters for sonar, map coordinates and path. Speeds in cm/s.",
+    "angle": "Degrees. Positive yaw is counterclockwise. Positive bearing, goal and steering error are clockwise. Maps start facing +y with +x to the right.",
+    "counts": "Signed left and right encoder increments. Nominal 585 per 6 cm wheel turn.",
+    "slots": "Binary left wheel, right wheel and arm, in that order.",
+    "timing": "Relative milliseconds for physical data. Simulated time is in seconds.",
+    "accuracy": "Fraction correct. Balanced accuracy is the mean of per-class recalls."
+  },
+  "conditions": {
+    "physical": {
+      "platform": "XRP",
+      "transport": "ble",
+      "power": "battery",
+      "session": "One supervised, battery-powered Bluetooth session with one USER start.",
+      "limits": {
+        "effort_limit_pct": 28,
+        "limit_ms": 100,
+        "coast_ms": 160,
+        "max_pulses": 3,
+        "drive_max_ms": 120,
+        "floor": {
+          "left": [
+            0.47581,
+            0.63577
+          ],
+          "right": [
+            0.52196,
+            0.68192
+          ],
+          "cm": [
+            40,
+            100
+          ]
+        }
+      },
+      "forward_cm": [
+        40,
+        49.039
+      ],
+      "forward_max_alignment_deg": 2,
+      "observations": {
+        "preflight": 20,
+        "preview": 5,
+        "survey": 5,
+        "total": 30
+      },
+      "timing": "limit_ms is the nominal request. drive_max_ms is the separate acceptance limit for the board interval through shutdown."
+    },
+    "steering": {
+      "inputs": 46,
+      "senses": {
+        "floor": [
+          0,
+          16
+        ],
+        "sonar": [
+          16,
+          30
+        ],
+        "goal": [
+          30,
+          46
+        ]
+      },
+      "modules": [
+        32,
+        24
+      ],
+      "observers": [
+        8
+      ],
+      "slots": [
+        2,
+        2,
+        2
+      ],
+      "neurons": 278,
+      "synapses": 8176,
+      "seed": 12,
+      "updates": 100
+    },
+    "grid_shuffle_seed": 187,
+    "simulation": {
+      "seed": 12,
+      "room_cm": {
+        "left": -44.0,
+        "right": 44.0,
+        "back": -45.0,
+        "front": 82.0
+      },
+      "axle_cm": 15.5,
+      "clearance_cm": 35.0,
+      "targets_deg": [
+        -40.0,
+        40.0,
+        0.0
+      ],
+      "missing_echo_zero_based_step": 8
+    }
+  },
+  "provenance": {
+    "physical": "Sanitized Bluetooth preview, preflight and survey records. Five preview observations each have three hypothetical cues. The 20 preflight rows retain sensors only. Two turn decisions have board responses. The host withheld forward before a third vote.",
+    "redactions": "Removed identifiers, absolute timestamps, board ticks, absolute IMU yaw and unrelated hashes. Preview and preflight each use their own relative origin. Survey readings continue preflight.",
+    "checkpoint_sha256": "439eab63a8e7e29ae2609c61571222df9df9da6aecfd7512cabb1bdb414b98b1",
+    "replay": "The digest identifies the recorded steering checkpoint. The public replay refits synthetic lessons and checks behavior. It cannot authenticate the original recording or establish checkpoint identity.",
+    "maps": "SurveyMap uses nominal wheel geometry, no slip and a sonar origin at the estimated axle midpoint. No external pose measurements were made.",
+    "simulation": "The steering grid, room, fault injection and companion trajectories are synthetic. The range companion starts from two measured floor examples embedded in companion_replay.py."
+  },
+  "verification": {
+    "float_rel_tol": 1e-07,
+    "float_abs_tol": 1e-09
+  },
+  "sha256": {
+    "raw/preflight.csv": "d91ef3f8dec9605c3a0b9512c5dc4666bc4045f0170985c43aaaf2920b044496",
+    "raw/ble-preview.csv": "50bf819e5d08b3141ea4bbb956bd3562680e7429975651a3905a000bd0e102c2",
+    "raw/turns.json": "e4b0549372421a0af5a7007ca6e6edf008f958023f19cf89c40d5ed858801033",
+    "simulation/lessons.json": "b86005e6de5c8e7586e8ef202a635407700faf8f56d296086c02ae223c8aa7f3",
+    "simulation/results.json": "47fc56ed29daffdc71266ef837eb6aa30b53424162358afa1c869135b7fcff69",
+    "simulation/course.json": "56fe5f2dbb91386d9e44e7c4eacfe42dd95d802df5995b4221ae8d1eb5aafbc8",
+    "simulation/missed-echo.json": "fdd016a3fa27d4a89218b63fd619c586b370c409d101b10b6d32cff24b908ddf",
+    "summary.json": "44def4a7ccf8a7d7b5d906114ae8beb3ddd1ff73883cb9692b90fe42e2bf6f25",
+    "simulation/course-map.svg": "f4c191e6d696fcd9c4026ad9bfc3b08115bbdc5f95c00be8b38f23a1d5bd86bf",
+    "physical-map.svg": "cd90ecc59391b7ab051f2d72224a3f4ae6a1faeb408ad168765f60dfb2942f6f"
+  }
+}

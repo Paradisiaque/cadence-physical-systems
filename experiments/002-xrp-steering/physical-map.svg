@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="780" viewBox="0 0 1100 780">
+<title>XRP sonar survey · Bluetooth XRP · measured echoes, estimated path</title>
+<desc>Estimated route and sonar returns. The initial direction is up. Blank space is unknown.</desc>
+<style>
+text {font-family:Inter,Helvetica,Arial,sans-serif; fill:#19333a; font-size:17px}
+.title {font-size:36px; font-weight:700} .label {font-size:13px; letter-spacing:1.8px; font-weight:700; fill:#49646b}
+.note {font-size:15px; fill:#49646b} .value {font-size:21px; font-weight:600}
+</style>
+<rect width="1100" height="780" fill="#f8faf9"/>
+<text x="40" y="49" class="label">XRP  /  SONAR</text>
+<text x="40" y="92" class="title">Survey map</text>
+<text x="1060" y="49" text-anchor="end" class="label">SOURCE</text>
+<text x="1060" y="87" text-anchor="end" class="value">Bluetooth XRP · measured echoes, estimated path</text>
+<rect x="40" y="120" width="708" height="576" fill="#edf2f2"/>
+<g stroke="#dbe5e5">
+<path d="M66.00 120v576"/>
+<path d="M149.09 120v576"/>
+<path d="M232.19 120v576"/>
+<path d="M315.29 120v576"/>
+<path d="M398.38 120v576"/>
+<path d="M481.48 120v576"/>
+<path d="M564.58 120v576"/>
+<path d="M647.67 120v576"/>
+<path d="M730.77 120v576"/>
+<path d="M40 153.42h708"/>
+<path d="M40 236.52h708"/>
+<path d="M40 319.62h708"/>
+<path d="M40 402.71h708"/>
+<path d="M40 485.81h708"/>
+<path d="M40 568.90h708"/>
+<path d="M40 652.00h708"/>
+</g><g fill="#2069ac" opacity=".85">
+<circle cx="398.38" cy="182.55" r="3.8"/>
+<circle cx="398.36" cy="182.41" r="3.8"/>
+<circle cx="387.95" cy="179.24" r="3.8"/>
+<circle cx="387.93" cy="179.52" r="3.8"/>
+<circle cx="400.07" cy="164.00" r="3.8"/>
+</g>
+<polyline points="398.38,652.00 398.36,649.86 398.34,647.58" fill="none" stroke="#00796c" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="398.38" cy="652.00" r="7" fill="white" stroke="#00796c" stroke-width="3"/>
+<g transform="translate(398.34 647.58) rotate(0.205)">
+  <circle r="20" fill="#fff" fill-opacity=".72"/>
+  <path d="M0 -19 L12 12 L0 7 L-12 12 Z" fill="#db581f" stroke="white" stroke-width="2"/>
+</g>
+<path d="M40 729v9h83.10v-9" stroke="#19333a" fill="none" stroke-width="2"/>
+<text x="138.10" y="742">10 cm</text>
+<text x="748" y="742" class="note" text-anchor="end">Up is the initial direction</text>
+<text x="790" y="145" class="label">ESTIMATED POSE</text>
+<text x="790" y="192">X</text><text x="1060" y="192" text-anchor="end" class="value">-0.0 cm</text>
+<text x="790" y="236">Y</text><text x="1060" y="236" text-anchor="end" class="value">0.5 cm</text>
+<text x="790" y="280">Bearing</text><text x="1060" y="280" text-anchor="end" class="value">0.2°</text>
+<text x="790" y="311" class="note">Clockwise from the start</text>
+<path d="M790 342h270 M790 571h270" stroke="#cbd9d9"/>
+<text x="790" y="383" class="label">MAP KEY</text>
+<circle cx="803" cy="423" r="6" fill="white" stroke="#00796c" stroke-width="3"/>
+<text x="830" y="429">Start</text>
+<path d="M791 461h24" stroke="#00796c" stroke-width="4"/>
+<text x="830" y="467">Estimated route</text>
+<path d="M803 488l8 18-8-3-8 3Z" fill="#db581f"/>
+<text x="830" y="505">Latest pose</text>
+<circle cx="803" cy="537" r="4" fill="#2069ac"/>
+<text x="830" y="543">Sonar returns (5)</text>
+<text x="790" y="614" class="value">Blank space is unknown</text>
+<text x="790" y="647" class="note">Wheel slip, gyro drift and sensor</text>
+<text x="790" y="670" class="note">offset can shift these estimates.</text>
+</svg>

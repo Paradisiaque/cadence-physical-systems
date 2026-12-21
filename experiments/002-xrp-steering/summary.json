@@ -1,0 +1,469 @@
+{
+  "steering_network": {
+    "inputs": 46,
+    "senses": {
+      "floor": [
+        0,
+        16
+      ],
+      "sonar": [
+        16,
+        30
+      ],
+      "goal": [
+        30,
+        46
+      ]
+    },
+    "modules": [
+      32,
+      24
+    ],
+    "observers": [
+      8
+    ],
+    "slots": [
+      2,
+      2,
+      2
+    ],
+    "neurons": 278,
+    "synapses": 8176,
+    "seed": 12,
+    "updates": 100
+  },
+  "simulation": {
+    "training_rows": 28,
+    "study": {
+      "total": 650,
+      "correct": 650,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "qualified": 650,
+      "confusion": {
+        "left": {
+          "left": 150,
+          "right": 0,
+          "forward": 0,
+          "stop": 0,
+          "unqualified": 0
+        },
+        "right": {
+          "left": 0,
+          "right": 150,
+          "forward": 0,
+          "stop": 0,
+          "unqualified": 0
+        },
+        "forward": {
+          "left": 0,
+          "right": 0,
+          "forward": 90,
+          "stop": 0,
+          "unqualified": 0
+        },
+        "stop": {
+          "left": 0,
+          "right": 0,
+          "forward": 0,
+          "stop": 260,
+          "unqualified": 0
+        }
+      },
+      "shuffle_seed": 187,
+      "baselines": {
+        "constant": {
+          "choice": "stop",
+          "correct": 260,
+          "accuracy": 0.4,
+          "balanced_accuracy": 0.25
+        },
+        "label_rule": {
+          "correct": 650,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "description": "This rule generates the labels. Stop at or below 35 cm. Otherwise turn left at -5 degrees or less, right at +5 degrees or more, else go forward."
+        }
+      },
+      "held_out": "Five synthetic floor pairs are absent from training. Some ranges and angles overlap training. The grid tests agreement with the label rule only.",
+      "ambiguous": "The grid excludes 35 < cm < 40 and 2 < abs(error_deg) < 5. Behavior in those intervals is unscored."
+    },
+    "course": {
+      "steps": 55,
+      "actions": {
+        "left": 16,
+        "forward": 22,
+        "right": 16,
+        "stop": 1
+      },
+      "qualified": 55,
+      "distance_cm": 51.24823708240579,
+      "echoes": 55,
+      "min_cm": 35.62515917440447,
+      "pose_error_cm": 0.0024000467220951314,
+      "stop_reason": "model_stop"
+    },
+    "missed_echo": {
+      "steps": 9,
+      "actions": {
+        "left": 8,
+        "stop": 1
+      },
+      "qualified": 8,
+      "distance_cm": 5.413205803108567,
+      "echoes": 8,
+      "min_cm": 74.61220023538058,
+      "pose_error_cm": 0.0027676189747169217,
+      "stop_reason": "missing_or_invalid_echo"
+    },
+    "companions": {
+      "simulated": true,
+      "stripe": {
+        "neurons": 83,
+        "directed_synapses": 1536,
+        "frames": 73,
+        "simulated_seconds": 18.25,
+        "actions": {
+          "forward": 37,
+          "right": 15,
+          "left": 15,
+          "signal": 6
+        },
+        "max_horizontal_offset_cm": 1.5615,
+        "final_sonar_cm": 20.1016,
+        "signal_held_six_frames": true
+      },
+      "five_actions": {
+        "source": "Synthetic demonstration replay",
+        "neurons": 278,
+        "directed_synapses": 8176,
+        "slots": [
+          2,
+          2,
+          2
+        ],
+        "lessons": 100,
+        "results": [
+          {
+            "expected": "stop",
+            "choice": "stop",
+            "slots": [
+              0,
+              0,
+              0
+            ],
+            "qualified": true,
+            "reason": "",
+            "steps": 64,
+            "residual": 6.0846047225560085e-05,
+            "tolerance": 0.0003
+          },
+          {
+            "expected": "forward",
+            "choice": "forward",
+            "slots": [
+              1,
+              1,
+              0
+            ],
+            "qualified": true,
+            "reason": "",
+            "steps": 96,
+            "residual": 9.137564483152616e-05,
+            "tolerance": 0.0003
+          },
+          {
+            "expected": "left",
+            "choice": "left",
+            "slots": [
+              0,
+              1,
+              0
+            ],
+            "qualified": true,
+            "reason": "",
+            "steps": 64,
+            "residual": 1.5458565340686903e-05,
+            "tolerance": 0.0003
+          },
+          {
+            "expected": "right",
+            "choice": "right",
+            "slots": [
+              1,
+              0,
+              0
+            ],
+            "qualified": true,
+            "reason": "",
+            "steps": 96,
+            "residual": 5.879275855869004e-05,
+            "tolerance": 0.0003
+          },
+          {
+            "expected": "signal",
+            "choice": "signal",
+            "slots": [
+              0,
+              0,
+              1
+            ],
+            "qualified": true,
+            "reason": "",
+            "steps": 160,
+            "residual": 0.00013772355090407168,
+            "tolerance": 0.0003
+          }
+        ],
+        "matched": 5
+      },
+      "range": [
+        {
+          "simulated": true,
+          "sample_seconds": 0.2,
+          "speed_cm_s": 1.8,
+          "lag_seconds": 0.22,
+          "frames": 86,
+          "updates": 20,
+          "scored": 83,
+          "correct": 63,
+          "headings": [
+            {
+              "heading_deg": 0,
+              "frames": 25,
+              "status": "held",
+              "start_cm": 18.0,
+              "final_cm": 11.52,
+              "overshoot_cm": 0.0
+            },
+            {
+              "heading_deg": 90,
+              "frames": 38,
+              "status": "held",
+              "start_cm": 21.0,
+              "final_cm": 11.28,
+              "overshoot_cm": 0.0
+            },
+            {
+              "heading_deg": 180,
+              "frames": 23,
+              "status": "held",
+              "start_cm": 16.0,
+              "final_cm": 11.32,
+              "overshoot_cm": 0.0
+            }
+          ],
+          "repeat_correct": 80,
+          "band_changes": 3,
+          "correct_on_changes": 0
+        },
+        {
+          "simulated": true,
+          "sample_seconds": 0.2,
+          "speed_cm_s": 10.0,
+          "lag_seconds": 0.22,
+          "frames": 8,
+          "updates": 3,
+          "scored": 7,
+          "correct": 4,
+          "headings": [
+            {
+              "heading_deg": 0,
+              "frames": 8,
+              "status": "below 10 cm",
+              "start_cm": 18.0,
+              "final_cm": 8.0,
+              "overshoot_cm": 2.0
+            }
+          ],
+          "repeat_correct": 5,
+          "band_changes": 2,
+          "correct_on_changes": 0
+        }
+      ]
+    }
+  },
+  "physical": {
+    "checkpoint_sha256": "439eab63a8e7e29ae2609c61571222df9df9da6aecfd7512cabb1bdb414b98b1",
+    "transport": "ble",
+    "context": {
+      "session": "One supervised, battery-powered Bluetooth session with one USER start.",
+      "operator_observation": "Both turns looked very small. The motor sounds were easier to notice than the motion of the chassis.",
+      "independent_angle_or_distance_measurement": false
+    },
+    "units": {
+      "preflight_and_turns": "Time in board milliseconds, counterclockwise yaw in degrees and left/right counts relative to the first preflight observation.",
+      "preview": "Host milliseconds and counterclockwise yaw in degrees relative to the first preview. Three hypothetical cues share each observation.",
+      "goals": "Clockwise degrees from the initial survey heading. A positive error requests a clockwise change.",
+      "sensors": "Left and right are normalized reflectance. Front range and map positions are in centimeters.",
+      "turns": "Signed encoder counts and yaw_delta in degrees cover the before-to-after interval including coast. drive_ms is board elapsed time through motor shutdown."
+    },
+    "observations": {
+      "preflight": 20,
+      "preview": 5,
+      "survey": 5,
+      "total": 30
+    },
+    "limits": {
+      "effort_limit_pct": 28,
+      "limit_ms": 100,
+      "coast_ms": 160,
+      "max_pulses": 3,
+      "drive_max_ms": 120,
+      "floor": {
+        "left": [
+          0.47581,
+          0.63577
+        ],
+        "right": [
+          0.52196,
+          0.68192
+        ],
+        "cm": [
+          40,
+          100
+        ]
+      }
+    },
+    "preflight": {
+      "frames": 20,
+      "recomputed_checks": 40,
+      "logged_votes": 0,
+      "elapsed_ms": 2340,
+      "range_cm": [
+        56.46048,
+        56.51203
+      ]
+    },
+    "preview": {
+      "frames": 5,
+      "votes": 15,
+      "matched": 15,
+      "dispatched": 0,
+      "goals_deg": [
+        -10,
+        10,
+        0
+      ],
+      "choices": [
+        "left",
+        "right",
+        "forward"
+      ]
+    },
+    "moves": [
+      {
+        "choice": "left",
+        "slots": [
+          0,
+          1,
+          0
+        ],
+        "qualified": true,
+        "residual": 2.6698852091833203e-05,
+        "steps": 32,
+        "tolerance": 0.0003,
+        "settle_ms": 5.457,
+        "goal_deg": -10.0,
+        "error_deg": -10.0,
+        "counts": [
+          0,
+          16
+        ],
+        "yaw_delta": 1.2646999999999995,
+        "drive_ms": 101,
+        "outcome": "Returned",
+        "reason": "pulse",
+        "matched": true
+      },
+      {
+        "choice": "right",
+        "slots": [
+          1,
+          0,
+          0
+        ],
+        "qualified": true,
+        "residual": 1.026822210370426e-06,
+        "steps": 64,
+        "tolerance": 0.0003,
+        "settle_ms": 8.384,
+        "goal_deg": 10.0,
+        "error_deg": 11.266890000000002,
+        "counts": [
+          17,
+          0
+        ],
+        "yaw_delta": -1.47438,
+        "drive_ms": 102,
+        "outcome": "Returned",
+        "reason": "pulse",
+        "matched": true
+      }
+    ],
+    "forward": {
+      "withheld": true,
+      "cm": 58.19588,
+      "range_cm": [
+        40,
+        49.039
+      ],
+      "in_range": false,
+      "alignment_deg": 0.2047,
+      "max_alignment_deg": 2,
+      "aligned": true,
+      "reason": "Forward withheld. Range or alignment outside calibration.",
+      "requested_vote": false,
+      "dispatched": false
+    },
+    "summary": {
+      "archived_votes": 17,
+      "matched": 17,
+      "returned_turns": 2,
+      "final_bearing_deg": 0.20470000000000255,
+      "forward_dispatched": false
+    },
+    "map": {
+      "x": -0.005399932274871851,
+      "y": 0.5316137166737789,
+      "bearing": 0.20470000000000255,
+      "path": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.00285465692150616,
+          0.2577506643489041
+        ],
+        [
+          -0.005399932274871851,
+          0.5316137166737789
+        ]
+      ],
+      "points": [
+        [
+          0.0,
+          56.49485
+        ],
+        [
+          -0.0021600429686096604,
+          56.51202995871866
+        ],
+        [
+          -1.255352002308719,
+          56.89338286414162
+        ],
+        [
+          -1.2573484965594932,
+          56.85897024326531
+        ],
+        [
+          0.20251540450500624,
+          58.72712230786261
+        ]
+      ],
+      "source": "Bluetooth XRP · measured echoes, estimated path"
+    }
+  }
+}
