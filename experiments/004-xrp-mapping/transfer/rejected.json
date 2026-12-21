@@ -1,0 +1,63 @@
+{
+  "test_seeds": [
+    800,
+    801,
+    802,
+    803,
+    804,
+    805,
+    806,
+    807,
+    808,
+    809,
+    810,
+    811
+  ],
+  "decisions": 144,
+  "turns": 78,
+  "holds": 66,
+  "directions": {
+    "right": 45,
+    "left": 33
+  },
+  "yaw_correct": 78,
+  "cue_rule_correct": 78,
+  "cold_still_correct": 0,
+  "grid_correct": 640,
+  "grid_total": 650,
+  "passed": false,
+  "training_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123
+  ],
+  "demonstrations": 288,
+  "yaw_lessons": 158,
+  "steering_updates": 124,
+  "simulated": true,
+  "files": {
+    "steering.npz": "37e37d440feefe14c8e735a9f61c9bf3b7407d95816e7059a9d42fc23917cd16",
+    "yaw.npz": "eca544735c202d65edfb2da69ad30927930ba35369318513a8666484acd89e2e"
+  }
+}
