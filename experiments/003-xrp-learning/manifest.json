@@ -1,0 +1,73 @@
+{
+  "id": "003-xrp-learning",
+  "creator": "Paradisiaque",
+  "version": "1.0.0",
+  "data_license": "CC-BY-4.0",
+  "date": "2026-12-21",
+  "independent_windows": 1,
+  "platform": "SparkFun XRP RP2350 v1, XRPLib 2.0.0, battery power, enrolled BLE, macOS host",
+  "software": {
+    "cadence_net": "0.110.1",
+    "backend": "cpu",
+    "numpy": "2.5.5",
+    "python": "3.12"
+  },
+  "transport": "Bluetooth LE only during the study. No reconnection or command replay.",
+  "policy": {
+    "seed": 12,
+    "reference": "002-xrp-steering",
+    "steering_frozen": true,
+    "turn_threshold_deg": 0.25,
+    "range_gap_ms": 650,
+    "relative_band_edges_cm": [
+      -2,
+      -1
+    ]
+  },
+  "limits": {
+    "supervised": true,
+    "stop_switch": true,
+    "local_start": "USER",
+    "seconds": 300,
+    "fan_deg": 12,
+    "direction": "one positive wheel only",
+    "range_cm": [
+      50,
+      100
+    ],
+    "first_decision_s": 10,
+    "decision_interval_s": 25,
+    "max_turns": 12,
+    "max_abs_encoder_sum": 360,
+    "count_reserve": 64,
+    "min_pulse_spacing_ms": 23000,
+    "nominal_ms": 100,
+    "accepted_max_ms": 120,
+    "coast_ms": 160,
+    "effort_percent": 28
+  },
+  "units": {
+    "time": "relative ms unless stamp_us, which is in microseconds",
+    "yaw": "degrees counterclockwise, from the device IMU",
+    "bearing": "degrees clockwise from initial pose",
+    "range": "centimeters along sonar beam",
+    "floor": "normalized reflectance",
+    "counts": "left and right signed encoder counts. 585 per nominal 6 cm wheel revolution"
+  },
+  "provenance": "Two setup interruptions and one supervised recording. Host timestamps and board ticks are relative. Device identifiers, absolute times, private paths, connection configuration and checkpoint files are excluded.",
+  "sha256": {
+    "raw/dispatch.json": "b64ab66f7534e0f5556f87632e3ad6e7be3411b186369931bddf24d808aacd65",
+    "raw/feedback.json": "e923f4ee0b92c0093ee219274070965876ccedae7984d15acf0971a5502c6a4f",
+    "raw/holds.json": "5f6651ae158ca1585410fdbf73610d408267992e3ab703c5a46ebe818aa2e0ef",
+    "raw/incomplete.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "raw/interrupted-preflight.json": "bbd33d4bd5a7c893ecae850f26349087668f67e1ea407753a538c6d7243ae55a",
+    "raw/preflight.json": "7c0fd9a339351e7992748178ef76016474743a75885984148db931e32a19e45e",
+    "raw/rejected-start.json": "7126d48da11a4bc62dc05441b6ccdcb9a00e22600079307646037440aef6e4df",
+    "raw/screening.json": "7c0fd9a339351e7992748178ef76016474743a75885984148db931e32a19e45e",
+    "raw/session.json": "62e254760e1030cba8e939294235ff726563601c073363d473d9a2952dfef19f",
+    "raw/timeline.jsonl": "a3a79407f0d453c1514a9499d71ee6ffc9bba3b01aa2068e7054e164f04806b2",
+    "summary.json": "a75ff1dbdfe63a532895b73fa74d5a3eccaf672e0e1292b2cf5f17a1f3130953",
+    "map.svg": "2d39ffdd5172b6ead3e555ff1e9b554363a71035d72e832012ba42bde1a99a70",
+    "replay.html": "b1627cd2fb8134382c92028f1589f39e4c13fe53624785536afea5ce2c6cae43"
+  }
+}
