@@ -1,0 +1,5 @@
+# Preserve the blank continuation lines in the original PyPI license metadata.
+cadence-net/PKG-INFO whitespace=-blank-at-eol
+cadence-net/src/cadence/generic.py whitespace=-blank-at-eof
+cadence-net/src/cadence/longterm.py whitespace=-blank-at-eof
+cadence-net/src/cadence/modules/place.npz binary
