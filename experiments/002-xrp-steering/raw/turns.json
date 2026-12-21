@@ -1,0 +1,163 @@
+{
+  "checkpoint_sha256": "439eab63a8e7e29ae2609c61571222df9df9da6aecfd7512cabb1bdb414b98b1",
+  "profile": "floor",
+  "wheel_ports": {
+    "left": 3,
+    "right": 2
+  },
+  "transport": "ble",
+  "surface": "wood-tile-original",
+  "effort_limit_pct": 28,
+  "limit_ms": 100,
+  "coast_ms": 160,
+  "max_pulses": 3,
+  "training": false,
+  "stand": false,
+  "approved": "steering survey",
+  "context": {
+    "session": "One supervised, battery-powered Bluetooth session with one USER start.",
+    "operator_observation": "Both turns looked very small. The motor sounds were easier to notice than the motion of the chassis.",
+    "independent_angle_or_distance_measurement": false
+  },
+  "reference": {
+    "preflight_and_turns": "Time in board milliseconds, counterclockwise yaw in degrees and left/right counts relative to the first preflight observation.",
+    "preview": "Host milliseconds and counterclockwise yaw in degrees relative to the first preview. Three hypothetical cues share each observation.",
+    "goals": "Clockwise degrees from the initial survey heading. A positive error requests a clockwise change.",
+    "sensors": "Left and right are normalized reflectance. Front range and map positions are in centimeters.",
+    "turns": "Signed encoder counts and yaw_delta in degrees cover the before-to-after interval including coast. drive_ms is board elapsed time through motor shutdown."
+  },
+  "moves": [
+    {
+      "phase": 0,
+      "reading": {
+        "elapsed_ms": 16117,
+        "left": 0.5113525,
+        "right": 0.5550537,
+        "cm": 56.49485,
+        "powered": true,
+        "button": false,
+        "yaw_deg": 0.19658,
+        "counts": [
+          0,
+          0
+        ]
+      },
+      "goal_deg": -10.0,
+      "error_deg": -10.0,
+      "decision": {
+        "choice": "left",
+        "slots": [
+          0,
+          1,
+          0
+        ],
+        "qualified": true,
+        "residual": 2.6698852091833203e-05,
+        "steps": 32,
+        "tolerance": 0.0003,
+        "settle_ms": 5.457
+      },
+      "before": {
+        "elapsed_ms": 16263,
+        "left": 0.5111084,
+        "right": 0.5550537,
+        "cm": 56.51203,
+        "powered": true,
+        "button": false,
+        "yaw_deg": 0.19877,
+        "counts": [
+          0,
+          0
+        ]
+      },
+      "after": {
+        "elapsed_ms": 16538,
+        "left": 0.5098877,
+        "right": 0.5618896,
+        "cm": 56.64948,
+        "powered": true,
+        "button": false,
+        "yaw_deg": 1.46347,
+        "counts": [
+          0,
+          16
+        ]
+      },
+      "counts": [
+        0,
+        16
+      ],
+      "drive_ms": 101,
+      "yaw_delta": 1.2646999999999995,
+      "reason": "pulse",
+      "outcome": "Returned"
+    },
+    {
+      "phase": 1,
+      "reading": {
+        "elapsed_ms": 16538,
+        "left": 0.5098877,
+        "right": 0.5618896,
+        "cm": 56.64948,
+        "powered": true,
+        "button": false,
+        "yaw_deg": 1.46347,
+        "counts": [
+          0,
+          16
+        ]
+      },
+      "goal_deg": 10.0,
+      "error_deg": 11.266890000000002,
+      "decision": {
+        "choice": "right",
+        "slots": [
+          1,
+          0,
+          0
+        ],
+        "qualified": true,
+        "residual": 1.026822210370426e-06,
+        "steps": 64,
+        "tolerance": 0.0003,
+        "settle_ms": 8.384
+      },
+      "before": {
+        "elapsed_ms": 16682,
+        "left": 0.5101318,
+        "right": 0.5614014,
+        "cm": 56.61512,
+        "powered": true,
+        "button": false,
+        "yaw_deg": 1.46626,
+        "counts": [
+          0,
+          16
+        ]
+      },
+      "after": {
+        "elapsed_ms": 16956,
+        "left": 0.5084229,
+        "right": 0.5587158,
+        "cm": 58.19588,
+        "powered": true,
+        "button": false,
+        "yaw_deg": -0.00812,
+        "counts": [
+          17,
+          16
+        ]
+      },
+      "counts": [
+        17,
+        0
+      ],
+      "drive_ms": 102,
+      "yaw_delta": -1.47438,
+      "reason": "pulse",
+      "outcome": "Returned"
+    }
+  ],
+  "hold": "Forward withheld. Range or alignment outside calibration.",
+  "outcome": "Survey finished"
+}
