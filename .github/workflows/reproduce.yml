@@ -9,6 +9,10 @@ permissions:
 
 jobs:
   replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [sensors, navigation, spatial, host]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -22,56 +26,38 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verify raw logs and chart
+        if: matrix.suite == 'sensors'
         run: |
           python inspect_data.py
           python experiments/001-xrp-distance/plot.py
           git diff --exit-code -- experiments/
       - name: Install pinned packages
         run: python -m pip install ./vendor/cadence-net -r requirements.txt ./systems/xrp-host
-      - name: Refit and replay on CPU
-        run: python reproduce.py
-      - name: Run archive and simulated sensor tests
-        run: python -m unittest discover -s tests -v
-      - name: Verify experiment 002 recordings, refit and simulated courses
-        run: python -B experiments/002-xrp-steering/reproduce_steering.py
-      - name: Test experiment 002 and check that the published data stayed unchanged
+      - name: Replay sensing, steering and online lessons
+        if: matrix.suite == 'sensors'
         run: |
-          python -B -m unittest discover -s experiments/002-xrp-steering -v
-          git diff --exit-code -- experiments/002-xrp-steering/
-      - name: Reconstruct experiment 003 decisions and online lessons
+          python -B follow.py 001
+          python -B follow.py 002
+          python -B follow.py 003
+      - name: Replay mapping, navigation and autonomous control
+        if: matrix.suite == 'navigation'
         run: |
-          python -B experiments/003-xrp-learning/reproduce_study.py
-          python -B -m unittest discover -s experiments/003-xrp-learning -v
-          git diff --exit-code -- experiments/003-xrp-learning/
-      - name: Verify experiment 004 simulation transfer and physical sonar survey
-        run: |
-          python -B experiments/004-xrp-mapping/reproduce_mapping.py
-          python -B -m unittest discover -s experiments/004-xrp-mapping -v
-          git diff --exit-code -- experiments/004-xrp-mapping/
-      - name: Replay experiment 005 navigation and check the offline viewer
-        run: |
+          python -B follow.py 004
+          python -B follow.py 005
+          python -B follow.py 006
           folder=experiments/005-xrp-navigation
-          python -B "$folder/navigate.py"
-          python -B -m unittest discover -s "$folder" -v
           test -s "$folder/index.html"
           test -s "$folder/vendor/LICENSE"
           for script in viewer.js room.js xrp-model.js vendor/{three.module.min,BufferGeometryUtils,RoundedBoxGeometry}.js; do
             node --input-type=module --check < "$folder/$script"
           done
-          git diff --exit-code -- "$folder"
-      - name: Replay experiment 006 with and without reward-driven actor updates
-        run: |
-          folder=experiments/006-xrp-autonomy
-          python -B "$folder/reproduce.py"
-          python -B "$folder/compare.py"
-          python -B -m unittest discover -s "$folder" -v
-          git diff --exit-code -- "$folder"
-      - name: Verify Cadence source and spatial nursery
-        run: |
-          python -B vendor/verify.py --installed
-          python -B follow.py 007
-          git diff --exit-code -- experiments/007-xrp-spatial/
+      - name: Verify the spatial nursery and memory controls
+        if: matrix.suite == 'spatial'
+        run: python -B follow.py 007
       - name: Check XRP host with simulated devices
+        if: matrix.suite == 'host'
         run: |
           python -B -m cadence_xrp demo
           python -B -m unittest discover -s systems/xrp-host -q
+      - name: Check that published inputs and results stayed unchanged
+        run: git diff --exit-code -- experiments/ media/
