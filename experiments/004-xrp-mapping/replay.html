@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>004 · XRP sonar mapping | Cadence in Physical Systems</title>
+<style>
+:root{color-scheme:dark;--bg:#08131c;--panel:#10202d;--text:#f2f8ff;--dim:#aec1d1;--line:#284050;--teal:#65e5ce;--gold:#ffc47e}
+*{box-sizing:border-box}body{margin:auto;padding:32px 5%;max-width:1320px;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.row,.stats,.legend,.bar{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+header,.row,.stats{justify-content:space-between}header{color:var(--teal);text-transform:uppercase;letter-spacing:.15em;font-weight:700;font-size:12px}
+h1,h2,p{margin:0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2;letter-spacing:-.045em;margin:18px 0 8px}
+h2{font-size:20px;letter-spacing:-.02em}p,small,.legend,.stats,th{color:var(--dim)}
+section{padding:clamp(14px,2vw,26px);margin:20px 0;background:var(--panel);border:1px solid var(--line);border-radius:15px}
+.stats{font-size:13px;margin:19px 0 10px}.stats b{display:block;font-size:24px;font-weight:540;color:var(--text);line-height:1.3}
+.legend,small{font-size:13px}.teal,time{color:var(--teal)}.gold{color:var(--gold)}
+canvas{display:block;width:100%;height:245px;cursor:crosshair;margin:12px 0}
+button,select{font:inherit;font-size:14px;color:var(--text);background:transparent;border:1px solid #506779;border-radius:7px;padding:6px 13px;cursor:pointer}
+button:hover,select:hover,button[aria-current=true],#play{color:var(--bg);background:var(--teal);border-color:var(--teal)}
+#play{min-width:78px;font-weight:600}input{accent-color:var(--teal);flex:1;min-width:100px}time{font-weight:600}
+#events{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}#detail{display:block;border-left:3px solid var(--gold);padding:5px 13px;margin-top:14px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;margin:12px 0;white-space:nowrap}
+th,td{border-bottom:1px solid var(--line);padding:12px 10px;font-weight:500}th:first-child{text-align:left;padding-left:0}
+td:nth-child(2){color:var(--teal)}td small{display:inline-block;min-width:57px}
+h2+p,p+p{margin-top:9px}footer{padding-bottom:22px}
+@media(max-width:670px){body{padding:20px 4%}.stats{display:grid;grid-template-columns:1fr 1fr}.stats b{font-size:19px}.bar{gap:9px}.bar input{order:4;flex-basis:100%}.legend{gap:9px}}
+</style></head><body>
+<header><span>Cadence / Physical systems</span><span>004 · Bluetooth survey · Offline replay</span></header>
+<h1>Why did the XRP hold nine turns?</h1>
+<p>A 60-second floor survey recorded 175 regular sonar polls and 3 small turns. At 9 other decisions, six recent echoes spanned more than 3 cm. The host withheld those turns.</p>
+<section>
+<div class="row"><h2>Sonar over time</h2><div class="legend"><span class="teal">● Nearer</span><span class="gold">● Farther</span><span>L / R Turn</span><span>H Hold</span><span>– – Band edges</span></div></div>
+<div class="stats"><div>Front range<b id="range"></b></div><div>Relative yaw<b id="yaw"></b></div><div>Next range class<b id="next"></b></div><div>Range updates so far<b id="updates"></b></div><div>Weights changed this poll<b id="changed"></b></div></div>
+<canvas id="chart" role="img" aria-label="Sonar distance in centimetres against elapsed time, with turn and hold markers"></canvas>
+<div class="bar"><button id="play">Play</button><select aria-label="Replay speed" id="speed"><option value="1">1×</option><option value="4" selected>4×</option><option value="12">12×</option></select>
+<input type="range" id="slider" aria-label="Elapsed milliseconds" min="0" value="0" step="1">
+<time id="clock"></time></div>
+<small>Scrub the timeline or choose a marker below. Readings stay at the last measured sample between polls.</small>
+</section>
+<section><h2>Turn feedback</h2><p>Choose a decision to inspect the measured turn or the readings that prevented one.</p><div id="events"></div><output id="detail"></output></section>
+<section>
+<div class="row"><h2>Echoes by bearing</h2>
+<select id="mode" aria-label="Bearing estimate"><option value="raw">All IMU yaw changes</option><option value="gated">Only yaw during encoder motion</option></select></div>
+<p>Each dot represents a regular poll. Positive bearings turn clockwise from the starting heading. The white ring follows the timeline. Choose a dot to jump to a reading.</p>
+<canvas id="angles" role="img" aria-label="All regular sonar polls by bearing in degrees and distance in centimeters"></canvas>
+<p>Including the two extra readings per turn, the sensor returned <strong class="teal">131 nearer echoes</strong> (56.32–56.80 cm) and <strong class="gold">50 farther echoes</strong> (91.31–91.94 cm). The wheels ran for 307 ms in total. Estimated axle travel was 0.79 cm.</p>
+<p>Using only yaw during measured wheel motion can suppress drift and miss actual movement. Echoes from both ranges appear at similar headings. These readings cannot identify objects or establish a safe route.</p>
+</section>
+<section><div class="row"><h2>Prediction scores</h2><small>Full recording · correct / scored</small></div>
+<div class="scroll"><table><thead><tr><th>Target</th><th>Online</th><th>Frozen</th><th>Repeat</th><th>Cue rule</th></tr></thead><tbody><tr><th>Next range</th><td>173/174 <small>99.4%</small></td><td>0/174 <small>0.0%</small></td><td>174/174 <small>100.0%</small></td><td>n/a</td></tr><tr><th>Band changes only</th><td>—</td><td>—</td><td>—</td><td>n/a</td></tr><tr><th>Yaw direction</th><td>3/3 <small>100.0%</small></td><td>3/3 <small>100.0%</small></td><td>1/2 <small>50.0%</small></td><td>3/3 <small>100.0%</small></td></tr></tbody></table></div>
+<p>The regular readings switched between the two distance groups 54 times. The forecast uses different thresholds, so every poll fell in its highest class. Repeating the previous class scored perfectly.</p>
+<p>The range predictor changed weights on <b>1</b> observations. The yaw predictor accepted <b>3</b> lessons and changed weights on <b>3</b> of them. An update counts once even when many weights change.</p>
+</section>
+<footer><h2>How to read the evidence</h2>
+<p id="bands"></p>
+<p>Predictions precede the measured outcome. The online and frozen yaw predictors both began with simulation training. Only the online copy learned from measured turns. Steering remained fixed. Repeat uses the last observed class and skips cases with no prior class. The cue rule predicts left at or below −5°, right at or above +5°, and still otherwise. Measured yaw uses the opposite sign convention. A change of +0.25° or more is left, −0.25° or less is right, and smaller changes are still.</p>
+<p>Turn markers use the decision sample. The detail view pairs it with the later outcome. Holds have no pulse or yaw lesson. The timeline uses regular polls, with immediate pre- and post-turn readings shown separately.</p>
+<p>One short run with repeated readings cannot establish better driving or transfer to another room. Unchanged bands can favor repeat. Sonar varies with reflections and angle, and wheel slip can affect movement. The number of altered weights alone says little about accuracy.</p></footer>
+<script>
+const [samples,events]=[[[0.028,56.47766,-0.4169262,0,0,1,0,0.0],[329.804,56.51203,-0.4271541,2,1,1,3616,0.0],[660.052,56.47766,-0.4362344,2,1,1,0,0.0],[1049.493,56.49485,-0.439168,2,1,1,0,0.0],[1379.733,56.51203,-0.4464159,2,1,1,0,0.0],[1710.133,56.49485,-0.4540609,2,1,1,0,0.0],[2040.107,56.47766,-0.4607854,2,1,1,0,0.0],[2399.264,56.49485,-0.4667478,2,1,1,0,0.0],[2759.072,56.51203,-0.4758769,2,1,1,0,0.0],[3089.953,56.49485,-0.4847587,2,1,1,0,0.0],[3419.936,56.47766,-0.4910575,2,1,1,0,0.0],[3749.988,56.47766,-0.499039,2,1,1,0,0.0],[4080.07,56.49485,-0.5080301,2,1,1,0,0.0],[4409.992,56.49485,-0.5120625,2,1,1,0,0.0],[4740.439,56.47766,-0.5153327,2,1,1,0,0.0],[5069.245,56.46048,-0.521295,2,1,1,0,0.0],[5670.237,56.64948,-1.73591,2,1,1,0,1.2071283],[5999.751,56.64948,-1.738844,2,1,1,0,1.2071283],[6329.562,56.64948,-1.741441,2,1,1,0,1.2071283],[6660.036,56.6323,-1.74581,2,1,1,0,1.2071283],[6989.598,56.61512,-1.748407,2,1,1,0,1.2071283],[7319.894,56.61512,-1.757061,2,1,1,0,1.2071283],[7680.341,56.61512,-1.760421,2,1,1,0,1.2071283],[8009.161,56.6323,-1.767531,2,1,1,0,1.2071283],[8340.099,56.6323,-1.774839,2,1,1,0,1.2071283],[8669.995,56.64948,-1.779208,2,1,1,0,1.2071283],[8999.885,56.6323,-1.78517,2,1,1,0,1.2071283],[9330.107,56.59794,-1.792142,2,1,1,0,1.2071283],[9659.768,56.64948,-1.799451,2,1,1,0,1.2071283],[10289.805,56.34021,-0.4776241,2,1,1,0,-0.11684990000000006],[10620.018,56.78694,-0.4843486,2,1,1,0,-0.11684990000000006],[11069.881,56.78694,-0.4908057,2,1,1,0,-0.11684990000000006],[11399.937,56.76976,-0.4975504,2,1,1,0,-0.11684990000000006],[11729.9,56.75257,-0.5011569,2,1,1,0,-0.11684990000000006],[12059.585,56.76976,-0.5084654,2,1,1,0,-0.11684990000000006],[12419.747,56.76976,-0.5138439,2,1,1,0,-0.11684990000000006],[12749.789,56.32302,-0.5216269,2,1,1,0,-0.11684990000000006],[13079.942,56.76976,-0.5255702,2,1,1,0,-0.11684990000000006],[13410.171,56.76976,-0.5348978,2,1,1,0,-0.11684990000000006],[13771.4,56.75257,-0.5447892,2,1,1,0,-0.11684990000000006],[14130.114,91.85567,-0.5520085,2,1,1,0,-0.11684990000000006],[14459.765,56.78694,-0.5615634,2,1,1,0,-0.11684990000000006],[14790.094,56.76976,-0.5685353,2,1,1,0,-0.11684990000000006],[15119.676,56.76976,-0.5752599,2,1,1,0,-0.11684990000000006],[15479.965,56.76976,-0.583578,2,1,1,0,-0.11684990000000006],[15809.745,56.75257,-0.5910245,2,1,1,0,-0.11684990000000006],[16170.01,91.9244,-0.6008267,2,1,1,0,-0.11684990000000006],[16529.896,56.75257,-0.6078878,2,1,1,0,-0.11684990000000006],[16859.867,91.85567,-0.6112069,2,1,1,0,-0.11684990000000006],[17189.561,91.94158,-0.6171693,2,1,1,0,-0.11684990000000006],[17547.846,56.78694,-0.6238938,2,1,1,0,-0.11684990000000006],[17879.711,56.75257,-0.6326865,2,1,1,0,-0.11684990000000006],[18209.545,56.76976,-0.6414303,2,1,1,0,-0.11684990000000006],[18539.944,56.75257,-0.6507579,2,1,1,0,-0.11684990000000006],[18870.493,56.76976,-0.6581555,2,1,1,0,-0.11684990000000006],[19200.066,91.78694,-0.6626826,2,1,1,0,-0.11684990000000006],[19530.111,56.75257,-0.6714263,2,1,1,0,-0.11684990000000006],[19860.127,56.76976,-0.6797444,2,1,1,0,-0.11684990000000006],[20190.027,56.78694,-0.6854594,2,1,1,0,-0.11684990000000006],[20520.134,56.75257,-0.693441,2,1,1,0,-0.11684990000000006],[20850.095,56.78694,-0.6994925,2,1,1,0,-0.11684990000000006],[21180.175,91.85567,-0.7064645,2,1,1,0,-0.11684990000000006],[21510.411,56.76976,-0.7124269,2,1,1,0,-0.11684990000000006],[21868.89,56.76976,-0.7198245,2,1,1,0,-0.11684990000000006],[22199.937,56.76976,-0.727271,2,1,1,0,-0.11684990000000006],[22529.575,56.75257,-0.7352526,2,1,1,0,-0.11684990000000006],[22859.972,91.85567,-0.7442437,2,1,1,0,-0.11684990000000006],[23218.01,91.85567,-0.7502952,2,1,1,0,-0.11684990000000006],[23549.646,91.46048,-0.7537034,2,1,1,0,-0.11684990000000006],[23880.419,56.76976,-0.7637041,2,1,1,0,-0.11684990000000006],[24210.234,56.76976,-0.7717748,2,1,1,0,-0.11684990000000006],[24540.2,56.76976,-0.7787468,2,1,1,0,-0.11684990000000006],[24869.974,56.78694,-0.7880744,2,1,1,0,-0.11684990000000006],[25199.833,91.75258,-0.7946725,2,1,1,0,-0.11684990000000006],[25530.176,56.76976,-0.8030798,2,1,1,0,-0.11684990000000006],[25860.361,56.76976,-0.8086164,2,1,1,0,-0.11684990000000006],[26190.167,56.76976,-0.8173602,2,1,1,0,-0.11684990000000006],[26519.857,91.78694,-0.8239957,2,1,1,0,-0.11684990000000006],[26850.11,91.83849,-0.8309676,2,1,1,0,-0.11684990000000006],[27179.776,56.75257,-0.8383653,2,1,1,0,-0.11684990000000006],[27509.858,91.8213,-0.8453372,2,1,1,0,-0.11684990000000006],[27869.857,56.76976,-0.8558125,2,1,1,0,-0.11684990000000006],[28200.281,91.8213,-0.8624479,2,1,1,0,-0.11684990000000006],[28560.042,56.76976,-0.8699836,2,1,1,0,-0.11684990000000006],[28890.217,56.76976,-0.8742634,2,1,1,0,-0.11684990000000006],[29219.684,56.76976,-0.8832544,2,1,1,0,-0.11684990000000006],[29550.082,56.75257,-0.8899791,2,1,1,0,-0.11684990000000006],[29880.053,56.75257,-0.8956049,2,1,1,0,-0.11684990000000006],[30209.988,56.76976,-0.8986277,2,1,1,0,-0.11684990000000006],[30540.233,91.83849,-0.9075296,2,1,1,0,-0.11684990000000006],[30870.187,56.76976,-0.9142543,2,1,1,0,-0.11684990000000006],[31229.904,56.76976,-0.9236711,2,1,1,0,-0.11684990000000006],[31559.946,56.75257,-0.9287619,2,1,1,0,-0.11684990000000006],[31890.103,91.47766,-0.9384261,2,1,1,0,-0.11684990000000006],[32219.673,91.47766,-0.9450615,2,1,1,0,-0.11684990000000006],[32550.179,56.75257,-0.9538053,2,1,1,0,-0.11684990000000006],[32880.108,91.76976,-0.9590946,2,1,1,0,-0.11684990000000006],[33210.043,56.76976,-0.9664031,2,1,1,0,-0.11684990000000006],[33540.318,56.75257,-0.9748103,2,1,1,0,-0.11684990000000006],[33899.709,56.75257,-0.9775455,2,1,1,0,-0.11684990000000006],[34229.982,56.78694,-0.9831713,2,1,1,0,-0.11684990000000006],[34559.972,56.32302,-0.9892228,2,1,1,0,-0.11684990000000006],[34890.26,56.32302,-0.9965313,2,1,1,0,-0.11684990000000006],[35220.07,91.90722,-1.000474,2,1,1,0,-0.11684990000000006],[35550.044,56.34021,-1.008209,2,1,1,0,-0.11684990000000006],[35880.56,56.34021,-1.01619,2,1,1,0,-0.11684990000000006],[36210.277,56.76976,-1.021479,2,1,1,0,-0.11684990000000006],[36541.516,56.76976,-1.031569,2,1,1,0,-0.11684990000000006],[36869.928,56.75257,-1.04157,2,1,1,0,-0.11684990000000006],[37202.849,56.34021,-1.050225,2,1,1,0,-0.11684990000000006],[37529.998,56.76976,-1.057959,2,1,1,0,-0.11684990000000006],[37859.808,56.34021,-1.067286,2,1,1,0,-0.11684990000000006],[38190.307,56.32302,-1.070893,2,1,1,0,-0.11684990000000006],[38521.313,56.34021,-1.080983,2,1,1,0,-0.11684990000000006],[38850.327,56.35739,-1.085599,2,1,1,0,-0.11684990000000006],[39240.354,56.35739,-1.09474,2,1,1,0,-0.11684990000000006],[39570.067,56.35739,-1.106265,2,1,1,0,-0.11684990000000006],[39930.23,56.78694,-1.115593,2,1,1,0,-0.11684990000000006],[40260.172,56.78694,-1.125059,2,1,1,0,-0.11684990000000006],[40590.347,56.76976,-1.13405,2,1,1,0,-0.11684990000000006],[40950.343,56.76976,-1.144525,2,1,1,0,-0.11684990000000006],[41280.394,56.76976,-1.152596,2,1,1,0,-0.11684990000000006],[41879.958,91.30584,1.159891,2,1,1,0,-2.4387529],[42209.961,91.6323,1.151147,2,1,1,0,-2.4387529],[42540.313,56.47766,1.143076,2,1,1,0,-2.4387529],[42870.134,91.61512,1.13754,2,1,1,0,-2.4387529],[43230.285,91.64948,1.124619,2,1,1,0,-2.4387529],[43560.001,91.66666,1.111253,2,1,1,0,-2.4387529],[43949.59,56.47766,1.101788,2,1,1,0,-2.4387529],[44280.085,91.6323,1.094341,2,1,1,0,-2.4387529],[44610.156,91.66666,1.088715,2,1,1,0,-2.4387529],[44940.361,91.64948,1.079388,2,1,1,0,-2.4387529],[45270.355,91.66666,1.068288,2,1,1,0,-2.4387529],[45600.338,91.66666,1.061227,2,1,1,0,-2.4387529],[45929.954,91.66666,1.053582,2,1,1,0,-2.4387529],[46259.845,91.66666,1.045264,2,1,1,0,-2.4387529],[46620.315,56.46048,1.038876,2,1,1,0,-2.4387529],[46980.146,56.46048,1.027728,2,1,1,0,-2.4387529],[47309.763,91.64948,1.018262,2,1,1,0,-2.4387529],[47640.008,91.64948,1.01028,2,1,1,0,-2.4387529],[47970.21,91.6323,0.9988445,2,1,1,0,-2.4387529],[48330.484,91.6323,0.9900518,2,1,1,0,-2.4387529],[48660.472,56.49485,0.9803877,2,1,1,0,-2.4387529],[48990.484,91.68385,0.9724062,2,1,1,0,-2.4387529],[49320.487,91.66666,0.964672,2,1,1,0,-2.4387529],[49650.248,91.71821,0.9546713,2,1,1,0,-2.4387529],[49980.423,56.49485,0.945591,2,1,1,0,-2.4387529],[50310.287,56.49485,0.9318885,2,1,1,0,-2.4387529],[50640.361,91.64948,0.9272722,2,1,1,0,-2.4387529],[50970.129,56.47766,0.9171824,2,1,1,0,-2.4387529],[51299.899,91.70103,0.9085278,2,1,1,0,-2.4387529],[51629.791,56.46048,0.8991109,2,1,1,0,-2.4387529],[51960.166,91.68385,0.8894467,2,1,1,0,-2.4387529],[52290.342,56.46048,0.8801191,2,1,1,0,-2.4387529],[52620.333,56.49485,0.8720484,2,1,1,0,-2.4387529],[52950.315,56.49485,0.8630572,2,1,1,0,-2.4387529],[53280.418,56.47766,0.8557487,2,1,1,0,-2.4387529],[53610.464,56.49485,0.8484776,2,1,1,0,-2.4387529],[53970.145,91.68385,0.8356466,2,1,1,0,-2.4387529],[54300.169,56.47766,0.8273286,2,1,1,0,-2.4387529],[54660.307,56.49485,0.819347,2,1,1,0,-2.4387529],[54990.227,56.47766,0.8108017,2,1,1,0,-2.4387529],[55319.873,91.7354,0.7998806,2,1,1,0,-2.4387529],[55650.244,56.47766,0.7911368,2,1,1,0,-2.4387529],[56009.818,91.68385,0.7820077,2,1,1,0,-2.4387529],[56339.734,91.70103,0.7746992,2,1,1,0,-2.4387529],[56669.818,56.46048,0.7679746,2,1,1,0,-2.4387529],[57000.233,56.49485,0.7569643,2,1,1,0,-2.4387529],[57330.031,56.49485,0.747884,2,1,1,0,-2.4387529],[57660.383,91.70103,0.7405756,2,1,1,0,-2.4387529],[57990.241,56.49485,0.7285557,2,1,1,0,-2.4387529],[58320.173,91.76976,0.7195645,2,1,1,0,-2.4387529],[58681.539,91.70103,0.7094747,2,1,1,0,-2.4387529],[59010.114,91.37457,0.700009,2,1,1,0,-2.4387529],[59339.894,56.49485,0.6929479,2,1,1,0,-2.4387529]],[{"t":5069.245,"action":"right","before":56.49485,"after":56.6323,"yaw":-1.2071283,"counts":[14,0],"drive":102,"forecast":"right","actual":"right","changed":4288},{"t":9659.768,"action":"left","before":56.6323,"after":56.80412,"yaw":1.3239782,"counts":[0,17],"drive":103,"forecast":"left","actual":"left","changed":4288},{"t":14130.114,"action":"hold","reason":"Left withheld \u00b7 6 echoes from 56.32 to 91.86 cm \u00b7 Spread 35.53 cm exceeds 3 cm"},{"t":18539.944,"action":"hold","reason":"Left withheld \u00b7 6 echoes from 56.75 to 91.94 cm \u00b7 Spread 35.19 cm exceeds 3 cm"},{"t":23218.01,"action":"hold","reason":"Left withheld \u00b7 6 echoes from 56.75 to 91.86 cm \u00b7 Spread 35.10 cm exceeds 3 cm"},{"t":27509.858,"action":"hold","reason":"Left withheld \u00b7 6 echoes from 56.75 to 91.84 cm \u00b7 Spread 35.09 cm exceeds 3 cm"},{"t":32219.673,"action":"hold","reason":"Left withheld \u00b7 6 echoes from 56.75 to 91.84 cm \u00b7 Spread 35.09 cm exceeds 3 cm"},{"t":36541.516,"action":"hold","reason":"Left withheld \u00b7 6 echoes from 56.32 to 91.91 cm \u00b7 Spread 35.58 cm exceeds 3 cm"},{"t":41280.394,"action":"left","before":56.76976,"after":91.70103,"yaw":2.321903,"counts":[0,18],"drive":102,"forecast":"left","actual":"left","changed":4288},{"t":45600.338,"action":"hold","reason":"Left withheld \u00b7 6 echoes from 56.48 to 91.67 cm \u00b7 Spread 35.19 cm exceeds 3 cm"},{"t":50310.287,"action":"hold","reason":"Left withheld \u00b7 6 echoes from 56.49 to 91.72 cm \u00b7 Spread 35.22 cm exceeds 3 cm"},{"t":54660.307,"action":"hold","reason":"Left withheld \u00b7 6 echoes from 56.48 to 91.68 cm \u00b7 Spread 35.21 cm exceeds 3 cm"}]]
+const $=id=>document.getElementById(id), chart=$('chart'), ctx=chart.getContext('2d')
+const split=74.05498, end=60000.888, origin=samples[0][1], low=origin-2, high=origin-1
+const bands=['< '+low.toFixed(2)+' cm',low.toFixed(2)+' to < '+high.toFixed(2)+' cm','≥ '+high.toFixed(2)+' cm']
+const time=t=>Math.floor(t/60000)+':'+(Math.floor(t/1000)%60).toString().padStart(2,'0')+'.'+Math.floor(t%1000/100)
+const signed=n=>(n>0?'+':'')+n.toFixed(2)+'°'
+$('bands').textContent='The first echo measured '+origin.toFixed(2)+' cm. The next echo falls into one of three bands ('+bands.join(', ')+'). Only consecutive observations within a segment are scored. The change row isolates cases where the observed band changed.'
+const min=Math.floor(Math.min(low,...samples.map(r=>r[1])))-.5, max=Math.ceil(Math.max(high,...samples.map(r=>r[1])))+.5
+let cursor=0, playing=false, previous=0, active=-2
+$('slider').max=Math.ceil(end)
+function draw(i){
+ const w=chart.clientWidth,h=chart.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1)
+ if(w<90)return
+ if(chart.width!==Math.round(w*dpr)||chart.height!==Math.round(h*dpr)){chart.width=Math.round(w*dpr);chart.height=Math.round(h*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h)
+ const x=t=>48+t/Math.max(end,1)*(w-75),y=v=>h-30-(v-min)/(max-min)*(h-64)
+ function line(a,b,c,d,color){ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke()}
+ ctx.font='12px system-ui';ctx.textAlign='right';ctx.fillStyle='#aec1d1';ctx.fillText('cm',36,17)
+ for(let a=0;a<=4;a++){const v=min+a*(max-min)/4;line(48,y(v),w-27,y(v),'#284050');ctx.fillText(v.toFixed(2),42,y(v)+4)}
+ ctx.textAlign='center'
+ const n=Math.max(1,Math.floor((w-75)/90))
+ for(let a=0;a<=n;a++){const v=a*end/n;ctx.fillText(time(v).slice(0,-2),x(v),h-6)}
+ ctx.setLineDash([4,4]);for(const v of [low,high])line(48,y(v),w-27,y(v),'#839eb0')
+ ctx.setLineDash([])
+ for(const e of events){const a=x(e.t);const held=e.action==='hold';line(a,24,a,h-30,held?'#839eb055':'#ffc47e60');ctx.fillStyle=held?'#aec1d1':'#ffc47e';ctx.fillText(e.action[0].toUpperCase(),a,16)}
+ samples.forEach(([t,v])=>dot(ctx,x(t),y(v),v))
+ line(x(cursor),24,x(cursor),h-30,'#fff')
+ ctx.beginPath();ctx.arc(x(samples[i][0]),y(samples[i][1]),4.5,0,2*Math.PI);ctx.fillStyle='#fff';ctx.fill()
+}
+function dot(c,x,y,v){
+ c.fillStyle=v<split?'#65e5ce':'#ffc47e'
+ c.beginPath();c.arc(x,y,3.2,0,2*Math.PI);c.fill()
+}
+const angles=$('angles'), mode=$('mode')
+let hits=[]
+function scatter(selected){
+ const c=angles.getContext('2d'), w=angles.clientWidth,h=angles.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1)
+ if(w<90)return
+ if(angles.width!==Math.round(w*dpr)||angles.height!==Math.round(h*dpr)){angles.width=Math.round(w*dpr);angles.height=Math.round(h*dpr)}
+ c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h)
+ const x=a=>48+(a+3)*(w-75)/6,y=v=>h-30-(v-50)/50*(h-58)
+ c.font='12px system-ui';c.fillStyle='#aec1d1';c.textAlign='right';c.fillText('cm',36,15)
+ for(let v=50;v<=100;v+=10){
+   c.fillText(v,42,y(v)+4);c.strokeStyle='#284050'
+   c.beginPath();c.moveTo(48,y(v));c.lineTo(w-27,y(v));c.stroke()
+ }
+ c.textAlign='center'
+ for(let a=-3;a<=3;a++){
+   c.fillText(a+'°',x(a),h-6);c.strokeStyle=a?'#284050':'#8294a3'
+   c.beginPath();c.moveTo(x(a),y(50));c.lineTo(x(a),y(100));c.stroke()
+ }
+ hits=samples.map(s=>{
+   const angle=mode.value==='raw'?samples[0][2]-s[2]:s[7]
+   const p=[x(angle),y(s[1])];dot(c,...p,s[1]);return p
+ })
+ c.strokeStyle='#fff';c.lineWidth=2
+ c.beginPath();c.arc(...hits[selected],7,0,Math.PI*2);c.stroke();c.lineWidth=1
+}
+angles.onclick=e=>{
+ const distance=p=>Math.hypot(e.offsetX-p[0],e.offsetY-p[1])
+ const i=hits.reduce((best,p,j)=>distance(p)<distance(hits[best])?j:best,0)
+ if(distance(hits[i])<16){pause();seek(samples[i][0])}
+}
+mode.onchange=()=>seek(cursor)
+function seek(t){
+ cursor=Math.max(0,Math.min(end,t));$('slider').value=cursor
+ const i=Math.max(0,samples.findLastIndex(s=>s[0]<=cursor)), s=samples[i]
+ $('clock').textContent=time(cursor)+' / '+time(end)
+ $('range').textContent=s[1].toFixed(2)+' cm';$('yaw').textContent=signed(s[2]-samples[0][2])
+ $('next').textContent=bands[s[3]];$('updates').textContent=s[4];$('changed').textContent=s[6]
+ const k=events.findLastIndex(e=>e.t<=cursor)
+ if(k!==active){
+   active=k
+   buttons.forEach((b,j)=>b.setAttribute('aria-current',j===k?'true':'false'))
+   const e=events[k]
+   $('detail').textContent=!e?(events.length?'Choose a turn or hold to inspect its outcome.':'No completed turns or holds recorded.'):
+    time(e.t)+' · '+(e.action==='hold'?'Held · '+e.reason:
+    e.action+' for '+e.drive+' ms · Sonar '+e.before.toFixed(2)+' → '+e.after.toFixed(2)+' cm · Encoders L / R '+e.counts.join(' / ')+
+    ' · Yaw '+signed(e.yaw)+' · Predicted '+e.forecast+' · Measured '+e.actual+' · '+e.changed+' yaw weights changed')
+ }
+ draw(i);scatter(i)
+}
+let request
+function pause(){playing=false;cancelAnimationFrame(request);$('play').textContent='Play'}
+function tick(t){
+ if(!playing)return
+ seek(cursor+Math.max(0,t-previous)*Number($('speed').value));previous=t
+ if(cursor>=end)pause();else request=requestAnimationFrame(tick)
+}
+$('play').onclick=()=>{if(playing)return pause();if(cursor>=end)seek(0);playing=true;$('play').textContent='Pause';previous=performance.now();request=requestAnimationFrame(tick)}
+$('slider').oninput=e=>{pause();seek(Number(e.target.value))}
+chart.onclick=e=>{pause();seek((e.offsetX-48)/(chart.clientWidth-75)*end)}
+const buttons=events.map(e=>{
+ const b=document.createElement('button');b.textContent=time(e.t)+' '+e.action
+ b.onclick=()=>{pause();seek(e.t)};$('events').append(b);return b
+})
+window.addEventListener('resize',()=>seek(cursor))
+seek(0)
+</script></body></html>

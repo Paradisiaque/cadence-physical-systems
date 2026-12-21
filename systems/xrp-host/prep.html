@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Wheel test preparation · XRP lab</title>
+<style>
+:root {
+  color-scheme:dark;
+  --bg:#101113;--panel:#17191c;--line:#303337;--muted:#acb2bc;--ink:#f2f3f4;
+  --teal:#75dfcf;--orange:#ff945e;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.wrap{width:min(1060px,calc(100% - 40px));margin:auto}
+.row,.pair,nav,a,button{display:flex;align-items:center;gap:10px}
+.row{justify-content:space-between}
+header{background:#131417;border-bottom:1px solid var(--line)}
+header .wrap{min-height:63px;padding:10px 0}
+header .pair{font-weight:650;letter-spacing:-.035em}
+nav{gap:20px;font-size:.89rem}
+svg{display:block;flex:none}
+.icon{stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px}
+a{text-decoration:none;color:var(--teal);gap:6px;font-weight:550}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+.brain{border:1px solid #35504f;background:#152120;padding:6px 11px;border-radius:8px}
+main{padding:24px 0 18px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.045em;line-height:1.16;font-weight:620}
+h2{font-size:1.1rem;letter-spacing:-.022em}
+h3{font-weight:600;font-size:1.19rem;letter-spacing:-.025em}
+p,.muted{color:var(--muted)}
+.intro{margin:6px 0 17px;font-size:.97rem}
+.bright{color:var(--ink);font-weight:550}
+.good{color:var(--teal)}
+.warn{color:var(--orange)}
+.mono{font: .82rem/1.4 var(--mono)}
+.status{font-size:.86rem;gap:7px;white-space:nowrap}
+.status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+section,article{background:var(--panel);border:1px solid var(--line);border-radius:15px;min-width:0}
+.observation{display:grid;grid-template-columns:1.16fr 1fr;overflow:hidden}
+.range,.decision,article{padding:17px 22px}
+.range{background:radial-gradient(ellipse at 13% 0,#242a2f88,transparent 78%),#171a1d}
+.rangeValue{font-size:2.7rem;line-height:1.12;letter-spacing:-.045em;color:var(--ink);font-weight:580}
+.rangeValue small{font:500 1rem var(--mono);letter-spacing:0;color:var(--muted)}
+.caption{font-size:.88rem;color:var(--muted)}
+.scale{position:relative;margin:34px 4px 0;background:#32363d;height:8px;border-radius:5px}
+.zone{position:absolute;top:0;height:100%;border-radius:4px}
+.zone:before{content:attr(data-label);position:absolute;left:50%;bottom:13px;transform:translateX(-50%);font-weight:550;font-size:.81rem}
+.near{left:16.6667%;width:25%;background:#9d5740;color:var(--orange)}
+.far{left:58.3333%;width:33.3333%;background:#34776f;color:var(--teal)}
+#marker{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:white;box-shadow:0 0 0 3px #17191c,0 0 0 4px #ffffff55;transform:translate(-50%,-50%);transition:left .12s linear}
+.ticks{position:relative;height:23px;color:#9da7b2;font: .75rem var(--mono);margin:9px 4px 0}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.ticks span:first-child{left:0;transform:none}
+.ticks span:last-child{right:0;transform:none}
+.lineSensors{gap:22px;font-size:.85rem;color:var(--muted)}
+.lineSensors b{font:500 .88rem var(--mono);color:var(--ink);margin-left:5px}
+.decision{border-left:1px solid var(--line);display:grid;gap:12px;align-content:space-between}
+.proposal{font-size:1.8rem;line-height:1.15;font-weight:600;letter-spacing:-.035em}
+.gate{padding-top:10px;border-top:1px solid var(--line)}
+#gate{font-size:1.03rem;font-weight:580;line-height:1.35;margin-top:3px;overflow-wrap:anywhere}
+.power{font-size:.91rem;gap:7px}
+.checksTitle{margin:20px 0 4px}
+.instructions{font-size:.93rem;max-width:970px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:13px 0}
+.checks h3{gap:8px}
+.lesson{font-size:.84rem;color:var(--muted)}
+.target{font-size:.94rem;margin:3px 0 14px}
+.segments{display:flex;gap:5px;margin:6px 0 15px}
+.segments i{height:7px;flex:1;background:#34383f;border-radius:3px}
+.segments .filled{background:var(--teal)}
+button{width:100%;min-height:39px;justify-content:center;border:1px solid #75dfcf;border-radius:9px;background:var(--teal);color:#0d2825;font:600 .92rem -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
+button:not(:disabled):hover{background:#96efe3}
+button:disabled{background:#202328;border-color:#373b42;color:#a7aeb9;cursor:default}
+article.passed{border-color:#34625b}
+article.passed button{color:var(--teal);background:#18302b;border-color:#31564f}
+.next{padding:13px 17px;border:1px solid #384549;border-radius:11px;background:#171e20;align-items:flex-start;font-size:.95rem}
+.next .icon{margin-top:2px;color:var(--teal)}
+#hold{color:#d7e5e7}
+#feedback{font-size:.9rem;margin-top:5px}
+#feedback:empty{display:none}
+footer{padding:13px 4px 0;font-size:.85rem;line-height:1.5;color:var(--muted)}
+@media(max-width:740px){
+ .wrap{width:calc(100% - 26px)}
+ header .wrap{min-height:54px}nav{gap:12px}
+ .range,.decision,article{padding:15px}
+ .observation{grid-template-columns:1fr}
+ .decision{border:0;border-top:1px solid var(--line);gap:8px}
+ .proposal{font-size:1.45rem}
+ main{padding-top:17px}.checks{gap:10px}
+ .lineSensors{gap:13px}.rangeValue{font-size:2.15rem}
+ .checksTitle{margin-top:16px}
+}
+@media(max-width:580px){
+ .checks{grid-template-columns:1fr}
+ .brand{display:none}.title{align-items:flex-start;flex-wrap:wrap}
+ nav{font-size:.83rem}.brain{padding:6px 9px}
+ .intro,.instructions{font-size:.89rem}.status{font-size:.79rem}
+ .target{margin-bottom:9px}.segments{margin-bottom:11px}
+ .decision>.row:first-child{flex-wrap:wrap}
+ .lineSensors{flex-wrap:wrap;row-gap:3px}
+}
+@media(max-width:445px){.ticks span:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap row">
+  <div class="pair">
+   <svg width="27" height="29" viewBox="0 0 28 30" aria-hidden="true"><path fill="#ff8048" d="M2 8 14 1l12 7v6l-12 7-6-3.5v8L2 29zm6 3.5 6 3.5 6-3.5L14 8z"/></svg>
+   <span class="brand">Project PAI</span>
+  </div>
+  <nav>
+   <a href="/">Teaching lab</a>
+   <a class="brain" href="http://127.0.0.1:8792/brain" target="_blank" rel="noopener">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="11" ry="6" transform="rotate(-35 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="6" transform="rotate(35 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>Brain view
+   </a>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <div class="row title"><h1 id="trialName">First wheel test</h1><span class="pair status muted" id="connection" role="status">Connecting</span></div>
+ <p id="transportNote" class="caption" role="status"></p>
+ <p class="intro"><strong class="bright">Keep motor power off.</strong> Use a flat target in front of the range sensor. This page can save checks only.</p>
+ <section class="observation" aria-label="Live sensor and model readings">
+  <div class="range">
+   <div class="row"><span class="caption">Distance ahead</span><span id="frame" class="mono muted">No reading</span></div>
+   <div class="rangeValue"><span id="cm">—</span> <small>cm</small></div>
+   <div class="scale" aria-hidden="true">
+    <div class="zone near" data-label="Stop"></div><div class="zone far" data-label="Forward"></div>
+    <div id="marker" hidden></div>
+   </div>
+   <div class="ticks" aria-hidden="true">
+    <span>0</span><span style="left:16.6667%">10</span><span style="left:41.6667%">25</span>
+    <span style="left:58.3333%">35</span><span style="left:91.6667%">55</span><span>60+</span>
+   </div>
+   <div class="pair lineSensors"><span>Left line <b id="left">—</b></span><span>Right line <b id="right">—</b></span></div>
+  </div>
+  <div class="decision">
+   <div class="row">
+    <span class="pair power"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M6.5 5.5a9 9 0 1 0 11 0"/></svg>Motor power <strong id="power">—</strong></span>
+    <span class="mono muted" id="settled">Waiting</span>
+   </div>
+   <div>
+    <div class="row"><span class="caption">Cadence proposal</span><span class="mono muted" id="training"></span></div>
+    <div class="proposal" id="choice">—</div>
+   </div>
+   <div class="gate">
+    <p class="caption">Wheel interlock · raw distance</p>
+    <p class="warn" id="gate">Blocked · waiting for a reading</p>
+   </div>
+  </div>
+ </section>
+ <div class="row checksTitle"><h2>Verify both poses</h2><span id="total" class="mono muted">Waiting for model</span></div>
+ <p class="instructions">Each check needs 10 consecutive matches. Stay within 6 cm of the taught distance and 0.08 of each line reading. A new lesson resets both checks.</p>
+ <div class="checks">
+  <article id="stop-card">
+   <div class="row"><h3 class="pair"><svg class="icon warn" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>Stop</h3><span id="stop-lessons" class="lesson">—</span></div>
+   <p class="target">Place the target <strong class="bright">10–25 cm</strong> away.</p>
+   <div class="row"><span class="caption">Consecutive matches</span><span class="mono" id="stop-count">—</span></div>
+   <div class="segments" id="stop-progress" aria-hidden="true"></div>
+   <button id="stop-save" type="button" disabled>Save Stop check</button>
+  </article>
+  <article id="forward-card">
+   <div class="row"><h3 class="pair"><svg class="icon good" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4M5 11l7-7 7 7"/></svg>Forward</h3><span id="forward-lessons" class="lesson">—</span></div>
+   <p class="target">Place the target <strong class="bright">35–55 cm</strong> away.</p>
+   <div class="row"><span class="caption">Consecutive matches</span><span class="mono" id="forward-count">—</span></div>
+   <div class="segments" id="forward-progress" aria-hidden="true"></div>
+   <button id="forward-save" type="button" disabled>Save Forward check</button>
+  </article>
+ </div>
+ <div class="pair next">
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8m-4-4 4 4-4 4"/></svg>
+  <div><p id="hold">Connecting to the local XRP lab…</p><p role="status" id="feedback"></p></div>
+ </div>
+ <footer>After both checks, the first physical trial is one supervised 100 ms wheel pulse. Secure the chassis with both wheels clear. The separate terminal and a fresh USER button press are required.</footer>
+</main>
+<script>
+'use strict'
+const byId = id => document.getElementById(id)
+const actions = ['stop','forward']
+const names = {stop:'Stop', forward:'Forward', left:'Left', right:'Right', signal:'Signal'}
+const put = (id, value) => {
+  const el=byId(id)
+  if(el.textContent!==String(value)) el.textContent=value
+}
+const tone=(id,style)=>{
+  byId(id).classList.toggle('warn',style==='warn')
+  byId(id).classList.toggle('good',style==='good')
+  byId(id).classList.toggle('muted',style==='muted')
+}
+let state=null, received=0, saving='', failed=false, generation=0, noteTimer
+const age=()=>Number.isFinite(state?.age_ms)&&state.age_ms>=0 ? performance.now()-received+state.age_ms : Infinity
+const fresh=()=>state?.connected===true&&age()<=1500
+const valid=()=>fresh()&&Number.isInteger(state.frame)&&Number.isFinite(state.cm)&&state.cm>=2&&state.cm<=400&&
+    [state.left,state.right].every(v=>Number.isFinite(v)&&v>=0&&v<=1)
+const required=p=>Number.isInteger(p?.needed)&&p.needed>0&&p.needed<=100 ? p.needed : 10
+function canSave(action){
+  if(saving||!valid()||!state.token||state.powered!==false||state.button!==false||state.qualified!==true||state.choice!==action) return false
+  const p=state.prep
+  return p?.passed?.[action]===false&&actions.every(a=>p.learnt?.[a]>0)&&
+    p.needed===required(p)&&Number.isInteger(p.streak?.[action])&&p.streak[action]>=p.needed&&
+    (action==='stop'?state.cm>=10&&state.cm<=25:state.cm>=35&&state.cm<=55)
+}
+function update(){
+  const live=fresh(), ok=valid(), s=live?state:{}, prep=state?.prep
+  const stale=state?.connected&&!live, requiredCount=required(prep)
+  put('trialName',state?.stand?'First wheel test · raised chassis':'First wheel test')
+  const link=s.transport==='ble'?' · Bluetooth':s.transport==='usb'?' · USB':''
+  put('connection',live?(ok?'Live':'Invalid reading')+link:stale?'Stale':'Offline')
+  put('transportNote',stale?'':state?.transport_note||'')
+  tone('connection',ok?'good':'warn')
+  put('frame',live&&Number.isInteger(s.frame)?'#'+s.frame+' · '+Math.round(age())+' ms':'No reading')
+  put('power',typeof s.powered==='boolean'?(s.powered?'On':'Off'):'—')
+  tone('power',s.powered===false?'good':'warn')
+  const cm=Number.isFinite(s.cm)&&s.cm>=2&&s.cm<=400?s.cm:null
+  put('cm',cm===null?'—':cm.toFixed(2))
+  byId('marker').hidden=cm===null
+  if(cm!==null)byId('marker').style.left=Math.min(100,100*cm/60)+'%'
+  for(const side of ['left','right'])put(side,Number.isFinite(s[side])?s[side].toFixed(3):'—')
+  const settled=ok&&s.qualified===true
+  put('settled',settled?'Settled':ok?'Unsettled':'Waiting')
+  tone('settled',settled?'good':'muted')
+  put('choice',settled&&Object.hasOwn(names,s.choice)?names[s.choice]:ok?'No decision':'—')
+  put('training',prep?.learnt&&actions.every(a=>prep.learnt[a]===0)?'No test lessons':'')
+  put('gate',ok&&prep?.gate?prep.gate:'Blocked · no valid live reading')
+  tone('gate',!ok||!prep?.gate||s.cm<35||s.cm>55||s.powered!==false||/blocked/i.test(prep.gate)?'warn':'good')
+  const count=actions.filter(a=>prep?.passed?.[a]===true).length
+  put('total',prep?.checked?'Both checks saved':prep?count+' of 2 saved':'Waiting for model')
+  tone('total',prep?.checked?'good':'muted')
+  for(const action of actions){
+    const saved=prep?.passed?.[action]===true
+    const n=prep?.learnt?.[action]
+    put(action+'-lessons',Number.isInteger(n)?n+' example'+(n===1?'':'s'):'—')
+    const streak=ok&&Number.isInteger(prep?.streak?.[action])?prep.streak[action]:0
+    const report=prep?.results?.[action]
+    const matches=saved?(report?.frames??requiredCount):Math.max(0,Math.min(requiredCount,streak))
+    const target=byId(action+'-card').querySelector('.target')
+    const description=saved&&report ? report.median_cm.toFixed(2)+' cm · '+report.median_ms.toFixed(2)+' ms median settle' :
+      'Place the target '+(action==='stop'?'10–25':'35–55')+' cm away.'
+    if(target.textContent!==description)target.textContent=description
+    byId(action+'-card').classList.toggle('passed',saved)
+    put(action+'-count',matches+' / '+(saved?matches:requiredCount))
+    tone(action+'-count',matches>=requiredCount?'good':'muted')
+    const bar=byId(action+'-progress')
+    if(bar.children.length!==requiredCount)bar.replaceChildren(...Array.from({length:requiredCount},()=>document.createElement('i')))
+    Array.from(bar.children).forEach((segment,i)=>segment.classList.toggle('filled',i<matches))
+    const button=byId(action+'-save')
+    button.disabled=!canSave(action)
+    put(action+'-save',saved?'✓ '+names[action]+' check saved':saving===action?'Saving…':'Save '+names[action]+' check')
+  }
+  let hint=prep?.hold||'Hold a familiar pose steady for '+requiredCount+' consecutive matches.'
+  if(!ok)hint=failed?'Local lab unavailable. Retrying…':stale?'Reading expired. Waiting for a fresh frame.':state?.message||'Waiting for valid sensor readings.'
+  else if(s.powered!==false)hint='Switch motor power off before checking either pose.'
+  else if(s.button)hint='Release the USER button. These checks use only sensor readings.'
+  put('hold',hint)
+}
+async function request(path,options,timeout){
+  const abort=new AbortController()
+  const timer=setTimeout(()=>abort.abort(),timeout)
+  try{
+    const response=await fetch(path,{...options,cache:'no-store',signal:abort.signal})
+    const data=await response.json()
+    if(!response.ok||!data||typeof data!=='object')throw Error(data?.message||'Local lab unavailable.')
+    return data
+  }finally{clearTimeout(timer)}
+}
+async function poll(){
+  const start=performance.now(),epoch=generation
+  if(!saving){
+    try{
+      const result=await request('/prep/state',{},1800)
+      if(epoch===generation){state=result;received=start;failed=false}
+    }catch{
+      if(epoch===generation){state=null;failed=true}
+    }
+  }
+  update()
+  setTimeout(poll,Math.max(30,(document.hidden?1000:200)-(performance.now()-start)))
+}
+function feedback(message,tint){
+  clearTimeout(noteTimer)
+  put('feedback',message)
+  tone('feedback',tint)
+  noteTimer=setTimeout(()=>put('feedback',''),4800)
+}
+for(const action of actions)byId(action+'-save').addEventListener('click',async()=>{
+  if(!canSave(action)){update();return}
+  const {frame,token}=state
+  saving=action
+  generation++
+  update()
+  try{
+    const result=await request('/check',{method:'POST',headers:{'Content-Type':'application/json','X-PAI-Token':token},body:JSON.stringify({action,frame})},5000)
+    feedback(result.message||'Check result unavailable.',result.ok===true?'good':'warn')
+  }catch(e){
+    feedback(e.name==='AbortError'||e instanceof TypeError?'Save unconfirmed. Check the saved status before retrying.':e.message,'warn')
+  }finally{
+    saving=''
+    received=-Infinity
+    update()
+  }
+})
+setInterval(()=>{if(state?.connected&&!fresh())update()},150)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()})
+poll()
+</script>
+</body>
+</html>

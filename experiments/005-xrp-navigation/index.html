@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadence · Autonomous room survey</title>
+<style>
+*{box-sizing:border-box}body{background:#111c23;color:#edf6f7;margin:0;font:14px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;--mint:#7de5ca;--dim:#9ab2be}
+header,footer,.row,.controls,nav{display:flex;align-items:center;gap:12px}
+header{padding:14px 22px;border-bottom:1px solid #30424a}header strong{font-size:19px}header svg{width:24px}
+h1{font-size:16px;font-weight:500;border-left:1px solid #496069;padding-left:14px;margin:0}header b{margin-left:auto;color:#fdd397;background:#372c1b;border-radius:6px;padding:6px 10px;font-size:12px}
+main{display:grid;grid-template-columns:1fr min(30vw,330px);height:calc(100dvh - 145px);min-height:450px}
+#stage{position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#415766,#182832);min-width:0}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+nav{position:absolute;left:16px;top:16px;gap:4px}
+button,select{background:#243944;color:#c9dce1;border:1px solid #425761;border-radius:7px;cursor:pointer;font:inherit;padding:7px 13px}
+button:hover,button.on,#play{color:#112029;background:var(--mint);border-color:transparent}
+aside{padding:18px;overflow-y:auto;border-left:1px solid #385361}
+.row{justify-content:space-between}small,p,footer,.sub{color:var(--dim)}small{font-size:12px}
+h2{font-weight:650;font-size:15px;margin:0}p{margin:7px 0 0;font-size:13px}
+#map{width:100%;height:min(29vh,260px);margin:10px 0;background:#0c171d;border-radius:10px;display:block}
+hr{border:0;border-top:1px solid #334650;margin:15px 0}
+#move{font-size:25px;color:var(--mint);font-weight:620;text-transform:capitalize}
+dl{display:grid;grid-template-columns:auto 1fr;gap:7px;margin:10px 0}dt{color:var(--dim)}dd{text-align:right;margin:0}
+#legend{position:absolute;bottom:15px;left:15px;background:#14242ee0;border:1px solid #425761;color:#e6f0f2;border-radius:8px;padding:8px 12px;font-size:12px}
+.controls{padding:12px 20px;border-top:1px solid #334650}#bar{flex:1;accent-color:var(--mint);min-width:50px}#play{min-width:80px}
+footer{font-size:12px;padding:0 20px 8px}
+@media(max-width:760px){header{padding:10px;gap:7px}header svg{display:none}h1{font-size:13px}header b{font-size:10px}main{display:flex;flex-direction:column;height:auto}#stage{height:55vh}aside{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}hr,aside>p{display:none}#map{height:200px}.controls{padding:10px;gap:5px;position:sticky;bottom:0;background:#112029}button,select{padding:6px}#play{min-width:60px}footer{font-size:11px}dd,dt{font-size:12px}dl{gap:3px}}
+</style>
+<header><svg viewBox="0 0 32 32" fill="#ff855b"><path d="M0 25 10 4h5L5 25zm8 0L18 4h5L13 25zm8 0L26 4h5L21 25z"/></svg><strong>Cadence</strong><h1>Autonomous room survey</h1><b>Simulation · Offline</b></header>
+<main>
+<section id="stage"><nav><button class="on" id="room">Room</button><button id="follow">Follow XRP</button><button id="top">Overhead</button></nav><div id="legend">Drag to orbit · Scroll to zoom</div></section>
+<aside>
+<section><div class="row"><h2>Sonar map</h2><small id="returns"></small></div><canvas id="map"></canvas>
+<small><span style="color:#7de5ca">●</span> Echoes　<span style="color:#ffb075">━</span> Estimated path</small></section>
+<hr><section><div class="row"><h2>Cadence decision</h2><small id="seq"></small></div>
+<div id="move">Loading…</div>
+<dl><dt>Range</dt><dd id="cm"></dd><dt>Goal error</dt><dd id="cue"></dd><dt>Left / right / arm</dt><dd id="slots"></dd><dt>Solver steps</dt><dd id="steps"></dd><dt>Distance</dt><dd id="distance"></dd></dl>
+</section><hr><p>The planner chooses a bearing from observations. Cadence selects a wheel pattern. The map uses estimated pose and sonar, with blank areas unknown.</p>
+</aside>
+</main>
+<div class="controls"><button id="play">Pause</button><button id="restart">Restart</button><input aria-label="Simulation step" type="range" id="bar" min="0" max="1000" step="0.01"><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+<footer>Playback of a computed Cadence run in a synthetic room. Simulated strides are longer than the physical Bluetooth pulses. No robot connection.</footer>
+<script type="module" src="viewer.js"></script>
+</html>

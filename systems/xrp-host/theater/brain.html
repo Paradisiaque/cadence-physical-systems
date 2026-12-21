@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cadence · Brain view</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="camera.css">
+</head>
+<body>
+<header>
+ <a href="http://127.0.0.1:8791/" class="brand" title="Return to the XRP teaching lab">
+  <svg viewBox="0 0 42 34" aria-hidden="true"><path fill="currentColor" stroke="none" d="M0 31 11 3h8L8 31zm11 0L22 3h8L19 31zm11 0L33 3h8L30 31z"/></svg>
+  <span>XRP lab</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><b>Brain view</b>
+ </a>
+ <nav aria-label="Signal source">
+  <button data-source="xrp" aria-pressed="true">XRP brain</button>
+  <a class="streamLink" href="http://127.0.0.1:8793/" title="Open the continuous learning experiment on this Mac">Sensor stream</a>
+  <button data-source="live" aria-pressed="false">Pilot</button>
+  <button data-source="balance" aria-pressed="false">Wheel learning</button>
+  <button data-source="archive" aria-pressed="false">Recordings</button>
+  <button data-source="course" aria-pressed="false">Simulation</button>
+ </nav>
+ <div class="actions">
+  <button id="help" title="Read the visualization" aria-label="Read the visualization"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.1 2.2Q12 12 12 13.8m0 3h.01"/></svg></button>
+  <button id="record" title="Record this canvas locally (R)" disabled><i></i><span>Record</span></button>
+  <button id="full" title="Cinema view (F)" aria-label="Cinema view"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m16 0V4h-5m0 16h5v-5m-16 0v5h5"/></svg></button>
+ </div>
+</header>
+<main>
+ <canvas id="screen" width="1920" height="1080" aria-label="Interactive 3D Cadence network. Drag to rotate, use the wheel to zoom." tabindex="0"></canvas>
+ <div id="loading">Loading Cadence…</div>
+ <div role="status" id="notice" hidden></div>
+ <button id="exit" title="Leave cinema view" hidden>Exit cinema</button>
+</main>
+<footer>
+ <div class="row">
+  <select aria-label="XRP brain inputs" id="xrpMode" hidden>
+   <option value="live">Live sensors</option><option value="learning">Weight changes</option><option value="pulses">Pulse replay</option><option value="demo">Synthetic demo</option>
+  </select>
+  <button id="play" aria-label="Pause" title="Play or pause (Space)"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path id="playGlyph" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
+  <button id="repeat" title="Replay this settlement slowly (S)">
+   <svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1.5 7"/><path d="M12 8v4l3 2"/></svg>One settle
+  </button>
+  <label id="tempo"><span class="hidden">Playback speed</span>
+  <select id="rate" title="Playback speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select></label>
+ </div>
+ <div class="row" id="timeline">
+  <span class="tag" id="counter">Connecting</span>
+  <span class="sr-only" role="status" id="lessonStatus"></span>
+  <input aria-label="Recording position" type="range" min="0" max="1000" step="1" id="scrub" value="0">
+  <span class="tag" id="duration"></span>
+ </div>
+ <div class="row camera">
+  <button id="layers" title="Cycle through robot and neural layers (L)" hidden>Layers</button>
+  <button id="orbit" aria-pressed="true" title="Slow camera orbit (O)"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="5.5" transform="rotate(-27 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>Orbit</button>
+  <button id="solo" title="Show only the network (H)" aria-pressed="false">Brain only</button>
+  <button id="home" aria-label="Reset camera" title="Reset camera (0)"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m16 0V4h-5m0 16h5v-5m-16 0v5h5"/><circle cx="12" cy="12" r="3"/></svg></button>
+ </div>
+</footer>
+<dialog id="guide">
+ <form method="dialog"><button aria-label="Close">✕</button></form>
+ <h2>The XRP brain</h2>
+ <p>The robot shows the 278 neurons and 8,176 directed synapses of <b>cadence_xrp.XRPBrain</b>. Click a label or a cluster to inspect it. Click again to return. Use <b>Layers</b> to change the visibility of the chassis. The layout illustrates functions. Cadence runs on the Mac.</p>
+ <p>Teal marks sensors, violet marks controller and memory units, and orange marks actuator choices. The three two-way outputs propose left wheel, right wheel and arm states. Brighter points show stronger activation. The most active connections are highlighted. Traveling glints show direction.</p>
+ <p><b>Live sensors</b> uses fresh reflectance and distance from the lab. Missing IMU and encoder data remain marked unavailable. <b>Pulse replay</b> uses the recorded readings after two real wheel pulses. Each of these frames starts from rest. <b>Synthetic demo</b> uses a separate model with simulated inputs and memory across five examples.</p>
+ <p>Use <b>One settle</b> to replay a single decision over five seconds. The display interpolates between measured states. Every view is read only.</p>
+ <h3>XRP brain · Weight changes</h3>
+ <div class="changes"><span>+ Higher weight</span><span>− Lower weight</span><span>Node activity</span></div>
+ <p>This view compares the 8,176 signed weights before and after one completed update. The animation first highlights the largest changes overall and between pairs of components, then shows a separate prediction using the updated model. Pale violet nodes follow activation during that prediction. The glints illustrate direction and the five-second replay stretches time.</p>
+ <p>The totals include every changed connection. Mint marks a rise in signed value and orange marks a fall. Click a component to focus on its strongest changes. The effort labels show the measured trial’s settings and the next proposal. The gap is the absolute difference in wheel counts.</p>
+ <p>The first view replays the latest saved result. New trials appear as they finish. <b>Replay change</b> plays the saved update again. Recording restarts that replay and includes newly arriving updates. None of these controls sends a command to the XRP.</p>
+ <h3>Other views</h3>
+ <p>The other views each use a separate 83-unit model. The surrounding point cloud is an artistic 3D brain atlas. The positions are illustrative. The directed connections and signed weights come from the active model.</p>
+ <div class="legend"><span>30 sensory</span><span>24 association</span><span>24 prefrontal</span><span>5 motor</span></div>
+ <p>In Pilot, Recordings and Simulation, brighter nodes show greater activation and brighter curves show greater weighted signals. The sparks illustrate direction. The prefrontal group stays dim with memory off.</p>
+ <p>We rerun each verified prediction one sweep at a time for viewing. The sensor bars and graph follow this slowed trace. The five output bars show the final signed scores scaled per frame. The dashed line is the residual tolerance. The solver confirms settlement at its checkpoint.</p>
+ <h3>Wheel learning</h3>
+ <p>In XRP brain → Weight changes, the five-pulse memory shows left minus right encoder counts from oldest to newest. Blue marks movements at the latest effort setting. The brain receives the rounded mean counts for those movements. A lead counts when one wheel exceeds the other by more than two counts. Three leads on the same side are needed to request a correction. The encoder labels show the latest individual movement.</p>
+ <p>This read-only view watches for completed wheel lessons. A new lesson plays once, then the latest result stays on screen. <b>Replay change</b> shows it again without updating the model or moving the robot.</p>
+ <div class="changes"><span>+ Higher weight</span><span>− Lower weight</span><span>Node activity</span></div>
+ <p>The colored curves compare the effective signed weights before and after one update. Brighter curves show larger changes within that lesson. Mint means the signed value increased, even if it became less negative. Warm orange means it decreased. The colors show the whole update at once. The pale nodes animate the separate prediction after learning.</p>
+ <p>Inputs are left and right encoder counts and the preceding trim. The gap compares both counts. A positive trim reduces right effort, a negative trim reduces left effort, and zero keeps them even. Trim is measured in percentage points. The next effort is a proposal only.</p>
+ <h3>Choose a source</h3>
+ <p><b>Pilot</b> samples USB through your teaching lab. You see proposals unless an operator uses the separate supervised step program. A returned command reports wheel encoder changes or a servo target. This screen cannot send commands.</p>
+ <p><b>Recordings</b> replays all 180 stationary observations from December 19 in order at six frames per second. Their navigation model was untrained. The Near/Far readout uses the separate saved distance classifier.</p>
+ <p><b>Simulation</b> uses another Cadence brain taught with 13 synthetic examples. It steers a virtual XRP along a stripe to a target. Its wheel travel is simulated.</p>
+ <h3>Make a film</h3>
+ <p>Drag to rotate. Scroll to zoom. <b>One settle</b> stretches a single decision across five seconds. Press it again to resume. <b>Record</b> saves this 16:9 canvas to the lab’s Films folder. In Wheel learning, recording begins by replaying the saved change and includes any new lessons that arrive. No sound, webcam, screen capture or controls are included. Recording stops at two minutes or when you press R again.</p>
+ <p>Space pauses. O toggles orbit. H hides the readouts. F enters cinema view. Escape returns.</p>
+ <small>Surface geometry from the <a href="https://github.com/StarKnightt/brain-explorer/blob/master/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">OpenNeuro ds006128 atlas</a> · CC0.</small>
+</dialog>
+<script type="module" src="studio.mjs"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-name: Reproduce XRP experiment
+name: Reproduce XRP experiments
 on:
   push:
   pull_request:
@@ -9,8 +9,12 @@ permissions:
 
 jobs:
   replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [sensors, navigation, spatial, host]
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     env:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
@@ -22,13 +26,38 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verify raw logs and chart
+        if: matrix.suite == 'sensors'
         run: |
           python inspect_data.py
           python experiments/001-xrp-distance/plot.py
           git diff --exit-code -- experiments/
       - name: Install pinned packages
-        run: python -m pip install -r requirements.txt
-      - name: Refit and replay on CPU
-        run: python reproduce.py
-      - name: Run archive and simulated sensor tests
-        run: python -m unittest discover -s tests -v
+        run: python -m pip install ./vendor/cadence-net -r requirements.txt ./systems/xrp-host
+      - name: Replay sensing, steering and online lessons
+        if: matrix.suite == 'sensors'
+        run: |
+          python -B follow.py 001
+          python -B follow.py 002
+          python -B follow.py 003
+      - name: Replay mapping, navigation and autonomous control
+        if: matrix.suite == 'navigation'
+        run: |
+          python -B follow.py 004
+          python -B follow.py 005
+          python -B follow.py 006
+          folder=experiments/005-xrp-navigation
+          test -s "$folder/index.html"
+          test -s "$folder/vendor/LICENSE"
+          for script in viewer.js room.js xrp-model.js vendor/{three.module.min,BufferGeometryUtils,RoundedBoxGeometry}.js; do
+            node --input-type=module --check < "$folder/$script"
+          done
+      - name: Verify the spatial nursery and memory controls
+        if: matrix.suite == 'spatial'
+        run: python -B follow.py 007
+      - name: Check XRP host with simulated devices
+        if: matrix.suite == 'host'
+        run: |
+          python -B -m cadence_xrp demo
+          python -B -m unittest discover -s systems/xrp-host -q
+      - name: Check that published inputs and results stayed unchanged
+        run: git diff --exit-code -- experiments/ media/

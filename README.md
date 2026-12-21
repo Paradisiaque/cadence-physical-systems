@@ -1,55 +1,66 @@
 # Cadence in Physical Systems
 
-An open lab notebook for testing [Cadence](https://github.com/muellerberndt/cadence) with physical sensors. We publish the recordings, the procedure and the code needed to check each result. The first system is an **XRP robot** connected over USB to a Mac.
+**Cadence in Physical Systems is Project PAI’s active robotics research lab.** We test how Cadence learns from physical feedback. Our long-term goal is to embed Cadence in a humanoid robot that can learn from its own sensors, remember its surroundings and adapt its movements on board.
 
-[Read experiment 001](experiments/001-xrp-distance/) · [Browse all 180 readings](experiments/001-xrp-distance/raw/) · [Report a replication](https://github.com/Paradisiaque/cadence-physical-systems/issues/new?template=replication.yml)
+[Cadence](https://github.com/muellerberndt/cadence) is Bernhard Mueller’s Python library for neural networks that learn through local changes to their connections. We’re starting with a two-wheeled XRP. Each time it moves, it changes what its sensors will measure next.
 
-## 001 · Can Cadence settle on physical sensor input?
+## Current experiment · [007 — Can the XRP remember an obstacle after turning away?](experiments/007-xrp-spatial/)
 
-On December 19, 2026, we held an XRP stationary with motor power off and recorded three positions of a target. A Cadence network took both reflectance values and the ultrasonic distance as inputs. **All 180 readings settled** in 32 sweeps each. The median prediction time on the Mac was **2.91 ms**. Settling means the network reached its numerical tolerance. Its navigation outputs were untrained.
+https://github.com/user-attachments/assets/1aec3155-f129-4ea9-a717-5eafecc892f3
 
-![Three groups of 60 distance measurements with medians of 16.34, 35.40 and 17.94 cm. A cutoff at 25.87 cm separates the middle group from the other two.](experiments/001-xrp-distance/recordings.svg)
+**[Watch the 44-second demonstration](https://github.com/user-attachments/assets/1aec3155-f129-4ea9-a717-5eafecc892f3)** · [Download the MP4](media/spatial-nursery.mp4) · [Replay each decision](experiments/007-xrp-spatial/replay.html) · [Train it yourself](REPLICATE.md)
 
-A **separate distance classifier** learned Near and Far from the first 30 readings at each of the first two positions. We saved it before moving the target again.
+The XRP’s sonar points forward. In one [simulated lesson](media/), it detects an obstacle **29 cm away on its left** before measuring **100 cm straight ahead**. Before training, Cadence chooses to move forward. After training, it turns right. Move the earlier echo to the other side and the trained network turns left, even though the front reading is identical.
 
-| Method | Correct on remaining readings at the original positions | Near calls at the new position |
-| --- | ---: | ---: |
-| Cadence before teaching | 30/60 | Unmeasured |
-| Cadence after teaching | 60/60 | 60/60 |
-| Cutoff at 25.87 cm, calculated from training readings | 60/60 | 60/60 |
+At 10 seconds, the virtual XRP enters a room it has never seen. The 3D view shows us the whole room. Cadence gets only sensor readings and its own memory. Its map changes as it moves, while its learned connections stay fixed.
 
-**What limits this result?** There were three physical placements. Among the 60 checks at the original positions, 54 repeated a training distance exactly. The fresh placement produced just two distinct readings, both within the first position’s range. A simple cutoff did as well as Cadence. The next test should use independently positioned targets near the decision boundary. We have yet to test learned steering or navigation in motion.
+In a separate set of 96 memory tests, Cadence turned away from the remembered obstacle **96 times with its map intact and 48 times with its map cleared**.
 
-## Check the results without a robot
+The model made no contact in 16 simulated rooms, but missed two of 96 separate stop checks. Watch decision 115 at 34 seconds. With an obstacle just 37.7 cm ahead, Cadence chose to turn right. It stopped on the next reading. **This model remains in simulation.**
 
-Clone this repository, or download the source and open a terminal in its root directory. Use Python 3.12. The first command after entering the folder checks the CSV hashes, readings and baseline using only the standard library.
+## How Cadence learns
+
+When a sensor reading arrives, connected neurons influence one another until their activity settles. The network reads an action from that state. Teaching compares the network’s response with a response guided by the teacher. Each connection uses that difference to adjust its strength.
+
+Our [nursery](experiments/007-xrp-spatial/spatial_nursery.py) is a collection of small practice tasks. A teacher uses the same observations as the robot to demonstrate when to move forward, turn left, turn right or stop. We then let Cadence drive in practice rooms and give it extra lessons drawn from situations it encountered.
+
+The [spatial map](experiments/007-xrp-spatial/cadence_xrp/spatial.py) combines sonar with wheel rotation and heading changes to estimate where earlier echoes came from. The robot also reads floor reflectance. A blank area on its map means it has no evidence about that area.
+
+## Why we test on hardware
+
+A simulator lets us repeat an encounter and change one thing, such as whether Cadence keeps its map. A physical robot lets us check what happens when sonar echoes disagree, wheels slip or a motor barely moves. We publish the recordings, comparison runs and failures so others can check which conclusions hold up.
+
+Today Cadence runs on a host computer. In [our latest physical trial](experiments/006-xrp-autonomy/), an earlier model chose 18 actions over Bluetooth in 30 seconds. It updated its connections after each decision. Replaying the readings with learning disabled produced the same choices. We’re still investigating when those updates improve navigation.
+
+## Experiment log
+
+We’ll link each new study here. The [experiment index](experiments/) tracks dates, methods and results.
+
+| Study | Setting | Research question |
+|---|---|---|
+| [007 · Spatial memory](experiments/007-xrp-spatial/) | Simulation and recorded data | Can an earlier echo change a later turn? |
+| [006 · Autonomous control](experiments/006-xrp-autonomy/) | XRP over Bluetooth | Did learning change the actions Cadence chose? |
+| [005 · Room navigation](experiments/005-xrp-navigation/) | 3D simulation | Can a planner and a learned steering network explore a furnished room? |
+| [004 · Mapping](experiments/004-xrp-mapping/) | Simulation and XRP | What can we infer from conflicting sonar returns? |
+| [003 · Five minutes of learning](experiments/003-xrp-learning/) | XRP over Bluetooth | Can a learner predict the next reading better than a simple rule? |
+| [002 · Steering](experiments/002-xrp-steering/) | Simulation and XRP | Do the wheels and heading respond to learned turn choices? |
+| [001 · Distance sensing](experiments/001-xrp-distance/) | Stationary XRP over USB | Can Cadence distinguish near and far targets? |
+
+## Follow along
+
+No robot is needed. Download the repository and open the [spatial replay](experiments/007-xrp-spatial/replay.html) locally to step through the room test. To reproduce the current study, run these commands from the repository root in a fresh Python 3.12 environment.
 
 ```sh
-git clone https://github.com/Paradisiaque/cadence-physical-systems.git
-cd cadence-physical-systems
-python3.12 inspect_data.py
+python -m pip install ./vendor/cadence-net -r requirements.txt ./systems/xrp-host
+python -B follow.py 007
 ```
 
-For the complete CPU replay, create a local environment and run the following commands on macOS or Linux.
-
-```sh
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python reproduce.py
-python -m unittest discover -s tests -v
-```
-
-The replay rebuilds both networks, verifies the original fit report and checks the new placement against the classifications recorded live. It never opens a serial connection. [See the automated checks](https://github.com/Paradisiaque/cadence-physical-systems/actions/workflows/reproduce.yml).
-
-## Run an experiment
-
-- [Set up an XRP and record a new trial](systems/xrp/). This version reads sensors and accepts teaching labels. It has no motor or servo commands.
-- [Review the protocol and column definitions](experiments/001-xrp-distance/README.md). The navigation choice and the distance classification come from different networks.
-- [Contribute a replication, a failed trial or a different physical system](CONTRIBUTING.md). New local recordings stay out of Git by default.
+- [Reproduce all seven studies or train a fresh model](REPLICATE.md)
+- [Explore the complete Cadence 0.110.1 Python source](vendor/cadence-net/src/cadence/) and [the XRP host, sensors and viewers](systems/xrp-host/)
+- [Contribute a study](CONTRIBUTING.md) or [report a replication](https://github.com/Paradisiaque/cadence-physical-systems/issues/new?template=replication.yml)
 
 ## Credits and reuse
 
-This is an independent Project PAI experiment by [Paradisiaque](https://github.com/Paradisiaque). Bernhard Mueller created [Cadence](https://pypi.org/project/cadence-net/0.110.1/). The first run used `cadence-net==0.110.1` on CPU.
+An independent Project PAI research project by [Paradisiaque](https://github.com/Paradisiaque). Please credit the [experiment and commit](experiments/README.md#data-attribution) you used and cite [Cadence](https://github.com/muellerberndt/cadence/tree/v0.110.1) separately.
 
-Code and documentation are under [GPLv3](LICENSE). The published sensor data, result tables, JSON reports and plot are under [CC BY 4.0](experiments/DATA-LICENSE.txt). [Attribution and citation instructions](experiments/README.md) include a credit line you can copy.
+Code and documentation use [GPLv3](LICENSE). Published data, result tables, JSON reports and plots use [CC BY 4.0](experiments/DATA-LICENSE.txt). See the licenses and attribution for [Cadence](vendor/CADENCE.md), the [host viewer assets](systems/xrp-host/theater/ASSETS.md) and [Three.js](experiments/005-xrp-navigation/vendor/LICENSE).

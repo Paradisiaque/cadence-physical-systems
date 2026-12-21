@@ -1,0 +1,262 @@
+[
+  {
+    "left": 0.539917,
+    "right": 0.5658112,
+    "cm": 56.47766,
+    "powered": true,
+    "button": false,
+    "yaw": -0.06591551,
+    "counts": [
+      0,
+      0
+    ],
+    "board_ms": -24129
+  },
+  {
+    "left": 0.539917,
+    "right": 0.5662994,
+    "cm": 56.47766,
+    "powered": true,
+    "button": false,
+    "yaw": -0.06685281,
+    "counts": [
+      0,
+      0
+    ],
+    "board_ms": -23980
+  },
+  {
+    "left": 0.539917,
+    "right": 0.5665436,
+    "cm": 56.49485,
+    "powered": true,
+    "button": false,
+    "yaw": -0.06866174,
+    "counts": [
+      0,
+      0
+    ],
+    "board_ms": -23859
+  },
+  {
+    "left": 0.539917,
+    "right": 0.5658112,
+    "cm": 56.49485,
+    "powered": true,
+    "button": false,
+    "yaw": -0.07114375,
+    "counts": [
+      0,
+      0
+    ],
+    "board_ms": -23739
+  },
+  {
+    "left": 0.539917,
+    "right": 0.565567,
+    "cm": 56.46048,
+    "powered": true,
+    "button": false,
+    "yaw": -0.07140798,
+    "counts": [
+      0,
+      0
+    ],
+    "board_ms": -23590
+  },
+  {
+    "left": 0.539917,
+    "right": 0.5662994,
+    "cm": 56.51203,
+    "powered": true,
+    "button": false,
+    "yaw": -0.07133564,
+    "counts": [
+      0,
+      0
+    ],
+    "board_ms": -23439
+  },
+  {
+    "left": 0.5394287,
+    "right": 0.5658112,
+    "cm": 56.49485,
+    "powered": true,
+    "button": false,
+    "yaw": -0.07429218,
+    "counts": [
+      0,
+      0
+    ],
+    "board_ms": -23289
+  },
+  {
+    "left": 0.539917,
+    "right": 0.5658112,
+    "cm": 56.49485,
+    "powered": true,
+    "button": false,
+    "yaw": -0.07711073,
+    "counts": [
+      0,
+      0
+    ],
+    "board_ms": -23169
+  },
+  {
+    "left": 0.539917,
+    "right": 0.565567,
+    "cm": 56.46048,
+    "powered": true,
+    "button": false,
+    "yaw": -0.07891965,
+    "counts": [
+      0,
+      0
+    ],
+    "board_ms": -23048
+  },
+  {
+    "left": 0.539917,
+    "right": 0.5660553,
+    "cm": 56.51203,
+    "powered": true,
+    "button": false,
+    "yaw": -0.08072859,
+    "counts": [
+      0,
+      0
+    ],
+    "board_ms": -22929
+  },
+  {
+    "left": 0.5396729,
+    "right": 0.5662994,
+    "cm": 56.47766,
+    "powered": true,
+    "button": false,
+    "yaw": -0.08334858,
+    "counts": [
+      0,
+      0
+    ],
+    "board_ms": -22779
+  },
+  {
+    "left": 0.5396729,
+    "right": 0.5660553,
+    "cm": 56.49485,
+    "powered": true,
+    "button": false,
+    "yaw": -0.08515751,
+    "counts": [
+      0,
+      0
+    ],
+    "board_ms": -22659
+  },
+  {
+    "left": 0.539917,
+    "right": 0.5658112,
+    "cm": 56.47766,
+    "powered": true,
+    "button": false,
+    "yaw": -0.08528373,
+    "counts": [
+      0,
+      0
+    ],
+    "board_ms": -22539
+  },
+  {
+    "left": 0.5394287,
+    "right": 0.5658112,
+    "cm": 56.49485,
+    "powered": true,
+    "button": false,
+    "yaw": -0.08588449,
+    "counts": [
+      0,
+      0
+    ],
+    "board_ms": -22389
+  },
+  {
+    "left": 0.5396729,
+    "right": 0.5660553,
+    "cm": 56.47766,
+    "powered": true,
+    "button": false,
+    "yaw": -0.08601072,
+    "counts": [
+      0,
+      0
+    ],
+    "board_ms": -22269
+  },
+  {
+    "left": 0.5396729,
+    "right": 0.5662994,
+    "cm": 56.47766,
+    "powered": true,
+    "button": false,
+    "yaw": -0.08714656,
+    "counts": [
+      0,
+      0
+    ],
+    "board_ms": -22149
+  },
+  {
+    "left": 0.5401611,
+    "right": 0.5660553,
+    "cm": 56.30584,
+    "powered": true,
+    "button": false,
+    "yaw": -0.08833122,
+    "counts": [
+      0,
+      0
+    ],
+    "board_ms": -21999
+  },
+  {
+    "left": 0.539917,
+    "right": 0.5658112,
+    "cm": 56.47766,
+    "powered": true,
+    "button": false,
+    "yaw": -0.08913052,
+    "counts": [
+      0,
+      0
+    ],
+    "board_ms": -21879
+  },
+  {
+    "left": 0.539917,
+    "right": 0.5658112,
+    "cm": 56.47766,
+    "powered": true,
+    "button": false,
+    "yaw": -0.09127599,
+    "counts": [
+      0,
+      0
+    ],
+    "board_ms": -21759
+  },
+  {
+    "left": 0.539917,
+    "right": 0.5658112,
+    "cm": 56.49485,
+    "powered": true,
+    "button": false,
+    "yaw": -0.09115485,
+    "counts": [
+      0,
+      0
+    ],
+    "board_ms": -21639
+  }
+]

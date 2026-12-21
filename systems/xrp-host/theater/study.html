@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cadence · XRP steering study</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="study.css">
+<script type="module" src="study-ui.mjs"></script>
+</head>
+<body>
+<header>
+  <img src="mark.svg" width="28" height="28" alt="">
+  <b>Cadence</b><h1>XRP steering study</h1>
+  <span id="status" role="status">Waiting</span>
+  <span class="readonly">Read only</span>
+  <time id="elapsed">0:00</time><span id="studyLength">/ 5:00</span>
+</header>
+<progress id="progress" max="300" value="0" aria-label="Study progress"></progress>
+<main>
+  <section class="brain">
+    <div class="heading">
+      <h2>Range forecast</h2>
+      <div class="tabs" role="group" aria-label="Network display">
+        <button data-layer="activity" aria-pressed="true">Activity</button>
+        <button data-layer="changes" aria-pressed="false">Weight changes</button>
+      </div>
+    </div>
+    <div id="scene"></div>
+    <div class="hint"><span id="trace">Waiting for a Cadence trace</span><span>Drag to rotate · Scroll to zoom</span></div>
+    <div class="stats">
+      <div>Next echo<b id="forecast">—</b></div>
+      <div>Last forecast<b id="correct">—</b></div>
+      <div>Updates<b id="updates">—</b></div>
+      <div>Weights changed<b id="changed">—</b></div>
+    </div>
+    <p id="thresholds">The first echo sets the three range bands. Forecasts are observational.</p>
+  </section>
+  <section class="sonar">
+    <div class="heading"><h2>Sonar map</h2><strong id="cm">— cm</strong></div>
+    <canvas id="map" role="img" aria-label="Plan view of projected sonar returns in centimetres"></canvas>
+    <div class="hint"><span class="mint">● Echoes</span><span class="gold">▲ XRP</span><span>Initial heading ↑</span></div>
+    <div class="stats">
+      <div>Heading<b id="bearing">—</b></div>
+      <div>Position · cm<b id="position">—</b></div>
+      <div>Line · L / R<b id="line">—</b></div>
+    </div>
+    <p>Position is estimated from wheels and yaw. Blank space is unknown.</p>
+  </section>
+  <section class="turns">
+    <div class="heading"><h2>Steering feedback <span>· Fixed steering weights</span></h2><b id="count">0 / 12 turns</b></div>
+    <div class="stats">
+      <div>Last choice<b id="direction">—</b></div>
+      <div>Counts · L / R<b id="counts">—</b></div>
+      <div>Yaw change<b id="yaw">—</b></div>
+      <div>Yaw forecast<b id="prediction">—</b></div>
+      <div>Measured<b id="actual">—</b></div>
+      <div>Yaw lesson<b id="accepted">—</b></div>
+      <div>Weights changed<b id="yawWeights">—</b></div>
+    </div>
+    <div id="history" aria-label="Turn history"></div>
+    <p><span id="feedback"></span>The yaw predictor learns from measured turns. The fixed steering network selects a direction.</p>
+  </section>
+</main>
+</body>
+</html>

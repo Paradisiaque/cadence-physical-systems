@@ -1,0 +1,55 @@
+{
+  "nursery": {
+    "reversed_turns": 79,
+    "correct": 160,
+    "total": 160,
+    "confusion": [
+      [
+        40,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        40,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        40,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        40
+      ]
+    ],
+    "lessons": 96,
+    "updates": 120,
+    "neurons": 268,
+    "synapses": 7840
+  },
+  "retained": 160,
+  "decisions": 18,
+  "action_counts": {
+    "forward": 14,
+    "left": 0,
+    "right": 3,
+    "stop": 1
+  },
+  "polls": 106,
+  "actor_frozen_same_choices": 18,
+  "max_probability_change": 0.0009923335569445302,
+  "estimated_travel_cm": 9.65032820256557,
+  "motor_ms": 1724,
+  "median_response_ms": 424.0,
+  "pulse_forecast_mae_cm": 2.123815303315652,
+  "repeat_near_mae_cm": 2.4681635294117656,
+  "median_forecast_error_cm": 0.10778586914062771,
+  "median_repeat_error_cm": 0.6013699999999886
+}

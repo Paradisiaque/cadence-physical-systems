@@ -1,0 +1,326 @@
+[
+  {
+    "seq": 21,
+    "elapsed_ms": 10050.443,
+    "error_deg": 9.9000899,
+    "goal_reason": "Sample the right sector.",
+    "decision": {
+      "choice": "right",
+      "slots": [
+        1,
+        0,
+        0
+      ],
+      "qualified": true,
+      "residual": 1.0148743389004622e-06,
+      "steps": 64,
+      "tolerance": 0.0003,
+      "settle_ms": 6.245
+    },
+    "outcome": "Returned",
+    "reading": {
+      "left": 0.5040283,
+      "right": 0.5548096,
+      "cm": 56.64948,
+      "powered": true,
+      "button": false,
+      "yaw": -0.3106134,
+      "counts": [
+        0,
+        -1
+      ],
+      "board_ms": 10089
+    },
+    "prediction": {
+      "prediction": "still",
+      "frozen": "still",
+      "repeat": null,
+      "rule": "right",
+      "qualified": true,
+      "steps": 64,
+      "residual": 1.0148743389004622e-06,
+      "tolerance": 0.0003,
+      "before_sha256": "70b8e1443c2d33b65f0d6fc7907a15b8d92a35ba1d2f96546162073ad43a0d99",
+      "frozen_sha256": "70b8e1443c2d33b65f0d6fc7907a15b8d92a35ba1d2f96546162073ad43a0d99",
+      "frozen_steps": 64,
+      "frozen_residual": 1.0148743389004622e-06,
+      "frozen_tolerance": 0.0003
+    },
+    "reason": "pulse",
+    "learning": {
+      "prediction": "still",
+      "frozen": "still",
+      "repeat": null,
+      "rule": "right",
+      "qualified": true,
+      "steps": 64,
+      "residual": 1.0148743389004622e-06,
+      "tolerance": 0.0003,
+      "before_sha256": "70b8e1443c2d33b65f0d6fc7907a15b8d92a35ba1d2f96546162073ad43a0d99",
+      "frozen_sha256": "70b8e1443c2d33b65f0d6fc7907a15b8d92a35ba1d2f96546162073ad43a0d99",
+      "frozen_steps": 64,
+      "frozen_residual": 1.0148743389004622e-06,
+      "frozen_tolerance": 0.0003,
+      "actual": "right",
+      "delta_deg": -1.0684376000000002,
+      "correct": false,
+      "frozen_correct": false,
+      "repeat_correct": null,
+      "rule_correct": true,
+      "accepted": true,
+      "after_sha256": "6b699b79f9721bdfdd316c7b1cbad2541d186d8a0f830e7b9fad5306ef62bb75",
+      "changed_weights": 4256,
+      "reason": "accepted"
+    },
+    "drive_ms": 101,
+    "yaw_delta": -1.0684376000000002,
+    "counts": [
+      13,
+      0
+    ],
+    "before": {
+      "left": 0.5040283,
+      "right": 0.5548096,
+      "cm": 56.64948,
+      "powered": true,
+      "button": false,
+      "yaw": -0.3150524,
+      "counts": [
+        0,
+        -1
+      ],
+      "board_ms": 10272
+    },
+    "after": {
+      "left": 0.5076904,
+      "right": 0.5609131,
+      "cm": 56.49485,
+      "powered": true,
+      "button": false,
+      "yaw": -1.38349,
+      "counts": [
+        13,
+        -1
+      ],
+      "board_ms": 10547
+    },
+    "issue_ms": 10084.899,
+    "response_ms": 10532.983
+  },
+  {
+    "seq": 74,
+    "elapsed_ms": 35251.083,
+    "error_deg": -11.4445867,
+    "goal_reason": "Sample the left sector.",
+    "decision": {
+      "choice": "left",
+      "slots": [
+        0,
+        1,
+        0
+      ],
+      "qualified": true,
+      "residual": 2.6361913019190553e-05,
+      "steps": 32,
+      "tolerance": 0.0003,
+      "settle_ms": 4.02
+    },
+    "outcome": "Returned",
+    "reading": {
+      "left": 0.5062256,
+      "right": 0.5596924,
+      "cm": 56.51203,
+      "powered": true,
+      "button": false,
+      "yaw": -1.65529,
+      "counts": [
+        13,
+        -1
+      ],
+      "board_ms": 35290
+    },
+    "prediction": {
+      "prediction": "still",
+      "frozen": "still",
+      "repeat": "right",
+      "rule": "left",
+      "qualified": true,
+      "steps": 32,
+      "residual": 3.130038050835893e-05,
+      "tolerance": 0.0003,
+      "before_sha256": "6b699b79f9721bdfdd316c7b1cbad2541d186d8a0f830e7b9fad5306ef62bb75",
+      "frozen_sha256": "70b8e1443c2d33b65f0d6fc7907a15b8d92a35ba1d2f96546162073ad43a0d99",
+      "frozen_steps": 32,
+      "frozen_residual": 2.6361913019190553e-05,
+      "frozen_tolerance": 0.0003
+    },
+    "reason": "pulse",
+    "learning": {
+      "prediction": "still",
+      "frozen": "still",
+      "repeat": "right",
+      "rule": "left",
+      "qualified": true,
+      "steps": 32,
+      "residual": 3.130038050835893e-05,
+      "tolerance": 0.0003,
+      "before_sha256": "6b699b79f9721bdfdd316c7b1cbad2541d186d8a0f830e7b9fad5306ef62bb75",
+      "frozen_sha256": "70b8e1443c2d33b65f0d6fc7907a15b8d92a35ba1d2f96546162073ad43a0d99",
+      "frozen_steps": 32,
+      "frozen_residual": 2.6361913019190553e-05,
+      "frozen_tolerance": 0.0003,
+      "actual": "left",
+      "delta_deg": 1.2617547,
+      "correct": false,
+      "frozen_correct": false,
+      "repeat_correct": false,
+      "rule_correct": true,
+      "accepted": true,
+      "after_sha256": "a94e62b7b02a535f05d40af19f68ba36ba2c8ae2e8f3a335c1a2d910dc2e7a6d",
+      "changed_weights": 4256,
+      "reason": "accepted"
+    },
+    "drive_ms": 102,
+    "yaw_delta": 1.2617547,
+    "counts": [
+      0,
+      18
+    ],
+    "before": {
+      "left": 0.5064697,
+      "right": 0.5599365,
+      "cm": 56.52921,
+      "powered": true,
+      "button": false,
+      "yaw": -1.654672,
+      "counts": [
+        13,
+        -1
+      ],
+      "board_ms": 35441
+    },
+    "after": {
+      "left": 0.5089111,
+      "right": 0.5631256,
+      "cm": 55.84192,
+      "powered": true,
+      "button": false,
+      "yaw": -0.3929173,
+      "counts": [
+        13,
+        17
+      ],
+      "board_ms": 35716
+    },
+    "issue_ms": 35285.519,
+    "response_ms": 35704.764
+  },
+  {
+    "seq": 126,
+    "elapsed_ms": 60001.14,
+    "error_deg": -10.5207373,
+    "goal_reason": "Sample the left sector.",
+    "decision": {
+      "choice": "left",
+      "slots": [
+        0,
+        1,
+        0
+      ],
+      "qualified": true,
+      "residual": 2.64156399572002e-05,
+      "steps": 32,
+      "tolerance": 0.0003,
+      "settle_ms": 3.409
+    },
+    "outcome": "Returned",
+    "reading": {
+      "left": 0.5074463,
+      "right": 0.5621338,
+      "cm": 56.6323,
+      "powered": true,
+      "button": false,
+      "yaw": -0.7314406,
+      "counts": [
+        13,
+        17
+      ],
+      "board_ms": 60035
+    },
+    "prediction": {
+      "prediction": "left",
+      "frozen": "still",
+      "repeat": "left",
+      "rule": "left",
+      "qualified": true,
+      "steps": 32,
+      "residual": 3.075087219039929e-05,
+      "tolerance": 0.0003,
+      "before_sha256": "a94e62b7b02a535f05d40af19f68ba36ba2c8ae2e8f3a335c1a2d910dc2e7a6d",
+      "frozen_sha256": "70b8e1443c2d33b65f0d6fc7907a15b8d92a35ba1d2f96546162073ad43a0d99",
+      "frozen_steps": 32,
+      "frozen_residual": 2.64156399572002e-05,
+      "frozen_tolerance": 0.0003
+    },
+    "reason": "pulse",
+    "learning": {
+      "prediction": "left",
+      "frozen": "still",
+      "repeat": "left",
+      "rule": "left",
+      "qualified": true,
+      "steps": 32,
+      "residual": 3.075087219039929e-05,
+      "tolerance": 0.0003,
+      "before_sha256": "a94e62b7b02a535f05d40af19f68ba36ba2c8ae2e8f3a335c1a2d910dc2e7a6d",
+      "frozen_sha256": "70b8e1443c2d33b65f0d6fc7907a15b8d92a35ba1d2f96546162073ad43a0d99",
+      "frozen_steps": 32,
+      "frozen_residual": 2.64156399572002e-05,
+      "frozen_tolerance": 0.0003,
+      "actual": "left",
+      "delta_deg": 2.4307203,
+      "correct": true,
+      "frozen_correct": false,
+      "repeat_correct": true,
+      "rule_correct": true,
+      "accepted": true,
+      "after_sha256": "0cb4192d8dbbc00dc2c9f8886afc987d86025fbfb00a4caddbf4e7acdebb3404",
+      "changed_weights": 4256,
+      "reason": "accepted"
+    },
+    "drive_ms": 102,
+    "yaw_delta": 2.4307203,
+    "counts": [
+      0,
+      19
+    ],
+    "before": {
+      "left": 0.5074463,
+      "right": 0.5626373,
+      "cm": 56.6323,
+      "powered": true,
+      "button": false,
+      "yaw": -0.7355323,
+      "counts": [
+        13,
+        17
+      ],
+      "board_ms": 60190
+    },
+    "after": {
+      "left": 0.5159912,
+      "right": 0.5643463,
+      "cm": 92.61168,
+      "powered": true,
+      "button": false,
+      "yaw": 1.695188,
+      "counts": [
+        13,
+        36
+      ],
+      "board_ms": 60468
+    },
+    "issue_ms": 60032.862,
+    "response_ms": 60454.1
+  }
+]

@@ -2,7 +2,7 @@
 
 **Yes, in these simulated rooms.** With its echo map intact, Cadence avoided contact in 16 of 16 unseen layouts. The same policy collided in four layouts when we cleared the map before each reading. It still missed two stop probes and turned once when a close echo called for a stop. **This policy has never driven the physical XRP.**
 
-[Interactive replay](replay.html) · [Room results](report.json) · [Replay frames](trajectory.json) · [Recorded sensor comparison](shadow.json)
+[Watch the 3D demonstration](https://github.com/user-attachments/assets/1aec3155-f129-4ea9-a717-5eafecc892f3) · [Video source and training records](../../media/) · [Interactive replay](replay.html) · [Room results](report.json) · [Replay frames](trajectory.json) · [Recorded sensor comparison](shadow.json)
 
 Open the downloaded HTML file in a browser. It runs entirely offline. The left and right views let you compare the simulated room with the robot’s estimate. We chose the first held-out room, seed 8100, in advance. At decision **115** the policy turned right with a 37.66 cm return. At **116** it stopped at 35.86 cm. Those readings measure forward range. The smallest gap from the simulated body to any surface during this run was 24.88 cm.
 

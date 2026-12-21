@@ -1,0 +1,107 @@
+{
+  "duration_ms": 60000.888,
+  "samples": 175,
+  "outcome": "Observation window complete",
+  "actions": [
+    "right",
+    "left",
+    "left"
+  ],
+  "pulses": 3,
+  "held": 9,
+  "drive_ms": 307,
+  "estimated_axle_arc_cm": 0.7894258462866659,
+  "yaw_lessons": 3,
+  "yaw_scores": {
+    "online": {
+      "correct": 3,
+      "total": 3,
+      "accuracy": 1.0
+    },
+    "frozen": {
+      "correct": 3,
+      "total": 3,
+      "accuracy": 1.0
+    },
+    "repeat": {
+      "correct": 1,
+      "total": 2,
+      "accuracy": 0.5
+    },
+    "rule": {
+      "correct": 3,
+      "total": 3,
+      "accuracy": 1.0
+    }
+  },
+  "range_forecast": {
+    "total": 175,
+    "origin_cm": 56.47766,
+    "thresholds_cm": [
+      54.47766,
+      55.47766
+    ],
+    "bands": {
+      "0": 0,
+      "1": 0,
+      "2": 175
+    },
+    "segments": 1,
+    "gaps": 0,
+    "scored": 174,
+    "transitions": 0,
+    "updates": 1,
+    "changed_weights": 3616,
+    "changed_weight_differences": [],
+    "scores": {
+      "online": {
+        "correct": 173,
+        "total": 174,
+        "accuracy": 0.9942528735632183
+      },
+      "frozen": {
+        "correct": 0,
+        "total": 174,
+        "accuracy": 0.0
+      },
+      "repeat": {
+        "correct": 174,
+        "total": 174,
+        "accuracy": 1.0
+      }
+    },
+    "transition_scores": {
+      "online": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "frozen": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "repeat": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      }
+    }
+  },
+  "clusters": [
+    {
+      "count": 131,
+      "min_cm": 56.32302,
+      "median_cm": 56.64948,
+      "max_cm": 56.80412
+    },
+    {
+      "count": 50,
+      "min_cm": 91.30584,
+      "median_cm": 91.68385,
+      "max_cm": 91.94158
+    }
+  ],
+  "outside_yaw_deg": -1.3288788,
+  "echo_switches": 54
+}

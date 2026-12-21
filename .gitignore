@@ -14,3 +14,11 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
+sensor-runs/
+dist/
+build/
+*.egg-info/
+!vendor/cadence-net/src/cadence/modules/place.npz
+
+# Hatchling also reads this file relative to the vendored build root.
+!/src/cadence/modules/place.npz

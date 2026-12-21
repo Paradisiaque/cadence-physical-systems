@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+data/
+*.log
+.DS_Store
+Films/
+
+build/
+dist/
+*.egg-info/
+
+sensor-runs/
+
+*.sqlite3*
+*.webm
+*.mp4

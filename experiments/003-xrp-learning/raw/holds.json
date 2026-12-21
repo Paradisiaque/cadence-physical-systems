@@ -1,0 +1,308 @@
+[
+  {
+    "seq": 179,
+    "elapsed_ms": 85501.441,
+    "error_deg": -8.544751700000063,
+    "goal_reason": "Sample the left sector.",
+    "decision": {
+      "choice": "left",
+      "slots": [
+        0,
+        1,
+        0
+      ],
+      "qualified": true,
+      "residual": 2.6836942516261786e-05,
+      "steps": 32,
+      "tolerance": 0.0003,
+      "settle_ms": 3.209
+    },
+    "outcome": "Held",
+    "reading": {
+      "left": 0.5150146,
+      "right": 0.5633698,
+      "cm": 56.61512,
+      "powered": true,
+      "button": false,
+      "yaw": 1.244545,
+      "counts": [
+        13,
+        36
+      ],
+      "board_ms": 85510
+    },
+    "reason": "Unstable range"
+  },
+  {
+    "seq": 231,
+    "elapsed_ms": 110311.716,
+    "error_deg": -9.09658259999992,
+    "goal_reason": "Sample the left sector.",
+    "decision": {
+      "choice": "left",
+      "slots": [
+        0,
+        1,
+        0
+      ],
+      "qualified": true,
+      "residual": 2.6806448905070113e-05,
+      "steps": 32,
+      "tolerance": 0.0003,
+      "settle_ms": 3.188
+    },
+    "outcome": "Held",
+    "reading": {
+      "left": 0.5142822,
+      "right": 0.5628815,
+      "cm": 56.61512,
+      "powered": true,
+      "button": false,
+      "yaw": 0.6927141,
+      "counts": [
+        13,
+        36
+      ],
+      "board_ms": 110348
+    },
+    "reason": "Unstable range"
+  },
+  {
+    "seq": 283,
+    "elapsed_ms": 135152.411,
+    "error_deg": -9.659272799999997,
+    "goal_reason": "Sample the left sector.",
+    "decision": {
+      "choice": "left",
+      "slots": [
+        0,
+        1,
+        0
+      ],
+      "qualified": true,
+      "residual": 2.6788898030538633e-05,
+      "steps": 32,
+      "tolerance": 0.0003,
+      "settle_ms": 2.875
+    },
+    "outcome": "Held",
+    "reading": {
+      "left": 0.5142822,
+      "right": 0.5631256,
+      "cm": 56.61512,
+      "powered": true,
+      "button": false,
+      "yaw": 0.1300239,
+      "counts": [
+        13,
+        36
+      ],
+      "board_ms": 135158
+    },
+    "reason": "Unstable range"
+  },
+  {
+    "seq": 336,
+    "elapsed_ms": 160112.255,
+    "error_deg": 9.754049400000055,
+    "goal_reason": "Sample the right sector.",
+    "decision": {
+      "choice": "right",
+      "slots": [
+        1,
+        0,
+        0
+      ],
+      "qualified": true,
+      "residual": 1.0277964639371362e-06,
+      "steps": 64,
+      "tolerance": 0.0003,
+      "settle_ms": 7.267
+    },
+    "outcome": "Held",
+    "reading": {
+      "left": 0.5145264,
+      "right": 0.5628815,
+      "cm": 56.64948,
+      "powered": true,
+      "button": false,
+      "yaw": -0.4566539,
+      "counts": [
+        13,
+        36
+      ],
+      "board_ms": 160149
+    },
+    "reason": "Unstable range"
+  },
+  {
+    "seq": 389,
+    "elapsed_ms": 185192.333,
+    "error_deg": 9.107110300000054,
+    "goal_reason": "Sample the right sector.",
+    "decision": {
+      "choice": "right",
+      "slots": [
+        1,
+        0,
+        0
+      ],
+      "qualified": true,
+      "residual": 1.0284050434572478e-06,
+      "steps": 64,
+      "tolerance": 0.0003,
+      "settle_ms": 6.388
+    },
+    "outcome": "Held",
+    "reading": {
+      "left": 0.5145264,
+      "right": 0.5628815,
+      "cm": 56.64948,
+      "powered": true,
+      "button": false,
+      "yaw": -1.103593,
+      "counts": [
+        13,
+        36
+      ],
+      "board_ms": 185198
+    },
+    "reason": "Unstable range"
+  },
+  {
+    "seq": 442,
+    "elapsed_ms": 210362.198,
+    "error_deg": 8.440057300000054,
+    "goal_reason": "Sample the right sector.",
+    "decision": {
+      "choice": "right",
+      "slots": [
+        1,
+        0,
+        0
+      ],
+      "qualified": true,
+      "residual": 1.028964331961646e-06,
+      "steps": 64,
+      "tolerance": 0.0003,
+      "settle_ms": 6.36
+    },
+    "outcome": "Held",
+    "reading": {
+      "left": 0.5142822,
+      "right": 0.5628815,
+      "cm": 56.6323,
+      "powered": true,
+      "button": false,
+      "yaw": -1.770646,
+      "counts": [
+        13,
+        36
+      ],
+      "board_ms": 210398
+    },
+    "reason": "Unstable range"
+  },
+  {
+    "seq": 494,
+    "elapsed_ms": 235352.716,
+    "error_deg": -12.378698699999946,
+    "goal_reason": "Sample the left sector.",
+    "decision": {
+      "choice": "left",
+      "slots": [
+        0,
+        1,
+        0
+      ],
+      "qualified": true,
+      "residual": 2.6688654938489265e-05,
+      "steps": 32,
+      "tolerance": 0.0003,
+      "settle_ms": 3.82
+    },
+    "outcome": "Held",
+    "reading": {
+      "left": 0.5137939,
+      "right": 0.5626373,
+      "cm": 56.6323,
+      "powered": true,
+      "button": false,
+      "yaw": -2.589402,
+      "counts": [
+        13,
+        36
+      ],
+      "board_ms": 235388
+    },
+    "reason": "Unstable range"
+  },
+  {
+    "seq": 547,
+    "elapsed_ms": 260312.669,
+    "error_deg": -13.098624699999945,
+    "goal_reason": "Sample the left sector.",
+    "decision": {
+      "choice": "left",
+      "slots": [
+        0,
+        1,
+        0
+      ],
+      "qualified": true,
+      "residual": 2.666756880298493e-05,
+      "steps": 32,
+      "tolerance": 0.0003,
+      "settle_ms": 3.113
+    },
+    "outcome": "Held",
+    "reading": {
+      "left": 0.5140381,
+      "right": 0.5626373,
+      "cm": 56.6323,
+      "powered": true,
+      "button": false,
+      "yaw": -3.309328,
+      "counts": [
+        13,
+        36
+      ],
+      "board_ms": 260348
+    },
+    "reason": "Unstable range"
+  },
+  {
+    "seq": 600,
+    "elapsed_ms": 285363.008,
+    "error_deg": -13.853871699999946,
+    "goal_reason": "Turn back toward the center of the survey fan.",
+    "decision": {
+      "choice": "left",
+      "slots": [
+        0,
+        1,
+        0
+      ],
+      "qualified": true,
+      "residual": 2.6638691133840098e-05,
+      "steps": 32,
+      "tolerance": 0.0003,
+      "settle_ms": 3.594
+    },
+    "outcome": "Held",
+    "reading": {
+      "left": 0.5137939,
+      "right": 0.5626373,
+      "cm": 56.61512,
+      "powered": true,
+      "button": false,
+      "yaw": -4.064575,
+      "counts": [
+        13,
+        36
+      ],
+      "board_ms": 285398
+    },
+    "reason": "Unstable range"
+  }
+]

@@ -1,0 +1,308 @@
+[
+  {
+    "seq": 40,
+    "elapsed_ms": 14130.114,
+    "error_deg": -10.1350823,
+    "goal_reason": "Sample the left sector.",
+    "decision": {
+      "choice": "left",
+      "slots": [
+        0,
+        1,
+        0
+      ],
+      "qualified": true,
+      "residual": 2.5665580636324847e-05,
+      "steps": 32,
+      "tolerance": 0.0003,
+      "settle_ms": 3.698
+    },
+    "outcome": "Held",
+    "reading": {
+      "left": 0.5155029,
+      "right": 0.5653229,
+      "cm": 91.85567,
+      "powered": true,
+      "button": false,
+      "yaw": -0.5520085,
+      "counts": [
+        14,
+        17
+      ],
+      "board_ms": 14126
+    },
+    "reason": "Unstable range"
+  },
+  {
+    "seq": 53,
+    "elapsed_ms": 18539.944,
+    "error_deg": -10.2338317,
+    "goal_reason": "Sample the left sector.",
+    "decision": {
+      "choice": "left",
+      "slots": [
+        0,
+        1,
+        0
+      ],
+      "qualified": true,
+      "residual": 2.5730669841017573e-05,
+      "steps": 32,
+      "tolerance": 0.0003,
+      "settle_ms": 3.236
+    },
+    "outcome": "Held",
+    "reading": {
+      "left": 0.5152588,
+      "right": 0.5645905,
+      "cm": 56.75257,
+      "powered": true,
+      "button": false,
+      "yaw": -0.6507579,
+      "counts": [
+        14,
+        17
+      ],
+      "board_ms": 18562
+    },
+    "reason": "Unstable range"
+  },
+  {
+    "seq": 67,
+    "elapsed_ms": 23218.01,
+    "error_deg": -10.333369,
+    "goal_reason": "Sample the left sector.",
+    "decision": {
+      "choice": "left",
+      "slots": [
+        0,
+        1,
+        0
+      ],
+      "qualified": true,
+      "residual": 2.564658752524096e-05,
+      "steps": 32,
+      "tolerance": 0.0003,
+      "settle_ms": 3.319
+    },
+    "outcome": "Held",
+    "reading": {
+      "left": 0.5147705,
+      "right": 0.5645905,
+      "cm": 91.85567,
+      "powered": true,
+      "button": false,
+      "yaw": -0.7502952,
+      "counts": [
+        14,
+        17
+      ],
+      "board_ms": 23215
+    },
+    "reason": "Unstable range"
+  },
+  {
+    "seq": 80,
+    "elapsed_ms": 27509.858,
+    "error_deg": -10.428411,
+    "goal_reason": "Sample the left sector.",
+    "decision": {
+      "choice": "left",
+      "slots": [
+        0,
+        1,
+        0
+      ],
+      "qualified": true,
+      "residual": 2.564788265502216e-05,
+      "steps": 32,
+      "tolerance": 0.0003,
+      "settle_ms": 3.766
+    },
+    "outcome": "Held",
+    "reading": {
+      "left": 0.5150146,
+      "right": 0.5648346,
+      "cm": 91.8213,
+      "powered": true,
+      "button": false,
+      "yaw": -0.8453372,
+      "counts": [
+        14,
+        17
+      ],
+      "board_ms": 27536
+    },
+    "reason": "Unstable range"
+  },
+  {
+    "seq": 94,
+    "elapsed_ms": 32219.673,
+    "error_deg": -10.5281353,
+    "goal_reason": "Sample the left sector.",
+    "decision": {
+      "choice": "left",
+      "slots": [
+        0,
+        1,
+        0
+      ],
+      "qualified": true,
+      "residual": 2.564291890871928e-05,
+      "steps": 32,
+      "tolerance": 0.0003,
+      "settle_ms": 4.201
+    },
+    "outcome": "Held",
+    "reading": {
+      "left": 0.5147705,
+      "right": 0.5648346,
+      "cm": 91.47766,
+      "powered": true,
+      "button": false,
+      "yaw": -0.9450615,
+      "counts": [
+        14,
+        17
+      ],
+      "board_ms": 32246
+    },
+    "reason": "Unstable range"
+  },
+  {
+    "seq": 107,
+    "elapsed_ms": 36541.516,
+    "error_deg": -10.6146428,
+    "goal_reason": "Sample the left sector.",
+    "decision": {
+      "choice": "left",
+      "slots": [
+        0,
+        1,
+        0
+      ],
+      "qualified": true,
+      "residual": 2.57078827043955e-05,
+      "steps": 32,
+      "tolerance": 0.0003,
+      "settle_ms": 4.023
+    },
+    "outcome": "Held",
+    "reading": {
+      "left": 0.5145264,
+      "right": 0.5643463,
+      "cm": 56.76976,
+      "powered": true,
+      "button": false,
+      "yaw": -1.031569,
+      "counts": [
+        14,
+        17
+      ],
+      "board_ms": 36564
+    },
+    "reason": "Unstable range"
+  },
+  {
+    "seq": 133,
+    "elapsed_ms": 45600.338,
+    "error_deg": -8.521846799999992,
+    "goal_reason": "Sample the left sector.",
+    "decision": {
+      "choice": "left",
+      "slots": [
+        0,
+        1,
+        0
+      ],
+      "qualified": true,
+      "residual": 2.5662121114766734e-05,
+      "steps": 32,
+      "tolerance": 0.0003,
+      "settle_ms": 3.61
+    },
+    "outcome": "Held",
+    "reading": {
+      "left": 0.5113525,
+      "right": 0.5650787,
+      "cm": 91.66666,
+      "powered": true,
+      "button": false,
+      "yaw": 1.061227,
+      "counts": [
+        14,
+        35
+      ],
+      "board_ms": 45625
+    },
+    "reason": "Unstable range"
+  },
+  {
+    "seq": 147,
+    "elapsed_ms": 50310.287,
+    "error_deg": -8.651185300000066,
+    "goal_reason": "Sample the left sector.",
+    "decision": {
+      "choice": "left",
+      "slots": [
+        0,
+        1,
+        0
+      ],
+      "qualified": true,
+      "residual": 2.5729637798121985e-05,
+      "steps": 32,
+      "tolerance": 0.0003,
+      "settle_ms": 3.806
+    },
+    "outcome": "Held",
+    "reading": {
+      "left": 0.5111084,
+      "right": 0.5648346,
+      "cm": 56.49485,
+      "powered": true,
+      "button": false,
+      "yaw": 0.9318885,
+      "counts": [
+        14,
+        35
+      ],
+      "board_ms": 50332
+    },
+    "reason": "Unstable range"
+  },
+  {
+    "seq": 160,
+    "elapsed_ms": 54660.307,
+    "error_deg": -8.763726800000143,
+    "goal_reason": "Sample the left sector.",
+    "decision": {
+      "choice": "left",
+      "slots": [
+        0,
+        1,
+        0
+      ],
+      "qualified": true,
+      "residual": 2.5719617040120824e-05,
+      "steps": 32,
+      "tolerance": 0.0003,
+      "settle_ms": 3.07
+    },
+    "outcome": "Held",
+    "reading": {
+      "left": 0.5106201,
+      "right": 0.5648346,
+      "cm": 56.49485,
+      "powered": true,
+      "button": false,
+      "yaw": 0.819347,
+      "counts": [
+        14,
+        35
+      ],
+      "board_ms": 54653
+    },
+    "reason": "Unstable range"
+  }
+]
