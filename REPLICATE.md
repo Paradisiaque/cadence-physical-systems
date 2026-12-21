@@ -4,6 +4,7 @@ Start in the repository root. Training and replays require no XRP, Bluetooth, ha
 
 ## Watch first
 
+- Play the [3D nursery video](media/spatial-nursery.mp4) after downloading the repository. The [rendering notes](media/) explain how the video connects the training records and the simulation. The [training trace](media/training.json) records decisions on the same 214 examples at 35 points during learning. Those scores describe training, while the memory and stopping tests use separate observations.
 - Open [the 30-second Bluetooth recording](experiments/006-xrp-autonomy/replay.html) from a downloaded checkout. Scrub the timeline to see recorded sonar, yaw, action probabilities and feedback. The 268 activations are reconstructed by replaying the observations through the original model.
 - Open [the spatial nursery replay](experiments/007-xrp-spatial/replay.html) to compare true simulator geometry with the separate locations remembered by Cadence. The first held-out room is shown, including a missed stop.
 - To watch the [3D room simulation](experiments/005-xrp-navigation/), run `python -m http.server 8000 --bind 127.0.0.1 --directory experiments/005-xrp-navigation` and open [localhost](http://127.0.0.1:8000/). This earlier virtual robot uses a steering network and a bearing planner.
@@ -36,6 +37,14 @@ python -B experiments/007-xrp-spatial/spatial_experiment.py --output outputs/spa
 Choose a fresh output directory. The script trains on teacher examples, gathers policy-selected observations in synthetic rooms and gives corrective lessons. It saves and reloads a candidate with an empty map before evaluating it. The run writes the checkpoint, per-room results, a recorded-data comparison, trajectory and a standalone replay to that directory. The output directory is ignored by Git.
 
 Inspect [the model](experiments/007-xrp-spatial/cadence_xrp/spatial.py), [teacher](experiments/007-xrp-spatial/spatial_nursery.py), [room physics](experiments/007-xrp-spatial/spatial_room.py) and [controls](experiments/007-xrp-spatial/spatial_experiment.py). Keep the original seeds for replication. For a new study, use separate training and evaluation seeds and disclose any changes in the teacher or sensors. Avoid selecting the best performing room for evaluation.
+
+### Check the video’s training record
+
+On the original CPU setup, the following command repeats the lessons, checks all recorded predictions and requires the same final weight digest. It reads the local Cadence source. A different CPU can produce rounding differences.
+
+```sh
+python -B media/record_training.py
+```
 
 ## Check the complete series
 
