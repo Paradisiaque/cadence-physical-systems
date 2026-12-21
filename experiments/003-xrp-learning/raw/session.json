@@ -1,0 +1,49 @@
+{
+  "transport": "ble",
+  "wheel_ports": {
+    "left": 3,
+    "right": 2
+  },
+  "checkpoint_sha256": "439eab63a8e7e29ae2609c61571222df9df9da6aecfd7512cabb1bdb414b98b1",
+  "program_sha256": "ae66ba4178f4b630eb88d3d2a9e2b4214c463d06257e511ce7030eab0a47bb13",
+  "extension_sha256": "ae5c79bd759d4aefbcb0f20e3cf98e18d934a6488f8f75c82eac2416ef19ecae",
+  "cadence": "0.110.1",
+  "xrplib": "2.0.0",
+  "max_pulses": 12,
+  "limit_ms": 100,
+  "coast_ms": 160,
+  "effort_limit_pct": 28,
+  "max_counts": 360,
+  "window_s": 300,
+  "training": [
+    "yaw",
+    "range"
+  ],
+  "steering_updates": false,
+  "used_counts": 50,
+  "duration_ms": 300005.006,
+  "last_sample_ms": 299223.16,
+  "samples": 630,
+  "range_updates": 1,
+  "shutdown_ack": true,
+  "outcome": "Observation window complete",
+  "recorded": "2026-12-21",
+  "interruption": null,
+  "source_sha256": {
+    "ble_guard.py": "8b26e9f43029455ce082c4f1cd7016cfb4113a7683460a0acf2dd0145b6e17e0",
+    "bluetooth.py": "8519e81f210c054fd37bd673681ebe38d5f32838546d3689c28ba8d6b042314a",
+    "sensor_stream.py": "7bf7e904eccca65693654287075c6e57757ef1570d9ebd460e0caad4dd563740",
+    "sonar_map.py": "6f509fa07c4d807b5ae184bb0817a0976b47dc5c552ca36ff674d60fd478359c",
+    "steering.py": "c7ca104d0b99b041fe2bad10ba5e8c2f5073eb3c7ed6877b6796d81513d439e0",
+    "study_board.py": "ae5c79bd759d4aefbcb0f20e3cf98e18d934a6488f8f75c82eac2416ef19ecae",
+    "study_range.py": "4ecba53b9f82af257a7903a26393ba81eb852001884b90a92d420a128290d2ec",
+    "study_run.py": "e93ea092fe1a996d9a8aae0ce992236ad7352b1f7979c8cd6e0fb19c7555bbcd",
+    "survey_board.py": "ee6a79af06df3dc18f4f31afa8d2187f1d99f8ca0f73dd9a65721462529f3f35",
+    "survey_map.py": "1ccc0817f8663ee13f86d339b0ed7f3cf5f303af72849b138767c4e2652dccda",
+    "survey_plan.py": "54d8968c131a159725e6c43eb611dc5332207ad98f768b4992fb137844399565",
+    "survey_run.py": "eff178798d943e74f1cf1a106b073cf9819781e3ba9c39ec9cc490427dc4cb38",
+    "usb.py": "47a0b8846c348c44349b9d369b4155466b419f8c9371a1abd05b21a30ca43a74",
+    "xrp_step.py": "bb9f8a69fc298ebae7ba2fac0c9852701078442d795d4ec7ce8565fe44830aa2",
+    "yaw_study.py": "b4f6e8c0a8cc068b754ba006bb7f7f548c4eca65fd7aacab36c08fd91a42b5f1"
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "preflight": [
+    {
+      "left": 0.5140381,
+      "right": 0.5582275,
+      "cm": 56.61512,
+      "powered": true,
+      "button": false,
+      "counts": [
+        0,
+        0
+      ],
+      "yaw": 0.0,
+      "board_ms": 0
+    },
+    {
+      "left": 0.5142822,
+      "right": 0.5582275,
+      "cm": 56.6323,
+      "powered": true,
+      "button": false,
+      "counts": [
+        0,
+        0
+      ],
+      "yaw": -0.0019350999999999952,
+      "board_ms": 120
+    },
+    {
+      "left": 0.5137939,
+      "right": 0.5582275,
+      "cm": 56.61512,
+      "powered": true,
+      "button": false,
+      "counts": [
+        0,
+        0
+      ],
+      "yaw": -0.005552799999999997,
+      "board_ms": 241
+    },
+    {
+      "left": 0.5137939,
+      "right": 0.5582275,
+      "cm": 56.59794,
+      "powered": true,
+      "button": false,
+      "counts": [
+        0,
+        0
+      ],
+      "yaw": -0.0074879000000000195,
+      "board_ms": 361
+    },
+    {
+      "left": 0.5137939,
+      "right": 0.5582275,
+      "cm": 56.6323,
+      "powered": true,
+      "button": false,
+      "counts": [
+        0,
+        0
+      ],
+      "yaw": -0.008749900000000005,
+      "board_ms": 480
+    },
+    {
+      "left": 0.5140381,
+      "right": 0.5582275,
+      "cm": 56.6323,
+      "powered": true,
+      "button": false,
+      "counts": [
+        0,
+        0
+      ],
+      "yaw": -0.009338800000000008,
+      "board_ms": 601
+    },
+    {
+      "left": 0.5140381,
+      "right": 0.5582275,
+      "cm": 56.59794,
+      "powered": true,
+      "button": false,
+      "counts": [
+        0,
+        0
+      ],
+      "yaw": -0.010600800000000021,
+      "board_ms": 721
+    },
+    {
+      "left": 0.5137939,
+      "right": 0.5582275,
+      "cm": 56.6323,
+      "powered": true,
+      "button": false,
+      "counts": [
+        0,
+        0
+      ],
+      "yaw": -0.013545500000000016,
+      "board_ms": 841
+    },
+    {
+      "left": 0.5137939,
+      "right": 0.5582275,
+      "cm": 56.59794,
+      "powered": true,
+      "button": false,
+      "counts": [
+        0,
+        0
+      ],
+      "yaw": -0.013797799999999999,
+      "board_ms": 959
+    },
+    {
+      "left": 0.5137939,
+      "right": 0.5579834,
+      "cm": 56.6323,
+      "powered": true,
+      "button": false,
+      "counts": [
+        0,
+        0
+      ],
+      "yaw": -0.01606940000000001,
+      "board_ms": 1081
+    },
+    {
+      "left": 0.5140381,
+      "right": 0.5582275,
+      "cm": 56.6323,
+      "powered": true,
+      "button": false,
+      "counts": [
+        0,
+        0
+      ],
+      "yaw": -0.018677600000000016,
+      "board_ms": 1200
+    },
+    {
+      "left": 0.5140381,
+      "right": 0.5582275,
+      "cm": 56.6323,
+      "powered": true,
+      "button": false,
+      "counts": [
+        0,
+        0
+      ],
+      "yaw": -0.0189299,
+      "board_ms": 1320
+    },
+    {
+      "left": 0.5137939,
+      "right": 0.5582275,
+      "cm": 56.61512,
+      "powered": true,
+      "button": false,
+      "counts": [
+        0,
+        0
+      ],
+      "yaw": -0.020864999999999995,
+      "board_ms": 1440
+    },
+    {
+      "left": 0.5140381,
+      "right": 0.5582275,
+      "cm": 56.6323,
+      "powered": true,
+      "button": false,
+      "counts": [
+        0,
+        0
+      ],
+      "yaw": -0.024146200000000007,
+      "board_ms": 1560
+    },
+    {
+      "left": 0.5140381,
+      "right": 0.5579834,
+      "cm": 56.66666,
+      "powered": true,
+      "button": false,
+      "counts": [
+        0,
+        0
+      ],
+      "yaw": -0.02675440000000001,
+      "board_ms": 1680
+    },
+    {
+      "left": 0.5137939,
+      "right": 0.5582275,
+      "cm": 56.6323,
+      "powered": true,
+      "button": false,
+      "counts": [
+        0,
+        0
+      ],
+      "yaw": -0.027679800000000004,
+      "board_ms": 1800
+    },
+    {
+      "left": 0.5135498,
+      "right": 0.5582275,
+      "cm": 56.6323,
+      "powered": true,
+      "button": false,
+      "counts": [
+        0,
+        0
+      ],
+      "yaw": -0.0306245,
+      "board_ms": 1920
+    },
+    {
+      "left": 0.5137939,
+      "right": 0.5582275,
+      "cm": 56.61512,
+      "powered": true,
+      "button": false,
+      "counts": [
+        0,
+        0
+      ],
+      "yaw": -0.03255960000000002,
+      "board_ms": 2040
+    },
+    {
+      "left": 0.5137939,
+      "right": 0.5582275,
+      "cm": 56.59794,
+      "powered": true,
+      "button": false,
+      "counts": [
+        0,
+        0
+      ],
+      "yaw": -0.035504300000000016,
+      "board_ms": 2160
+    },
+    {
+      "left": 0.5140381,
+      "right": 0.5579834,
+      "cm": 56.61512,
+      "powered": true,
+      "button": false,
+      "counts": [
+        0,
+        0
+      ],
+      "yaw": -0.036096500000000004,
+      "board_ms": 2279
+    }
+  ],
+  "reason": "Setup changed",
+  "shutdown_ack": true,
+  "dispatched": 0,
+  "cause": "Encoder or sensor gate, exact trigger unavailable"
+}
