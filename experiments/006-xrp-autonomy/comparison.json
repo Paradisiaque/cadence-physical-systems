@@ -1,0 +1,389 @@
+{
+  "evaluation_seed": 729,
+  "actions": [
+    "forward",
+    "left",
+    "right",
+    "stop"
+  ],
+  "counts": [
+    40,
+    40,
+    40,
+    40
+  ],
+  "initial_effects": [
+    -0.56,
+    -0.25,
+    -0.25,
+    0.0
+  ],
+  "supervised": [
+    0.0001,
+    1e-05
+  ],
+  "actor": [
+    0.1,
+    0.01
+  ],
+  "probes": {
+    "teacher": {
+      "greedy": 160,
+      "greedy_turns": 80,
+      "confusion": [
+        [
+          40,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          40,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          40,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          40
+        ]
+      ],
+      "sampled": [
+        {
+          "temperature": 0.32,
+          "correct": 112,
+          "stops": 23,
+          "mean_target_probability": 0.6985660620029428,
+          "mean_stop_probability_on_stops": 0.5495493396878577
+        },
+        {
+          "temperature": 0.2,
+          "correct": 130,
+          "stops": 28,
+          "mean_target_probability": 0.8498922357592058,
+          "mean_stop_probability_on_stops": 0.6726763594598613
+        },
+        {
+          "temperature": 0.1,
+          "correct": 149,
+          "stops": 30,
+          "mean_target_probability": 0.9580775163016104,
+          "mean_stop_probability_on_stops": 0.8482212991229018
+        }
+      ],
+      "surprise": {
+        "agreed": 160,
+        "disagreements": 0,
+        "weights_changed": false
+      }
+    },
+    "initial_effects": {
+      "greedy": 124,
+      "greedy_turns": 44,
+      "confusion": [
+        [
+          40,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          13,
+          27,
+          0
+        ],
+        [
+          0,
+          9,
+          31,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          40
+        ]
+      ],
+      "sampled": [
+        {
+          "temperature": 0.32,
+          "correct": 85,
+          "stops": 23,
+          "mean_target_probability": 0.5378157959862083,
+          "mean_stop_probability_on_stops": 0.5462559318363374
+        },
+        {
+          "temperature": 0.2,
+          "correct": 98,
+          "stops": 28,
+          "mean_target_probability": 0.6446884970930502,
+          "mean_stop_probability_on_stops": 0.6694520169177574
+        },
+        {
+          "temperature": 0.1,
+          "correct": 113,
+          "stops": 30,
+          "mean_target_probability": 0.7334117407015475,
+          "mean_stop_probability_on_stops": 0.845839447471298
+        }
+      ],
+      "surprise": {
+        "agreed": 124,
+        "disagreements": 36,
+        "weights_changed": true
+      }
+    }
+  },
+  "actor_sweep": [
+    {
+      "eta": 0.1,
+      "eta_bias": 0.01,
+      "episodes": [
+        {
+          "seed": 880,
+          "decisions": 22,
+          "reward": 9.449368511225897,
+          "holds": 0,
+          "retained_correct": 160,
+          "retained_stops": 40,
+          "weight_l2_change": 0.0029753575679414366
+        },
+        {
+          "seed": 881,
+          "decisions": 22,
+          "reward": -4.650018841424789,
+          "holds": 9,
+          "retained_correct": 159,
+          "retained_stops": 40,
+          "weight_l2_change": 0.012890663356261886
+        },
+        {
+          "seed": 882,
+          "decisions": 22,
+          "reward": 10.415626867011804,
+          "holds": 0,
+          "retained_correct": 160,
+          "retained_stops": 40,
+          "weight_l2_change": 0.004294837603236122
+        },
+        {
+          "seed": 883,
+          "decisions": 22,
+          "reward": -5.515648464225187,
+          "holds": 8,
+          "retained_correct": 159,
+          "retained_stops": 40,
+          "weight_l2_change": 0.02008376357175342
+        },
+        {
+          "seed": 884,
+          "decisions": 22,
+          "reward": 7.876053396496102,
+          "holds": 2,
+          "retained_correct": 158,
+          "retained_stops": 40,
+          "weight_l2_change": 0.01449170614350621
+        },
+        {
+          "seed": 885,
+          "decisions": 22,
+          "reward": -10.888107622209501,
+          "holds": 6,
+          "retained_correct": 145,
+          "retained_stops": 40,
+          "weight_l2_change": 0.15178197797756637
+        }
+      ]
+    },
+    {
+      "eta": 0.001,
+      "eta_bias": 0.0001,
+      "episodes": [
+        {
+          "seed": 880,
+          "decisions": 22,
+          "reward": 9.449368511225897,
+          "holds": 0,
+          "retained_correct": 160,
+          "retained_stops": 40,
+          "weight_l2_change": 3.0030073240408827e-05
+        },
+        {
+          "seed": 881,
+          "decisions": 22,
+          "reward": -4.650018841424789,
+          "holds": 9,
+          "retained_correct": 160,
+          "retained_stops": 40,
+          "weight_l2_change": 0.00012778056721385225
+        },
+        {
+          "seed": 882,
+          "decisions": 22,
+          "reward": 10.415626867011804,
+          "holds": 0,
+          "retained_correct": 160,
+          "retained_stops": 40,
+          "weight_l2_change": 4.331752772198946e-05
+        },
+        {
+          "seed": 883,
+          "decisions": 22,
+          "reward": -5.515648464225187,
+          "holds": 8,
+          "retained_correct": 160,
+          "retained_stops": 40,
+          "weight_l2_change": 0.00019678920397409277
+        },
+        {
+          "seed": 884,
+          "decisions": 22,
+          "reward": 7.876053396496102,
+          "holds": 2,
+          "retained_correct": 160,
+          "retained_stops": 40,
+          "weight_l2_change": 0.00014275495571515416
+        },
+        {
+          "seed": 885,
+          "decisions": 22,
+          "reward": -10.888107622209501,
+          "holds": 6,
+          "retained_correct": 160,
+          "retained_stops": 40,
+          "weight_l2_change": 0.0014808215393681393
+        }
+      ]
+    },
+    {
+      "eta": 0.0001,
+      "eta_bias": 1e-05,
+      "episodes": [
+        {
+          "seed": 880,
+          "decisions": 22,
+          "reward": 9.449368511225897,
+          "holds": 0,
+          "retained_correct": 160,
+          "retained_stops": 40,
+          "weight_l2_change": 3.003275888185583e-06
+        },
+        {
+          "seed": 881,
+          "decisions": 22,
+          "reward": -4.650018841424789,
+          "holds": 9,
+          "retained_correct": 160,
+          "retained_stops": 40,
+          "weight_l2_change": 1.2777055580739548e-05
+        },
+        {
+          "seed": 882,
+          "decisions": 22,
+          "reward": 10.415626867011804,
+          "holds": 0,
+          "retained_correct": 160,
+          "retained_stops": 40,
+          "weight_l2_change": 4.332112137840613e-06
+        },
+        {
+          "seed": 883,
+          "decisions": 22,
+          "reward": -5.515648464225187,
+          "holds": 8,
+          "retained_correct": 160,
+          "retained_stops": 40,
+          "weight_l2_change": 1.967538179977971e-05
+        },
+        {
+          "seed": 884,
+          "decisions": 22,
+          "reward": 7.876053396496102,
+          "holds": 2,
+          "retained_correct": 160,
+          "retained_stops": 40,
+          "weight_l2_change": 1.4273785582956764e-05
+        },
+        {
+          "seed": 885,
+          "decisions": 22,
+          "reward": -10.888107622209501,
+          "holds": 6,
+          "retained_correct": 160,
+          "retained_stops": 40,
+          "weight_l2_change": 0.0001480458760835809
+        }
+      ]
+    },
+    {
+      "eta": 0.0,
+      "eta_bias": 0.0,
+      "episodes": [
+        {
+          "seed": 880,
+          "decisions": 22,
+          "reward": 9.449368511225897,
+          "holds": 0,
+          "retained_correct": 160,
+          "retained_stops": 40,
+          "weight_l2_change": 0.0
+        },
+        {
+          "seed": 881,
+          "decisions": 22,
+          "reward": -4.650018841424789,
+          "holds": 9,
+          "retained_correct": 160,
+          "retained_stops": 40,
+          "weight_l2_change": 0.0
+        },
+        {
+          "seed": 882,
+          "decisions": 22,
+          "reward": 10.415626867011804,
+          "holds": 0,
+          "retained_correct": 160,
+          "retained_stops": 40,
+          "weight_l2_change": 0.0
+        },
+        {
+          "seed": 883,
+          "decisions": 22,
+          "reward": -5.515648464225187,
+          "holds": 8,
+          "retained_correct": 160,
+          "retained_stops": 40,
+          "weight_l2_change": 0.0
+        },
+        {
+          "seed": 884,
+          "decisions": 22,
+          "reward": 7.876053396496102,
+          "holds": 2,
+          "retained_correct": 160,
+          "retained_stops": 40,
+          "weight_l2_change": 0.0
+        },
+        {
+          "seed": 885,
+          "decisions": 22,
+          "reward": -10.888107622209501,
+          "holds": 6,
+          "retained_correct": 160,
+          "retained_stops": 40,
+          "weight_l2_change": 0.0
+        }
+      ]
+    }
+  ]
+}

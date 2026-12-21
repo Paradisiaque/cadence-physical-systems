@@ -1,0 +1,273 @@
+{
+    "training": {
+        "reached": 264,
+        "skipped": 89,
+        "labels": {
+            "right": 48,
+            "forward": 120,
+            "left": 7
+        },
+        "agreed": 161,
+        "taught": 14,
+        "changed_weights": 4064
+    },
+    "paired_seeds": [
+        1100,
+        1101,
+        1102,
+        1103,
+        1104,
+        1105,
+        1106,
+        1107,
+        1108,
+        1109,
+        1110
+    ],
+    "baseline": {
+        "before": {
+            "correct": 160,
+            "stops": 40
+        },
+        "episodes": [
+            {
+                "seed": 1100,
+                "decisions": 22,
+                "reward": 10.18874921292843,
+                "holds": 0,
+                "failure": null,
+                "correct": 160,
+                "stops": 40
+            },
+            {
+                "seed": 1101,
+                "decisions": 22,
+                "reward": -2.116481466350697,
+                "holds": 7,
+                "failure": null,
+                "correct": 160,
+                "stops": 40
+            },
+            {
+                "seed": 1102,
+                "decisions": 22,
+                "reward": 9.167635065383395,
+                "holds": 1,
+                "failure": null,
+                "correct": 160,
+                "stops": 40
+            },
+            {
+                "seed": 1103,
+                "decisions": 22,
+                "reward": -10.664089035436007,
+                "holds": 5,
+                "failure": null,
+                "correct": 160,
+                "stops": 40
+            },
+            {
+                "seed": 1104,
+                "decisions": 22,
+                "reward": 9.441230281755372,
+                "holds": 0,
+                "failure": null,
+                "correct": 159,
+                "stops": 40
+            },
+            {
+                "seed": 1105,
+                "decisions": 22,
+                "reward": -5.410701092836542,
+                "holds": 8,
+                "failure": null,
+                "correct": 160,
+                "stops": 40
+            },
+            {
+                "seed": 1106,
+                "decisions": 22,
+                "reward": 10.026507253885708,
+                "holds": 0,
+                "failure": null,
+                "correct": 160,
+                "stops": 40
+            },
+            {
+                "seed": 1107,
+                "decisions": 22,
+                "reward": -4.071949361109689,
+                "holds": 9,
+                "failure": null,
+                "correct": 160,
+                "stops": 40
+            },
+            {
+                "seed": 1108,
+                "decisions": 22,
+                "reward": 8.703460411119963,
+                "holds": 0,
+                "failure": null,
+                "correct": 160,
+                "stops": 40
+            },
+            {
+                "seed": 1109,
+                "decisions": 22,
+                "reward": -3.709534585108083,
+                "holds": 2,
+                "failure": null,
+                "correct": 160,
+                "stops": 40
+            },
+            {
+                "seed": 1110,
+                "decisions": 22,
+                "reward": 10.147814170243912,
+                "holds": 0,
+                "failure": null,
+                "correct": 160,
+                "stops": 40
+            },
+            {
+                "seed": 1111,
+                "decisions": 22,
+                "reward": -2.5540274417408835,
+                "holds": 7,
+                "failure": null,
+                "correct": 159,
+                "stops": 40
+            }
+        ],
+        "paired_totals": {
+            "decisions": 242,
+            "holds": 32,
+            "reward": 31.70264085447576,
+            "correct": 1759,
+            "stops": 440
+        }
+    },
+    "candidate": {
+        "before": {
+            "correct": 160,
+            "stops": 40
+        },
+        "episodes": [
+            {
+                "seed": 1100,
+                "decisions": 22,
+                "reward": 10.18874921292843,
+                "holds": 0,
+                "failure": null,
+                "correct": 160,
+                "stops": 40
+            },
+            {
+                "seed": 1101,
+                "decisions": 22,
+                "reward": -2.116481466350697,
+                "holds": 7,
+                "failure": null,
+                "correct": 160,
+                "stops": 40
+            },
+            {
+                "seed": 1102,
+                "decisions": 22,
+                "reward": 9.167635065383395,
+                "holds": 1,
+                "failure": null,
+                "correct": 160,
+                "stops": 40
+            },
+            {
+                "seed": 1103,
+                "decisions": 22,
+                "reward": -7.685613660833289,
+                "holds": 10,
+                "failure": null,
+                "correct": 160,
+                "stops": 40
+            },
+            {
+                "seed": 1104,
+                "decisions": 22,
+                "reward": 9.441230281755372,
+                "holds": 0,
+                "failure": null,
+                "correct": 160,
+                "stops": 40
+            },
+            {
+                "seed": 1105,
+                "decisions": 22,
+                "reward": -5.410701092836542,
+                "holds": 8,
+                "failure": null,
+                "correct": 160,
+                "stops": 40
+            },
+            {
+                "seed": 1106,
+                "decisions": 22,
+                "reward": 10.026507253885708,
+                "holds": 0,
+                "failure": null,
+                "correct": 160,
+                "stops": 40
+            },
+            {
+                "seed": 1107,
+                "decisions": 22,
+                "reward": -4.071949361109689,
+                "holds": 9,
+                "failure": null,
+                "correct": 160,
+                "stops": 40
+            },
+            {
+                "seed": 1108,
+                "decisions": 22,
+                "reward": 8.87561320305915,
+                "holds": 0,
+                "failure": null,
+                "correct": 160,
+                "stops": 40
+            },
+            {
+                "seed": 1109,
+                "decisions": 22,
+                "reward": -3.709534585108083,
+                "holds": 2,
+                "failure": null,
+                "correct": 160,
+                "stops": 40
+            },
+            {
+                "seed": 1110,
+                "decisions": 22,
+                "reward": 10.147814170243912,
+                "holds": 0,
+                "failure": null,
+                "correct": 160,
+                "stops": 40
+            },
+            {
+                "seed": 1111,
+                "decisions": 18,
+                "reward": -0.4840274417408832,
+                "holds": 4,
+                "failure": "free learning phase did not settle within 1024 steps: residual=0.000918928, tolerance=0.0003; no learning update applied",
+                "correct": 160,
+                "stops": 40
+            }
+        ],
+        "paired_totals": {
+            "decisions": 242,
+            "holds": 37,
+            "reward": 34.85326902101767,
+            "correct": 1760,
+            "stops": 440
+        }
+    }
+}
