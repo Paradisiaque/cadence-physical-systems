@@ -4,6 +4,7 @@ from datetime import datetime
 from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import math
 from pathlib import Path
 import secrets
 import subprocess
@@ -45,6 +46,23 @@ def encode(body):
 
 def packet(brain, row, decision):
     return {**row, **decision, **trace(brain, row, decision)}
+
+
+def archive_packet(brain, row):
+    """Verify a historical decision and reconstruct its sweeps on this CPU."""
+    current = evaluate(brain, row)
+    for field in ("choice", "steps", "qualified", "budget", "tolerance"):
+        if current[field] != row[field]:
+            raise ValueError(f"Archived decision differs on {field}")
+    # For residuals near 1e-9 a purely relative test demands agreement to
+    # 1e-19 across CPUs. Allow final-digit roundoff only for archived data.
+    if (not current["qualified"] or not 0 <= row["residual"] <= row["tolerance"]
+            or not math.isclose(current["residual"], row["residual"],
+                                rel_tol=1e-10, abs_tol=1e-14)):
+        raise ValueError("Archived settlement residual differs from reconstruction")
+    # Keep measured timings and residuals intact. The trace independently
+    # checks the local solve, including every stopping and action condition.
+    return {**row, **trace(brain, row, current)}
 
 
 @lru_cache(maxsize=2)
@@ -105,7 +123,7 @@ def study(source):
         from learn_distance import fit_archive
         from replay import replay
         rows = replay(fit_archive()[0])
-    frames=[packet(brain,row,row) for row in rows]
+    frames=[archive_packet(brain,row) for row in rows]
     return encode(dict(source=source,graph=graph(brain),frames=frames))
 
 

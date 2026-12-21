@@ -30,6 +30,18 @@ class TheaterTests(TestCase):
                 self.assertAlmostEqual(f["residuals"][-1],f["residual"],places=12)
             self.assertEqual("track" in result,key=="course")
 
+    def test_archive_preserves_measurements_and_rejects_changed_decisions(self):
+        brain = create_brain()
+        row = dict(self.row, **self.answer)
+        row["residual"] += 1e-15
+        replay = theater.archive_packet(brain, row)
+        self.assertEqual(replay["residual"], row["residual"])
+        self.assertEqual(replay["settle_ms"], row["settle_ms"])
+        for change in (dict(residual=row["residual"] + 1e-8), dict(choice=None),
+                       dict(steps=row["steps"] + 1), dict(qualified=False)):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                theater.archive_packet(brain, dict(row, **change))
+
     def test_live_and_refusal(self):
         with mock.patch("theater.read_event",return_value=None), mock.patch("theater.urlopen") as upstream, mock.patch("theater.model",return_value=(create_brain(),{})):
             for change,ok in [({},True),({"age_ms":2000},False),({"qualified":False},False),({"connected":False},False)]:
