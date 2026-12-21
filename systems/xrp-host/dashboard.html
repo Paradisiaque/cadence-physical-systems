@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>XRP lab · Project PAI</title>
+<style>
+:root{--bg:#101113;--panel:#17191c;--ink:#f2f3f4;--muted:#acb2bc;--line:#303337;--accent:#ff8048;--teal:#75dfcf;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+h1,h2,p{margin:0}h1{font-size:1.12rem;letter-spacing:-.035em}h2{font-size:1rem;font-weight:600;letter-spacing:-.02em}
+header,.row,.pair,.meta,.actions,button,.readout,.hardware,.key,.numbers{display:flex;align-items:center}
+.row,.readout,.numbers,.hardware{justify-content:space-between;gap:8px}
+.pair{gap:9px}.meta{gap:16px;color:var(--muted);font-size:.875rem}
+header{border-bottom:1px solid var(--line);min-height:64px;background:#131417}
+.wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+header .wrap{flex-wrap:wrap;padding:12px 0}
+.brand{font-weight:650;letter-spacing:-.035em}
+.sep{width:1px;height:19px;background:#3b3e44;margin:0 6px}
+svg{display:block;flex-shrink:0}
+.ico{width:18px;height:18px;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#connection{display:flex;align-items:center;gap:7px}
+#transportNote:not(:empty){font-size:.86rem;margin-bottom:12px;overflow-wrap:anywhere}
+#connection:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}
+.good{color:var(--teal)}.warn{color:#ffae77}
+main{padding:18px 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+section{min-width:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.heading{height:51px;padding:0 18px;border-bottom:1px solid var(--line)}
+.heading svg{color:var(--muted)}
+.mono{font-family:var(--mono);font-size:.79rem;letter-spacing:.005em}
+.muted{color:var(--muted)}
+.figure{position:relative;height:clamp(245px,33vh,329px);overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 58%,#31394077,transparent 70%),#141619}
+.figure:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#3a4046 1px,transparent 1.1px);background-size:17px 17px;mask-image:radial-gradient(ellipse,#000 15%,transparent 84%);z-index:-1}
+.figure>svg{width:100%;height:100%}
+.figure text{font-family:var(--mono);font-size:12px;fill:var(--muted)}
+.figure .value{font-size:17px;fill:var(--teal);font-weight:600}
+.figure #range{font-size:21px}
+.sensor{fill:var(--teal);opacity:.15}
+.hardware{min-height:43px;padding:8px 17px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted);flex-wrap:wrap}
+.hardware b{font-weight:500;color:#e0e3e7}
+.network{display:flex;flex-direction:column}
+.network .heading{flex-shrink:0}
+.brain{padding:15px 19px;display:flex;flex:1;flex-direction:column;justify-content:space-between;gap:13px}
+.readout{align-items:flex-start}
+.key{font-size:.875rem;color:var(--muted);gap:7px}
+#choice{font-size:clamp(1.7rem,3.2vw,2.1rem);letter-spacing:-.04em;font-weight:600;line-height:1.25;color:var(--accent)}
+#choice.idle{color:#c1c6ce}
+#classState{font-size:.81rem;line-height:1.45;padding:4px 8px;border-radius:6px;background:#25282d;color:#d0d5dc}
+.metrics{border-top:1px solid var(--line);padding-top:11px;display:grid;gap:8px}
+.numbers{font-size:.875rem;color:var(--muted)}
+.numbers output{font-size:.83rem;font-family:var(--mono);color:var(--ink)}
+.track{height:5px;border-radius:4px;background:#373b41;position:relative}
+.track i{display:block;border-radius:4px;height:100%;width:0;background:var(--accent);transition:width .18s ease}
+#resBar{background:var(--teal)}
+#threshold{height:11px;width:2px;position:absolute;top:-3px;background:#fafafa;display:none;border-radius:2px}
+.metricHelp{font-size:.8rem;color:var(--muted);line-height:1.4}
+.teach{margin-top:16px;padding:16px 19px}
+.teach .row{margin-bottom:6px;flex-wrap:wrap}
+.teach h2{font-size:1.1rem}
+#total{color:var(--teal);font-family:var(--mono);font-size:.82rem}
+.intro{font-size:.94rem;line-height:1.45;color:#c3c8ce}
+.actions{gap:9px;align-items:stretch;margin:13px 0}
+button{cursor:pointer;flex:1;flex-direction:column;gap:6px;background:#22252a;border:1px solid #42474e;border-radius:11px;color:var(--ink);font:inherit;min-width:0;padding:12px 5px 10px;transition:background .15s,border-color .15s}
+button .pair{font-weight:570;gap:7px}
+button .ico{color:var(--accent);width:19px;height:19px}
+button .why{font-size:.8rem;color:#b1b8c2;line-height:1.35}
+button .count{font-family:var(--mono);font-size:.77rem;color:#b8bfc8;white-space:nowrap}
+button:not(:disabled):hover{background:#352820;border-color:#d07348}
+button:not(:disabled):active{background:#52311f}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:disabled{cursor:default;background:#1b1d21;border-color:#30343a;color:#a5abb4}
+button:disabled .ico{color:#848d98}
+button:disabled .why,button:disabled .count{color:#98a0ac}
+button.saved{background:#17322e;border-color:#438f85}
+#feedback{min-height:23px;font-size:.9rem;line-height:1.45}
+.foot{font-size:.82rem;padding:12px 3px 0;color:var(--muted);text-align:center}
+@media(min-width:1000px){main{padding-top:26px}.grid{gap:20px}.teach{margin-top:20px;padding:21px 24px}.brain{padding:20px 24px}.heading,.hardware{padding-left:23px;padding-right:23px}.actions{margin:17px 0;gap:12px}.figure{height:clamp(270px,34vh,340px)}button{padding:16px 8px}.metricHelp,.hardware,button .why{font-size:.89rem}.intro{font-size:1rem}}
+@media(max-width:760px){.wrap{width:calc(100% - 24px)}.grid{gap:10px}.heading{padding:0 13px}.brain,.teach{padding:13px}.hardware{padding:8px 12px}.actions{gap:6px}.meta{gap:11px}button .pair{font-size:.92rem}.brand,.sep{display:none}}
+@media(max-width:670px){.grid{grid-template-columns:1fr}.figure{height:252px}.brain{gap:13px}.teach{margin-top:10px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions button:last-child{grid-column:1/-1;flex-direction:row;justify-content:center;gap:12px}.meta{font-size:.8rem}header .wrap{padding:11px 0}header{min-height:54px}h1{font-size:1rem}main{padding-top:12px}.heading{height:43px}.foot{padding-bottom:10px}}
+@media(max-width:440px){header .wrap{display:grid;grid-template-columns:1fr auto}.meta{display:contents}.lock{grid-column:1/-1;justify-content:flex-start}.figure{height:235px}.actions button:last-child{flex-wrap:wrap}.teach .row{gap:3px 10px}.numbers output{font-size:.79rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+details{color:var(--muted);font-size:.93rem;line-height:1.5;padding:16px 0 32px;max-width:840px;margin:auto}
+summary{cursor:pointer;color:var(--teal);text-align:center;font-weight:550;padding:6px 0}
+details strong{color:var(--ink)}
+details p{margin:10px 0}
+#nearfar{color:var(--teal)}
+#replay{background:#181a1e;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+#replay .row{gap:12px;flex-wrap:wrap}
+#sample{width:100%;margin:13px 0;accent-color:var(--teal);cursor:pointer}
+#sampleName{color:var(--teal)}
+#sampleData{font: .85rem/1.5 var(--mono);color:var(--ink);word-spacing:.06em}
+#replay small{display:block;margin-top:6px}
+.brain-link{color:#84ebdb;font-weight:550;text-decoration:none;border:1px solid #35504f;border-radius:8px;display:inline-flex;align-items:center;padding:6px 11px;gap:7px}
+.brain-link:hover{border-color:#84ebdb;background:#102927}
+@media(max-width:560px){.brain-link{padding:5px}.brain-link svg{display:none}}
+@media(max-width:440px){.brain-link{grid-column:1/-1;grid-row:3;justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap row">
+    <div class="pair">
+      <svg width="27" height="29" viewBox="0 0 28 30" aria-hidden="true"><path fill="#ff8048" d="M2 8 14 1l12 7v6l-12 7-6-3.5v8L2 29zm6 3.5 6 3.5 6-3.5L14 8z" fill-rule="evenodd"/></svg>
+      <span class="brand">Project PAI</span><span class="sep"></span><h1>XRP lab</h1>
+    </div>
+    <div class="meta"><a href="http://127.0.0.1:8792/brain" class="brain-link" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="12" rx="11" ry="6" transform="rotate(-35 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="6" transform="rotate(35 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>Brain view</a><span id="connection" role="status">Connecting</span><span class="pair lock"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Observation only</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <p id="transportNote" class="muted" role="status"></p>
+  <div class="grid">
+    <section aria-labelledby="sensing">
+      <div class="heading row">
+        <h2 id="sensing" class="pair"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg>XRP sensors</h2>
+        <span id="age" class="mono muted">No frame</span>
+      </div>
+      <div class="figure">
+        <svg viewBox="0 0 350 245" role="img" aria-labelledby="robotTitle robotReadings">
+          <title id="robotTitle">XRP robot viewed from above, facing forward</title>
+          <desc id="robotReadings">Waiting for a sensor frame</desc>
+          <defs>
+            <linearGradient id="rail" x2=".6" y2="1"><stop stop-color="#c0c7ce"/><stop offset=".55" stop-color="#939ea7"/><stop offset="1" stop-color="#707d89"/></linearGradient>
+            <linearGradient id="rim"><stop stop-color="#66727f"/><stop offset=".35" stop-color="#eef2f5"/><stop offset=".8" stop-color="#959faa"/><stop offset="1" stop-color="#5c6975"/></linearGradient>
+            <linearGradient id="pcb" x2=".8" y2="1"><stop stop-color="#ff493c"/><stop offset=".5" stop-color="#c72120"/><stop offset="1" stop-color="#82151a"/></linearGradient>
+            <linearGradient id="tire"><stop stop-color="#090a0b"/><stop offset=".48" stop-color="#44464b"/><stop offset="1" stop-color="#0b0c0d"/></linearGradient>
+            <g id="side">
+              <rect x="101" y="136" width="12" height="51" rx="5" fill="url(#tire)" stroke="#737982"/>
+              <path d="M103 142v38m8-38v38" stroke="#9ba1ab" stroke-width="1.1"/>
+              <path d="M112 159h12" stroke="url(#rim)" stroke-width="6"/>
+              <rect x="119" y="114" width="16" height="52" rx="4" fill="#ed2725"/>
+              <path d="M97 107h42v82h-23v-55q0-4-4-4H97zm23 6v15h13v-15z" fill="url(#rail)" fill-rule="evenodd"/>
+              <path d="M146 107v83m-8-78h8m-8 25h8m-8 42h8" fill="none" stroke="#9fa8b0" stroke-width="3"/>
+              <circle cx="104" cy="65" r="13" fill="url(#rail)" stroke="#c3ccd3"/>
+              <circle cx="104" cy="65" r="6" fill="#50555d"/>
+              <circle cx="104" cy="64" r="4.5" fill="#e2ddd3"/>
+              <path d="M95 79v100" stroke="#444c54" stroke-width="3"/>
+              <path d="M95 83v97" stroke="#24282d" stroke-dasharray="3 20" stroke-width="3"/>
+            </g>
+            <g id="header">
+              <rect width="5" height="44" fill="#17181d" stroke="#373738"/>
+              <path d="M1.4 1v42m2.4-42v42" stroke="#646875" stroke-width="1.25" stroke-dasharray="1.4 1.4"/>
+            </g>
+          </defs>
+          <path d="M149 48q26-19 52 0m-45 5q19-13 38 0m-30 5q11-8 22 0" fill="none" stroke="#75dfcf" opacity=".55" stroke-linecap="round"/>
+          <text id="range" class="value" text-anchor="middle" x="175" y="25">— cm</text>
+          <g fill="none" stroke-linejoin="round">
+            <path d="M95 65v116q0 13 13 13h134q13 0 13-13V65M95 104h160" stroke="#050709" stroke-width="14" transform="translate(0 4)" opacity=".56"/>
+            <path d="M95 65v116q0 13 13 13h134q13 0 13-13V65M95 104h160" stroke="url(#rail)" stroke-width="10"/>
+            <path d="M95 65v116q0 13 13 13h134q13 0 13-13V65M95 104h160" stroke="#515d68" stroke-width="3"/>
+          </g>
+          <use href="#side"/><use href="#side" transform="translate(350 0) scale(-1 1)"/>
+          <path d="M146 161h58v14h-58z" fill="#798590"/><circle cx="175" cy="168" r="7" fill="#25292e" stroke="#a8b1bb" stroke-width="3"/>
+          <rect x="148" y="110" width="54" height="47" rx="2" fill="url(#pcb)" stroke="#6d1513"/>
+          <g fill="#eae6dc"><path d="M149 111h50v4h-50zM150 118h4v18h-4zM196 118h4v18h-4z"/><path d="M169 110h12v13h-12z" fill="#218568"/></g>
+          <rect x="170" y="113" width="10" height="9" rx="1" fill="url(#rim)"/>
+          <rect x="170" y="129" width="10" height="10" fill="#23252b" stroke="#9d9995" stroke-dasharray="1 1"/>
+          <use href="#header" x="163" y="112"/><use href="#header" x="182" y="112"/>
+          <path d="M157 121h4m-4 4h4m-4 4h4m-4 5h4m-4 4h4m8 5h11m9-23h4m-4 7h4m-4 6h4" fill="none" stroke="#d9c8a3" stroke-width="1.5"/>
+          <rect x="171" y="151" width="8" height="6" fill="url(#rim)"/>
+          <path d="M193 147v14" stroke="#18191d" stroke-width="7"/><path d="M193 158v12q0 13-7 6l-2-10" fill="none" stroke="#ef5b43" stroke-width="1.7"/>
+          <g fill="none" stroke-width="1.65">
+            <path d="M152 122q-14 31-11 1M198 122q14 31 11 1" stroke="#f2be47"/>
+            <path d="M154 123q-15 29-11 3M196 123q15 29 11 3" stroke="#5095f6"/>
+            <path d="M156 113q-33-15-14-25l31-3m21 28q33-15 14-25l-31-3" stroke="#f8bc40"/>
+            <path d="M158 113q-33-15-14-23l29-3m19 26q33-15 14-23l-29-3" stroke="#4686e6"/>
+            <path d="M152 141q-13 50 41 57" stroke="#ef503b"/>
+          </g>
+          <path d="M160 104V86h30v18" fill="none" stroke="#a7b0ba" stroke-width="5"/>
+          <rect x="156" y="83" width="38" height="7" rx="1" fill="#bc2323"/>
+          <g fill="url(#rim)" stroke="#4c545f"><rect x="158" y="72" width="13" height="13" rx="2"/><rect x="179" y="72" width="13" height="13" rx="2"/></g>
+          <path d="M159 74h11m10 0h11" stroke="#f0f3f7" stroke-width="1.4"/>
+          <g stroke="#75dfcf" stroke-width="1.2" fill="none">
+            <path d="M148 95H72m130 0h76" stroke-dasharray="2 3" opacity=".78"/>
+            <rect x="148" y="91" width="9" height="8" rx="2" fill="#172b2e"/><rect x="193" y="91" width="9" height="8" rx="2" fill="#172b2e"/>
+          </g>
+          <rect class="sensor" id="leftLight" x="149" y="92" width="7" height="6" rx="1"/><rect class="sensor" id="rightLight" x="194" y="92" width="7" height="6" rx="1"/>
+          <g text-anchor="middle">
+            <text x="41" y="77">Left line</text><text x="309" y="77">Right line</text>
+            <text id="left" class="value" x="41" y="100">—</text><text id="right" class="value" x="309" y="100">—</text>
+            <rect x="15" y="109" width="52" height="3" rx="1.5" fill="#323c3e"/><rect x="283" y="109" width="52" height="3" rx="1.5" fill="#323c3e"/>
+            <rect id="leftLine" x="15" y="109" width="0" height="3" rx="1.5" fill="#75dfcf"/><rect id="rightLine" x="283" y="109" width="0" height="3" rx="1.5" fill="#75dfcf"/>
+          </g>
+          <text transform="translate(216 177) rotate(-90)" style="font-weight:700;fill:#46525d">XRP</text>
+          <rect x="185" y="194" width="21" height="19" rx="2" fill="#282a2f" stroke="#737c83"/>
+          <path d="M194 191v22m12-7h7" stroke="#9ca7b2" stroke-width="5"/>
+          <path d="M212 207v-39h5v-17h-4" fill="none" stroke="url(#rail)" stroke-width="7" stroke-linejoin="round"/>
+          <text text-anchor="middle" x="175" y="233">Top view</text>
+        </svg>
+      </div>
+      <div class="hardware"><span>Distance model <b id="nearfar">—</b></span><span>Motor power <b id="power">—</b></span><span>Button <b id="button">—</b></span></div>
+    </section>
+    <section class="network" aria-labelledby="networkTitle">
+      <div class="heading row">
+        <h2 id="networkTitle" class="pair"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="m8 6 8 5m-8 7 8-5M5 8v8"/></svg>Cadence · navigation</h2>
+        <span id="settled" class="mono muted">Waiting</span>
+      </div>
+      <div class="brain">
+        <div class="readout">
+          <div><p class="key">Proposed action</p><p id="choice" class="idle">—</p></div>
+          <span id="classState">No data</span>
+        </div>
+        <div class="metrics">
+          <div class="numbers"><span>Settling sweeps</span><output id="steps">—</output></div>
+          <div class="track"><i id="stepBar"></i></div>
+          <div class="numbers"><span>Residual / tolerance</span><output id="residual">—</output></div>
+          <div class="track"><i id="resBar"></i><span id="threshold"></span></div>
+          <p class="metricHelp">Each sweep updates the network. A residual below the white mark means the answer has settled. It can still be wrong.</p>
+        </div>
+      </div>
+      <div class="hardware"><span>Settling time <b id="time">—</b></span><span>Accepted <b id="accepted">—</b></span></div>
+    </section>
+  </div>
+  <div class="row" style="margin:16px 4px 0;gap:8px;flex-wrap:wrap">
+    <a href="/prep" class="brain-link">First wheel check →</a>
+    <span class="mono muted" id="gate">Wheel interlock · waiting for readings</span>
+  </div>
+  <section class="teach" aria-labelledby="teachTitle">
+    <div class="row"><h2 id="teachTitle">Observe &amp; teach</h2><span id="total">Waiting for examples</span></div>
+    <p class="intro">Keep motor power off. Each button teaches the current sensor readings and resets the wheel checks. For the first test, use only Stop and Forward on the same surface.</p>
+    <div class="actions">
+      <button disabled data-action="stop"><span class="pair"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>Stop</span><span class="why">Lost tape or blocked</span><span class="count">—</span></button>
+      <button disabled data-action="left"><span class="pair"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 20v-7a5 5 0 0 0-5-5H4m5-5L4 8l5 5"/></svg>Left</span><span class="why">Tape on left only</span><span class="count">—</span></button>
+      <button disabled data-action="forward"><span class="pair"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>Forward</span><span class="why">Clear ahead, over 30 cm</span><span class="count">—</span></button>
+      <button disabled data-action="right"><span class="pair"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7a5 5 0 0 1 5-5h10m-5-5 5 5-5 5"/></svg>Right</span><span class="why">Tape on right only</span><span class="count">—</span></button>
+      <button disabled data-action="signal"><span class="pair"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 1c5-5 9 4 15 0v10c-6 4-10-5-15 0"/></svg>Signal</span><span class="why">Both on tape at 20 cm</span><span class="count">—</span></button>
+    </div>
+    <p id="feedback" class="muted" role="status" aria-live="polite">Waiting for the first sensor frame.</p>
+  </section>
+  <p class="foot">The distance model learned Near and Far from two recordings (16 and 35 cm). Other distances are unverified. Only raw range is used for the distance interlock. These buttons save lessons on this Mac and cannot move the robot.</p>
+  <details>
+    <summary>What did Cadence learn on December 19?</summary>
+    <p><strong>180 out of 180 sensor readings settled.</strong> The Mac ran the navigation network on three batches of 60 readings with motor power off. It took a median of 2.91 ms to produce a proposal. A stable proposal can still be wrong.</p>
+    <p><strong>Near or Far?</strong> A separate Cadence network learned from 30 readings at each of two positions. The sensor medians were 16.34 cm and 35.40 cm. On the remaining 60 readings it went from 30 to 60 correct. After moving the target again, the sensor read a median of 17.94 cm. The saved network called all 60 fresh readings Near.</p>
+    <div id="replay" hidden>
+      <div class="row"><label for="sample"><strong>Explore saved readings</strong></label><span id="sampleName"></span></div>
+      <input id="sample" type="range" min="1" max="180" value="121" step="1" aria-describedby="sampleData">
+      <output id="sampleData" for="sample"></output>
+      <small>Drag across the three positions. The Near and Far labels come from replaying these readings through the saved model. This does not change live data or teach the robot.</small>
+    </div>
+    <p>These are repeated measurements at three positions. A simple cutoff could also separate the two groups. Predictions outside these distances are untested.</p>
+    <p><strong>Next experiment</strong> &nbsp;Teach the navigation network using the buttons above. Test it on new poses before choosing a label. This screen cannot command movement. Each real action requires the separate supervised program and a fresh press of the XRP’s USER button.</p>
+  </details>
+</main>
+<script>
+'use strict'
+const el = id => document.getElementById(id)
+const actions = {stop:'Stop',forward:'Forward',left:'Left',right:'Right',signal:'Signal'}
+const buttons = [...document.querySelectorAll('[data-action]')]
+const finite = Number.isFinite
+const show = (id,value) => { if(el(id).textContent !== String(value)) el(id).textContent = value }
+const pct = v => Math.max(0,Math.min(1,v))
+const dash = '—'
+let state = null, sentAt = 0, saving = false, unavailable = false
+let note = '', noteUntil = 0, noteStyle = '', lastSaved = ''
+const age = () => finite(state?.age_ms) && state.age_ms >= 0 ? state.age_ms + performance.now()-sentAt : Infinity
+const fresh = () => !!state?.connected && age() <= 2000
+const valid = () => fresh() && Number.isInteger(state.frame) && finite(state.cm) && state.cm > 0 &&
+  [state.left,state.right].every(n=>finite(n) && n>=0 && n<=1)
+function allowed(action) {
+  if (saving || !valid() || state.powered !== false || !state.token) return false
+  if (action === 'stop') return true
+  return action === 'signal' ? state.cm >= 15 && state.cm <= 25 : state.cm > 30
+}
+function info(message,style='muted'){
+  show('feedback',message)
+  el('feedback').className=style
+}
+function update(){
+  const live = fresh(), ready = valid(), s = live ? state : {}
+  const stale = state?.connected && !live
+  const link=s.transport==='ble'?' · Bluetooth':s.transport==='usb'?' · USB':''
+  show('connection',live ? (ready?'Live':'Invalid frame')+link : stale?'Stale':'Offline')
+  show('transportNote',stale?'':state?.transport_note||'')
+  el('connection').className=ready?'good':'warn'
+  show('age',live && Number.isInteger(s.frame) ? '#'+s.frame+' · '+Math.round(age())+' ms' : stale?'Over 2 s':'No frame')
+  const inRange=(s.cm>=16.01375&&s.cm<=18.59106)||(s.cm>=32.01031&&s.cm<=35.41237)
+  show('nearfar',ready && s.proximity ? (inRange?s.proximity:'Unverified') : dash)
+  show('gate',!ready?'Wheels blocked · no valid reading':s.cm<=30?'Wheels blocked · 30 cm or closer':'Over 30 cm · preview only')
+  el('gate').className='mono '+(!ready||s.cm<=30?'warn':'muted')
+  show('range',finite(s.cm) && s.cm>0?s.cm.toFixed(1)+' cm':'— cm')
+  for(const side of ['left','right']){
+    const n=s[side], ok=finite(n)&&n>=0&&n<=1
+    show(side,ok?n.toFixed(2):dash)
+    el(side+'Light').style.opacity=ok?.15+.85*n:.15
+    el(side+'Line').setAttribute('width',ok?n*52:0)
+  }
+  show('robotReadings', 'Range '+el('range').textContent+', left line '+el('left').textContent+', right line '+el('right').textContent)
+  show('power',typeof s.powered==='boolean' ? s.powered?'On':'Off' : dash)
+  show('button',typeof s.button==='boolean' ? s.button?'Pressed':'Released' : dash)
+  const all=buttons.map(b=>state?.taught?.[b.dataset.action])
+  const total=all.every(n=>Number.isInteger(n)&&n>=0)?all.reduce((a,b)=>a+b,0):null
+  show('teachTitle',state?.stand?'Raised chassis · bench only':'Observe & teach')
+  show('total',total==null?'No counts':total+' local example'+(total===1?'':'s'))
+  show('classState',total==null?'No data':total===0?'Untrained':'Taught')
+  const proposed=ready && s.qualified===true && Object.hasOwn(actions,s.choice)
+  show('choice',proposed?actions[s.choice]:ready && s.qualified===false?'No decision':dash)
+  el('choice').className=proposed?'':'idle'
+  show('settled',!ready || typeof s.qualified!=='boolean'?'Waiting':s.qualified?'Settled':'Unsettled')
+  el('settled').className='mono '+(!ready?'muted':s.qualified?'good':'warn')
+  const hasSteps=ready && finite(s.steps) && finite(s.budget) && s.budget>0
+  show('steps',hasSteps?s.steps+' / '+s.budget:dash)
+  el('stepBar').style.width=(hasSteps?100*pct(s.steps/s.budget):0)+'%'
+  const measured=ready && finite(s.residual) && s.residual>=0 && finite(s.tolerance) && s.tolerance>0
+  const fmt=n=>n===0?'0':n>=.001&&n<100?String(Number(n.toPrecision(2))):n.toExponential(1)
+  show('residual',measured?fmt(s.residual)+' / '+fmt(s.tolerance):dash)
+  // Place the tolerance at the midpoint of a log scale spanning ±9 orders of magnitude.
+  const level=measured?pct(.5+Math.log10(s.residual/s.tolerance)/18):0
+  el('resBar').style.width=100*level+'%'
+  el('resBar').style.background=measured && s.residual>s.tolerance?'var(--accent)':'var(--teal)'
+  el('threshold').style.cssText=measured?'display:block;left:50%':'display:none'
+  show('time',ready && finite(s.settle_ms)?s.settle_ms.toFixed(1)+' ms':dash)
+  show('accepted',finite(s.accepted)&&finite(s.samples)?s.accepted+' / '+s.samples:dash)
+  const activeNote=performance.now()<noteUntil
+  buttons.forEach((b,i)=>{
+    b.disabled=!allowed(b.dataset.action)
+    const text=finite(all[i])?all[i]+' saved':dash
+    if(b.querySelector('.count').textContent!==text)b.querySelector('.count').textContent=text
+    b.classList.toggle('saved',activeNote && b.dataset.action===lastSaved)
+    b.title=b.disabled && ready ? b.dataset.action==='signal'?'Place the target 15–25 cm away.':b.dataset.action==='stop'?'Waiting for a fresh frame.':'Leave more than 30 cm clear in front.' : 'Save this example locally'
+  })
+  if(saving)return info('Saving this example…')
+  if(activeNote)return info(note,noteStyle)
+  if(!ready)return info(unavailable?'Cannot reach the local lab. Retrying…':stale?'Sensor frame expired. Waiting for fresh readings.':state?.message || (live?'Waiting for valid distance and line readings.':'Waiting for the XRP to connect.'),'warn')
+  if(s.powered!==false)return info('Switch motor power off to teach.','warn')
+  if(!s.token)return info('Teaching is unavailable for this session.','warn')
+  const limits=s.cm>30?'Forward and turn lessons are available. Teach Signal at 15–25 cm.':s.cm>=15 && s.cm<=25?'Signal is available. Forward and turns need more than 30 cm.':'Forward and turns need over 30 cm. Teach Signal at 15–25 cm.'
+  info((total===0?'Initial proposals are arbitrary. ':'')+limits)
+}
+async function request(path,options,timeout){
+  const abort=new AbortController()
+  const timer=setTimeout(()=>abort.abort(),timeout)
+  try{
+    const response=await fetch(path,{...options,cache:'no-store',signal:abort.signal})
+    const data=await response.json()
+    if(!response.ok || !data || typeof data!=='object')throw Error(data?.message || 'The local lab did not respond.')
+    return data
+  }finally{clearTimeout(timer)}
+}
+async function loadRecordings(){
+  const frames=await request('/recordings',{},4000)
+  if(!frames?.length)return
+  const slider=el('sample')
+  slider.max=frames.length
+  function draw(){
+    const f=frames[Number(slider.value)-1]
+    show('sampleName',f.position+' · '+f.frame+' / '+frames.length)
+    show('sampleData',[f.cm.toFixed(2)+' cm',f.proximity||'No decision','Left '+f.left.toFixed(3),'Right '+f.right.toFixed(3),f.settle_ms.toFixed(2)+' ms'].join('  ·  '))
+  }
+  slider.addEventListener('input',draw)
+  draw()
+  el('replay').hidden=false
+}
+loadRecordings().catch(()=>{})
+async function poll(){
+  const started=performance.now()
+  try{
+    state=await request('/state',{},1850)
+    sentAt=started
+    unavailable=false
+  }catch{
+    state=null
+    unavailable=true
+  }
+  update()
+  setTimeout(poll,Math.max(50,330-(performance.now()-started)))
+}
+for(const b of buttons)b.addEventListener('click',async()=>{
+  const action=b.dataset.action
+  if(!allowed(action)){update();return}
+  const {frame,token}=state
+  saving=true
+  lastSaved=''
+  update()
+  try{
+    const r=await request('/teach',{method:'POST',headers:{'Content-Type':'application/json','X-PAI-Token':token},body:JSON.stringify({frame,action})},8000)
+    if(!r.ok)throw Error(r.message || 'Example was not saved. Try a fresh frame.')
+    note=r.message || actions[action]+' saved locally for frame '+frame+'.'
+    noteStyle='good'
+    lastSaved=action
+  }catch(error){
+    note=error.name==='AbortError'||error instanceof TypeError?'Save unconfirmed. Check the counts before retrying.':error.message
+    noteStyle='warn'
+  }finally{
+    saving=false
+    noteUntil=performance.now()+3500
+    update()
+  }
+})
+setInterval(()=>{if(state?.connected && age()>2000)update()},100)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()})
+poll()
+</script>
+</body>
+</html>
