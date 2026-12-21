@@ -1,0 +1,1063 @@
+{
+  "training": {
+    "first": [
+      128,
+      214
+    ],
+    "mixed": [
+      214,
+      214
+    ],
+    "reached": 337,
+    "disagreements": 79,
+    "replayed": 62,
+    "final": [
+      269,
+      276
+    ],
+    "weights": "112bfe0dfcaa7d6f7b747223bcf4d0b3ec59e06b6a6a889ef47956d86fe8ea91",
+    "neurons": 228,
+    "synapses": 6800,
+    "map_cells": [
+      65,
+      65
+    ],
+    "updates": 144
+  },
+  "recall": {
+    "memorized": 96,
+    "cleared": 48,
+    "tests": 96
+  },
+  "stop_cases": {
+    "stop": 94,
+    "right": 2
+  },
+  "summary": {
+    "remembered": {
+      "rooms": 16,
+      "decisions": 1573,
+      "collisions": 0,
+      "min_gap_cm": 9.49,
+      "travel_m": 40.922,
+      "visited_cells": 333,
+      "rooms_stopped": 14,
+      "near_nonstop": 1,
+      "refusals": 0,
+      "outside": 0,
+      "actions": {
+        "forward": 965,
+        "left": 44,
+        "right": 550,
+        "stop": 14
+      }
+    },
+    "current_only": {
+      "rooms": 16,
+      "decisions": 1008,
+      "collisions": 4,
+      "min_gap_cm": -0.3,
+      "travel_m": 29.088,
+      "visited_cells": 246,
+      "rooms_stopped": 9,
+      "near_nonstop": 0,
+      "refusals": 0,
+      "outside": 0,
+      "actions": {
+        "forward": 792,
+        "left": 6,
+        "right": 201,
+        "stop": 9
+      }
+    },
+    "distance_rule": {
+      "rooms": 16,
+      "decisions": 919,
+      "collisions": 5,
+      "min_gap_cm": -0.3,
+      "travel_m": 26.555,
+      "visited_cells": 230,
+      "rooms_stopped": 9,
+      "near_nonstop": 0,
+      "refusals": 0,
+      "outside": 0,
+      "actions": {
+        "forward": 726,
+        "left": 0,
+        "right": 184,
+        "stop": 9
+      }
+    },
+    "one_pulse": {
+      "rooms": 8,
+      "decisions": 1845,
+      "collisions": 0,
+      "min_gap_cm": 11.87,
+      "travel_m": 8.531,
+      "visited_cells": 82,
+      "rooms_stopped": 1,
+      "near_nonstop": 0,
+      "refusals": 0,
+      "outside": 0,
+      "actions": {
+        "forward": 1309,
+        "left": 17,
+        "right": 518,
+        "stop": 1
+      }
+    }
+  },
+  "rooms": {
+    "remembered": [
+      {
+        "seed": 8100,
+        "actions": {
+          "forward": 76,
+          "right": 39,
+          "stop": 1
+        },
+        "decisions": 116,
+        "distance_cm": 310.49,
+        "visited": 24,
+        "min_gap_cm": 24.88,
+        "last_sensed_pose_error_cm": 2.03,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 1,
+        "outside": 0
+      },
+      {
+        "seed": 8101,
+        "actions": {
+          "forward": 56,
+          "right": 39,
+          "stop": 1
+        },
+        "decisions": 96,
+        "distance_cm": 245.35,
+        "visited": 22,
+        "min_gap_cm": 34.02,
+        "last_sensed_pose_error_cm": 1.03,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8102,
+        "actions": {
+          "forward": 50,
+          "right": 37,
+          "stop": 1
+        },
+        "decisions": 88,
+        "distance_cm": 222.06,
+        "visited": 18,
+        "min_gap_cm": 30.66,
+        "last_sensed_pose_error_cm": 1.07,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8103,
+        "actions": {
+          "forward": 72,
+          "right": 37,
+          "stop": 1
+        },
+        "decisions": 110,
+        "distance_cm": 292.76,
+        "visited": 27,
+        "min_gap_cm": 34.02,
+        "last_sensed_pose_error_cm": 1.95,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8104,
+        "actions": {
+          "forward": 42,
+          "right": 7,
+          "left": 14,
+          "stop": 1
+        },
+        "decisions": 64,
+        "distance_cm": 171.12,
+        "visited": 12,
+        "min_gap_cm": 14.81,
+        "last_sensed_pose_error_cm": 4.17,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8105,
+        "actions": {
+          "forward": 100,
+          "right": 44
+        },
+        "decisions": 144,
+        "distance_cm": 394.93,
+        "visited": 33,
+        "min_gap_cm": 27.22,
+        "last_sensed_pose_error_cm": 4.05,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8106,
+        "actions": {
+          "forward": 55,
+          "right": 10,
+          "left": 20,
+          "stop": 1
+        },
+        "decisions": 86,
+        "distance_cm": 228.66,
+        "visited": 17,
+        "min_gap_cm": 9.49,
+        "last_sensed_pose_error_cm": 4.45,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8107,
+        "actions": {
+          "forward": 31,
+          "right": 31,
+          "stop": 1
+        },
+        "decisions": 63,
+        "distance_cm": 150.89,
+        "visited": 11,
+        "min_gap_cm": 35.56,
+        "last_sensed_pose_error_cm": 2.16,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8108,
+        "actions": {
+          "forward": 44,
+          "right": 36,
+          "stop": 1
+        },
+        "decisions": 81,
+        "distance_cm": 198.73,
+        "visited": 16,
+        "min_gap_cm": 23.42,
+        "last_sensed_pose_error_cm": 2.6,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8109,
+        "actions": {
+          "forward": 101,
+          "right": 43
+        },
+        "decisions": 144,
+        "distance_cm": 399.03,
+        "visited": 32,
+        "min_gap_cm": 27.97,
+        "last_sensed_pose_error_cm": 4.06,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8110,
+        "actions": {
+          "forward": 40,
+          "right": 30,
+          "stop": 1
+        },
+        "decisions": 71,
+        "distance_cm": 177.5,
+        "visited": 16,
+        "min_gap_cm": 30.82,
+        "last_sensed_pose_error_cm": 1.71,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8111,
+        "actions": {
+          "forward": 76,
+          "right": 32,
+          "left": 9,
+          "stop": 1
+        },
+        "decisions": 118,
+        "distance_cm": 312.1,
+        "visited": 26,
+        "min_gap_cm": 29.61,
+        "last_sensed_pose_error_cm": 3.63,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8112,
+        "actions": {
+          "forward": 43,
+          "right": 39,
+          "stop": 1
+        },
+        "decisions": 83,
+        "distance_cm": 202.11,
+        "visited": 18,
+        "min_gap_cm": 33.67,
+        "last_sensed_pose_error_cm": 0.87,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8113,
+        "actions": {
+          "forward": 57,
+          "right": 46,
+          "stop": 1
+        },
+        "decisions": 104,
+        "distance_cm": 259.87,
+        "visited": 20,
+        "min_gap_cm": 36.08,
+        "last_sensed_pose_error_cm": 3.34,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8114,
+        "actions": {
+          "forward": 89,
+          "left": 1,
+          "right": 49,
+          "stop": 1
+        },
+        "decisions": 140,
+        "distance_cm": 370.25,
+        "visited": 28,
+        "min_gap_cm": 20.14,
+        "last_sensed_pose_error_cm": 3.3,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8115,
+        "actions": {
+          "forward": 33,
+          "right": 31,
+          "stop": 1
+        },
+        "decisions": 65,
+        "distance_cm": 156.34,
+        "visited": 13,
+        "min_gap_cm": 33.55,
+        "last_sensed_pose_error_cm": 2.86,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      }
+    ],
+    "current_only": [
+      {
+        "seed": 8100,
+        "actions": {
+          "forward": 25,
+          "right": 13,
+          "left": 1,
+          "stop": 1
+        },
+        "decisions": 40,
+        "distance_cm": 103.67,
+        "visited": 8,
+        "min_gap_cm": 0.97,
+        "last_sensed_pose_error_cm": 3.2,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8101,
+        "actions": {
+          "forward": 44,
+          "right": 15,
+          "left": 1,
+          "stop": 1
+        },
+        "decisions": 61,
+        "distance_cm": 169.1,
+        "visited": 15,
+        "min_gap_cm": 4.95,
+        "last_sensed_pose_error_cm": 4.67,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8102,
+        "actions": {
+          "forward": 27,
+          "right": 3
+        },
+        "decisions": 30,
+        "distance_cm": 91.89,
+        "visited": 7,
+        "min_gap_cm": -0.06,
+        "last_sensed_pose_error_cm": 2.47,
+        "collision": true,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8103,
+        "actions": {
+          "forward": 48,
+          "right": 12,
+          "stop": 1
+        },
+        "decisions": 61,
+        "distance_cm": 175.35,
+        "visited": 15,
+        "min_gap_cm": 6.93,
+        "last_sensed_pose_error_cm": 5.14,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8104,
+        "actions": {
+          "forward": 21,
+          "right": 3
+        },
+        "decisions": 24,
+        "distance_cm": 70.93,
+        "visited": 6,
+        "min_gap_cm": -0.09,
+        "last_sensed_pose_error_cm": 2.14,
+        "collision": true,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8105,
+        "actions": {
+          "forward": 12,
+          "right": 4,
+          "stop": 1
+        },
+        "decisions": 17,
+        "distance_cm": 45.24,
+        "visited": 5,
+        "min_gap_cm": 21.58,
+        "last_sensed_pose_error_cm": 1.29,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8106,
+        "actions": {
+          "forward": 118,
+          "right": 26
+        },
+        "decisions": 144,
+        "distance_cm": 427.59,
+        "visited": 37,
+        "min_gap_cm": 2.46,
+        "last_sensed_pose_error_cm": 4.8,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8107,
+        "actions": {
+          "forward": 13,
+          "right": 6,
+          "stop": 1
+        },
+        "decisions": 20,
+        "distance_cm": 52.42,
+        "visited": 4,
+        "min_gap_cm": 15.21,
+        "last_sensed_pose_error_cm": 1.53,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8108,
+        "actions": {
+          "forward": 36,
+          "right": 16,
+          "stop": 1
+        },
+        "decisions": 53,
+        "distance_cm": 142.48,
+        "visited": 13,
+        "min_gap_cm": 10.34,
+        "last_sensed_pose_error_cm": 3.87,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8109,
+        "actions": {
+          "forward": 105,
+          "right": 28,
+          "left": 2,
+          "stop": 1
+        },
+        "decisions": 136,
+        "distance_cm": 390.2,
+        "visited": 27,
+        "min_gap_cm": 3.31,
+        "last_sensed_pose_error_cm": 2.1,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8110,
+        "actions": {
+          "forward": 27,
+          "right": 3
+        },
+        "decisions": 30,
+        "distance_cm": 90.23,
+        "visited": 8,
+        "min_gap_cm": -0.1,
+        "last_sensed_pose_error_cm": 2.68,
+        "collision": true,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8111,
+        "actions": {
+          "forward": 15,
+          "right": 4,
+          "stop": 1
+        },
+        "decisions": 20,
+        "distance_cm": 55.19,
+        "visited": 6,
+        "min_gap_cm": 22.3,
+        "last_sensed_pose_error_cm": 1.57,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8112,
+        "actions": {
+          "forward": 48,
+          "right": 9,
+          "stop": 1
+        },
+        "decisions": 58,
+        "distance_cm": 171.83,
+        "visited": 17,
+        "min_gap_cm": 5.46,
+        "last_sensed_pose_error_cm": 4.62,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8113,
+        "actions": {
+          "forward": 114,
+          "right": 29,
+          "left": 1
+        },
+        "decisions": 144,
+        "distance_cm": 420.15,
+        "visited": 35,
+        "min_gap_cm": 3.0,
+        "last_sensed_pose_error_cm": 5.3,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8114,
+        "actions": {
+          "forward": 119,
+          "left": 1,
+          "right": 24
+        },
+        "decisions": 144,
+        "distance_cm": 429.37,
+        "visited": 35,
+        "min_gap_cm": 5.08,
+        "last_sensed_pose_error_cm": 3.14,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8115,
+        "actions": {
+          "forward": 20,
+          "right": 6
+        },
+        "decisions": 26,
+        "distance_cm": 73.17,
+        "visited": 8,
+        "min_gap_cm": -0.3,
+        "last_sensed_pose_error_cm": 2.16,
+        "collision": true,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      }
+    ],
+    "distance_rule": [
+      {
+        "seed": 8100,
+        "actions": {
+          "forward": 35,
+          "right": 14
+        },
+        "decisions": 49,
+        "distance_cm": 134.1,
+        "visited": 9,
+        "min_gap_cm": -0.19,
+        "last_sensed_pose_error_cm": 3.55,
+        "collision": true,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8101,
+        "actions": {
+          "forward": 41,
+          "right": 13,
+          "stop": 1
+        },
+        "decisions": 55,
+        "distance_cm": 155.29,
+        "visited": 14,
+        "min_gap_cm": 4.98,
+        "last_sensed_pose_error_cm": 4.09,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8102,
+        "actions": {
+          "forward": 27,
+          "right": 3
+        },
+        "decisions": 30,
+        "distance_cm": 91.89,
+        "visited": 7,
+        "min_gap_cm": -0.06,
+        "last_sensed_pose_error_cm": 2.47,
+        "collision": true,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8103,
+        "actions": {
+          "forward": 49,
+          "right": 17,
+          "stop": 1
+        },
+        "decisions": 67,
+        "distance_cm": 186.45,
+        "visited": 17,
+        "min_gap_cm": 6.93,
+        "last_sensed_pose_error_cm": 5.13,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8104,
+        "actions": {
+          "forward": 21,
+          "right": 3
+        },
+        "decisions": 24,
+        "distance_cm": 70.93,
+        "visited": 6,
+        "min_gap_cm": -0.09,
+        "last_sensed_pose_error_cm": 2.14,
+        "collision": true,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8105,
+        "actions": {
+          "forward": 12,
+          "right": 4,
+          "stop": 1
+        },
+        "decisions": 17,
+        "distance_cm": 45.24,
+        "visited": 5,
+        "min_gap_cm": 21.58,
+        "last_sensed_pose_error_cm": 1.29,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8106,
+        "actions": {
+          "forward": 118,
+          "right": 26
+        },
+        "decisions": 144,
+        "distance_cm": 427.59,
+        "visited": 37,
+        "min_gap_cm": 2.46,
+        "last_sensed_pose_error_cm": 4.8,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8107,
+        "actions": {
+          "forward": 13,
+          "right": 6,
+          "stop": 1
+        },
+        "decisions": 20,
+        "distance_cm": 52.42,
+        "visited": 4,
+        "min_gap_cm": 15.21,
+        "last_sensed_pose_error_cm": 1.53,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8108,
+        "actions": {
+          "forward": 41,
+          "right": 12,
+          "stop": 1
+        },
+        "decisions": 54,
+        "distance_cm": 152.77,
+        "visited": 12,
+        "min_gap_cm": 5.48,
+        "last_sensed_pose_error_cm": 4.93,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8109,
+        "actions": {
+          "forward": 98,
+          "right": 24,
+          "stop": 1
+        },
+        "decisions": 123,
+        "distance_cm": 357.46,
+        "visited": 26,
+        "min_gap_cm": 5.17,
+        "last_sensed_pose_error_cm": 2.36,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8110,
+        "actions": {
+          "forward": 27,
+          "right": 3
+        },
+        "decisions": 30,
+        "distance_cm": 90.23,
+        "visited": 8,
+        "min_gap_cm": -0.1,
+        "last_sensed_pose_error_cm": 2.68,
+        "collision": true,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8111,
+        "actions": {
+          "forward": 15,
+          "right": 4,
+          "stop": 1
+        },
+        "decisions": 20,
+        "distance_cm": 55.19,
+        "visited": 6,
+        "min_gap_cm": 22.3,
+        "last_sensed_pose_error_cm": 1.57,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8112,
+        "actions": {
+          "forward": 48,
+          "right": 9,
+          "stop": 1
+        },
+        "decisions": 58,
+        "distance_cm": 171.83,
+        "visited": 17,
+        "min_gap_cm": 5.46,
+        "last_sensed_pose_error_cm": 4.62,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8113,
+        "actions": {
+          "forward": 114,
+          "right": 30
+        },
+        "decisions": 144,
+        "distance_cm": 420.44,
+        "visited": 38,
+        "min_gap_cm": 3.0,
+        "last_sensed_pose_error_cm": 5.81,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8114,
+        "actions": {
+          "forward": 47,
+          "right": 10,
+          "stop": 1
+        },
+        "decisions": 58,
+        "distance_cm": 170.51,
+        "visited": 16,
+        "min_gap_cm": 2.95,
+        "last_sensed_pose_error_cm": 4.95,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8115,
+        "actions": {
+          "forward": 20,
+          "right": 6
+        },
+        "decisions": 26,
+        "distance_cm": 73.17,
+        "visited": 8,
+        "min_gap_cm": -0.3,
+        "last_sensed_pose_error_cm": 2.16,
+        "collision": true,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      }
+    ],
+    "one_pulse": [
+      {
+        "seed": 8200,
+        "actions": {
+          "forward": 158,
+          "right": 82
+        },
+        "decisions": 240,
+        "distance_cm": 108.33,
+        "visited": 10,
+        "min_gap_cm": 19.07,
+        "last_sensed_pose_error_cm": 2.63,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8201,
+        "actions": {
+          "forward": 145,
+          "left": 3,
+          "right": 92
+        },
+        "decisions": 240,
+        "distance_cm": 103.26,
+        "visited": 10,
+        "min_gap_cm": 18.02,
+        "last_sensed_pose_error_cm": 1.91,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8202,
+        "actions": {
+          "forward": 207,
+          "right": 33
+        },
+        "decisions": 240,
+        "distance_cm": 120.19,
+        "visited": 12,
+        "min_gap_cm": 21.4,
+        "last_sensed_pose_error_cm": 4.01,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8203,
+        "actions": {
+          "forward": 185,
+          "right": 50,
+          "left": 5
+        },
+        "decisions": 240,
+        "distance_cm": 115.45,
+        "visited": 12,
+        "min_gap_cm": 29.01,
+        "last_sensed_pose_error_cm": 3.34,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8204,
+        "actions": {
+          "forward": 185,
+          "left": 3,
+          "right": 52
+        },
+        "decisions": 240,
+        "distance_cm": 116.0,
+        "visited": 11,
+        "min_gap_cm": 14.27,
+        "last_sensed_pose_error_cm": 2.86,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8205,
+        "actions": {
+          "forward": 134,
+          "right": 27,
+          "left": 3,
+          "stop": 1
+        },
+        "decisions": 165,
+        "distance_cm": 82.28,
+        "visited": 8,
+        "min_gap_cm": 11.87,
+        "last_sensed_pose_error_cm": 2.68,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8206,
+        "actions": {
+          "forward": 152,
+          "left": 3,
+          "right": 85
+        },
+        "decisions": 240,
+        "distance_cm": 104.54,
+        "visited": 9,
+        "min_gap_cm": 22.26,
+        "last_sensed_pose_error_cm": 2.71,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      },
+      {
+        "seed": 8207,
+        "actions": {
+          "forward": 143,
+          "right": 97
+        },
+        "decisions": 240,
+        "distance_cm": 103.01,
+        "visited": 10,
+        "min_gap_cm": 17.4,
+        "last_sensed_pose_error_cm": 2.2,
+        "collision": false,
+        "refusals": 0,
+        "near_nonstop": 0,
+        "outside": 0
+      }
+    ]
+  }
+}

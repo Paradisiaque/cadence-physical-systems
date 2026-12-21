@@ -1,0 +1,251 @@
+{
+  "source": "Experiment 006 Bluetooth recording",
+  "offline": true,
+  "polls": 106,
+  "decisions": 18,
+  "responses": 17,
+  "observations": 142,
+  "minimum_poll": {
+    "seq": 27,
+    "elapsed_ms": 6060,
+    "cm": 56.47766
+  },
+  "recorded_actions": {
+    "forward": 14,
+    "left": 0,
+    "right": 3,
+    "stop": 1
+  },
+  "with_memory_actions": {
+    "forward": 17,
+    "left": 0,
+    "right": 1,
+    "stop": 0
+  },
+  "current_only_actions": {
+    "forward": 17,
+    "left": 0,
+    "right": 1,
+    "stop": 0
+  },
+  "memory_input_differences": 0,
+  "choice_differences": 0,
+  "hit_cells": 3,
+  "current_only_cells": 2,
+  "outside": 0,
+  "end_pose": [
+    0.45548601278650214,
+    9.631155574629622,
+    8.408156700000001
+  ],
+  "reference_pose": [
+    0.45548601278650214,
+    9.631155574629622,
+    8.408156700000001
+  ],
+  "position_difference_cm": 0.0,
+  "heading_difference_deg": 0.0,
+  "estimated_travel_cm": 9.65032820256557,
+  "comparisons": [
+    {
+      "seq": 17,
+      "elapsed_ms": 3420,
+      "cm": 91.27148,
+      "recorded": "forward",
+      "with_memory": "forward",
+      "current_only": "forward",
+      "memory_input_differs": false,
+      "hit_cells": 2,
+      "current_only_cells": 2
+    },
+    {
+      "seq": 22,
+      "elapsed_ms": 4830,
+      "cm": 90.77319,
+      "recorded": "stop",
+      "with_memory": "forward",
+      "current_only": "forward",
+      "memory_input_differs": false,
+      "hit_cells": 2,
+      "current_only_cells": 2
+    },
+    {
+      "seq": 27,
+      "elapsed_ms": 6060,
+      "cm": 56.47766,
+      "recorded": "forward",
+      "with_memory": "right",
+      "current_only": "right",
+      "memory_input_differs": false,
+      "hit_cells": 3,
+      "current_only_cells": 1
+    },
+    {
+      "seq": 32,
+      "elapsed_ms": 7500,
+      "cm": 90.12028,
+      "recorded": "forward",
+      "with_memory": "forward",
+      "current_only": "forward",
+      "memory_input_differs": false,
+      "hit_cells": 3,
+      "current_only_cells": 2
+    },
+    {
+      "seq": 37,
+      "elapsed_ms": 8910,
+      "cm": 89.39862,
+      "recorded": "forward",
+      "with_memory": "forward",
+      "current_only": "forward",
+      "memory_input_differs": false,
+      "hit_cells": 3,
+      "current_only_cells": 2
+    },
+    {
+      "seq": 42,
+      "elapsed_ms": 10290,
+      "cm": 88.40206,
+      "recorded": "forward",
+      "with_memory": "forward",
+      "current_only": "forward",
+      "memory_input_differs": false,
+      "hit_cells": 3,
+      "current_only_cells": 2
+    },
+    {
+      "seq": 47,
+      "elapsed_ms": 11731,
+      "cm": 88.16151,
+      "recorded": "forward",
+      "with_memory": "forward",
+      "current_only": "forward",
+      "memory_input_differs": false,
+      "hit_cells": 3,
+      "current_only_cells": 2
+    },
+    {
+      "seq": 52,
+      "elapsed_ms": 13200,
+      "cm": 87.43987,
+      "recorded": "forward",
+      "with_memory": "forward",
+      "current_only": "forward",
+      "memory_input_differs": false,
+      "hit_cells": 3,
+      "current_only_cells": 2
+    },
+    {
+      "seq": 57,
+      "elapsed_ms": 14610,
+      "cm": 86.52921,
+      "recorded": "right",
+      "with_memory": "forward",
+      "current_only": "forward",
+      "memory_input_differs": false,
+      "hit_cells": 3,
+      "current_only_cells": 2
+    },
+    {
+      "seq": 62,
+      "elapsed_ms": 16080,
+      "cm": 86.61512,
+      "recorded": "right",
+      "with_memory": "forward",
+      "current_only": "forward",
+      "memory_input_differs": false,
+      "hit_cells": 4,
+      "current_only_cells": 3
+    },
+    {
+      "seq": 67,
+      "elapsed_ms": 17520,
+      "cm": 85.97938,
+      "recorded": "forward",
+      "with_memory": "forward",
+      "current_only": "forward",
+      "memory_input_differs": false,
+      "hit_cells": 4,
+      "current_only_cells": 3
+    },
+    {
+      "seq": 72,
+      "elapsed_ms": 18961,
+      "cm": 85.27491,
+      "recorded": "forward",
+      "with_memory": "forward",
+      "current_only": "forward",
+      "memory_input_differs": false,
+      "hit_cells": 3,
+      "current_only_cells": 2
+    },
+    {
+      "seq": 77,
+      "elapsed_ms": 20491,
+      "cm": 84.62199,
+      "recorded": "forward",
+      "with_memory": "forward",
+      "current_only": "forward",
+      "memory_input_differs": false,
+      "hit_cells": 3,
+      "current_only_cells": 2
+    },
+    {
+      "seq": 82,
+      "elapsed_ms": 22050,
+      "cm": 84.00343,
+      "recorded": "forward",
+      "with_memory": "forward",
+      "current_only": "forward",
+      "memory_input_differs": false,
+      "hit_cells": 3,
+      "current_only_cells": 2
+    },
+    {
+      "seq": 87,
+      "elapsed_ms": 23491,
+      "cm": 83.41924,
+      "recorded": "forward",
+      "with_memory": "forward",
+      "current_only": "forward",
+      "memory_input_differs": false,
+      "hit_cells": 3,
+      "current_only_cells": 2
+    },
+    {
+      "seq": 91,
+      "elapsed_ms": 24930,
+      "cm": 82.74914,
+      "recorded": "forward",
+      "with_memory": "forward",
+      "current_only": "forward",
+      "memory_input_differs": false,
+      "hit_cells": 3,
+      "current_only_cells": 2
+    },
+    {
+      "seq": 96,
+      "elapsed_ms": 26430,
+      "cm": 82.23367,
+      "recorded": "forward",
+      "with_memory": "forward",
+      "current_only": "forward",
+      "memory_input_differs": false,
+      "hit_cells": 3,
+      "current_only_cells": 2
+    },
+    {
+      "seq": 101,
+      "elapsed_ms": 27871,
+      "cm": 81.61512,
+      "recorded": "right",
+      "with_memory": "forward",
+      "current_only": "forward",
+      "memory_input_differs": false,
+      "hit_cells": 3,
+      "current_only_cells": 2
+    }
+  ],
+  "units": "Pose is x right and y forward in cm, then clockwise degrees from the initial heading.",
+  "interpretation": "Current-only clears the sheet before every reading. Both policies follow the recorded inputs. The reference uses the same encoders and IMU. Agreement checks reconstruction only. Proposed actions were never sent."
+}

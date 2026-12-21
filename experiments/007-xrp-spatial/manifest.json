@@ -1,0 +1,17 @@
+{
+  "README.md": "87cd1f0dd96701d12fb387b4c79f265f79d309e7f8ff2b604c39e26aef4574c1",
+  "cadence_xrp/__init__.py": "0efed1f60c39f1d0a1c7424b1ecb1872dfc6171f9b81bbba09e3018ca13b1a1c",
+  "cadence_xrp/spatial.py": "f52f48ed932cb373d86fbf3b04e1a56717a7830e9c9cd01f27cce02ea48bb363",
+  "replay.html": "5e832d34ff8acb72d4159c14dcd930e06d85ec45de21f5a3c82d9a8161519768",
+  "report.json": "ccfaf2b74f4009b3ffbfb952a6bd2a02ac176097dfdde0efc911de582ba3ff6f",
+  "shadow.json": "d9f90e5720c293daea2f5de6deeaa6e4a95386f1fac10b3658abafe8ac08eccd",
+  "spatial_experiment.py": "355442bfec196ff16e2178f069941c401b04a290d8263005e4d5da8f215f6c1b",
+  "spatial_nursery.py": "ce2c4ef5c1d493b47f5f21e21d4d5333301259288307386f1fb1db9fec21658b",
+  "spatial_room.py": "f33a51883f9fb2c9540add8df11bb2dc158bc69826c9f584fe5c314c8946c387",
+  "spatial_shadow.py": "6b60e032641520c940561efb5ef75ef210983eb796ed8be99c7aab2924cd671e",
+  "spatial_view.py": "8e8e90bf912dca2235ae1fc88c84dcb2f5848d77e9ab6cc25775c35dc6a4c482",
+  "test_evidence.py": "37ec0d254602b06f173781978222d3bb9eb90b72daa528aec68fff9fbab8ed78",
+  "test_spatial.py": "cc738a58a7d1d2643dc0fc1093ce6a8266d4aec4437359f31ff841d21a6efff9",
+  "test_spatial_room.py": "9987f7c4ddb43e2bdfc6e4e94dce1bbe6ab4dc4eaef67f305f0f645d37b391a0",
+  "trajectory.json": "7d7a1611108633b75ebee3ff9bf73014753fd68ed5791a7c4787be017a507c7e"
+}
