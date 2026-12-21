@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="780" viewBox="0 0 1100 780">
+<title>XRP sonar survey · Simulation · seed 12</title>
+<desc>Estimated route and sonar returns. The initial direction is up. Blank space is unknown.</desc>
+<style>
+text {font-family:Inter,Helvetica,Arial,sans-serif; fill:#19333a; font-size:17px}
+.title {font-size:36px; font-weight:700} .label {font-size:13px; letter-spacing:1.8px; font-weight:700; fill:#49646b}
+.note {font-size:15px; fill:#49646b} .value {font-size:21px; font-weight:600}
+</style>
+<rect width="1100" height="780" fill="#f8faf9"/>
+<text x="40" y="49" class="label">XRP  /  SONAR</text>
+<text x="40" y="92" class="title">Survey map</text>
+<text x="1060" y="49" text-anchor="end" class="label">SOURCE</text>
+<text x="1060" y="87" text-anchor="end" class="value">Simulation · seed 12</text>
+<rect x="40" y="120" width="708" height="576" fill="#edf2f2"/>
+<g stroke="#dbe5e5">
+<path d="M156.49 120v576"/>
+<path d="M275.30 120v576"/>
+<path d="M394.10 120v576"/>
+<path d="M512.91 120v576"/>
+<path d="M631.71 120v576"/>
+<path d="M40 176.78h708"/>
+<path d="M40 295.58h708"/>
+<path d="M40 414.39h708"/>
+<path d="M40 533.19h708"/>
+<path d="M40 652.00h708"/>
+</g><g fill="#2069ac" opacity=".85">
+<circle cx="394.10" cy="164.94" r="3.8"/>
+<circle cx="352.78" cy="164.00" r="3.8"/>
+<circle cx="309.56" cy="164.78" r="3.8"/>
+<circle cx="266.52" cy="165.34" r="3.8"/>
+<circle cx="220.51" cy="165.80" r="3.8"/>
+<circle cx="172.59" cy="165.80" r="3.8"/>
+<circle cx="133.06" cy="187.87" r="3.8"/>
+<circle cx="132.03" cy="262.30" r="3.8"/>
+<circle cx="132.84" cy="323.41" r="3.8"/>
+<circle cx="132.41" cy="325.07" r="3.8"/>
+<circle cx="133.05" cy="323.46" r="3.8"/>
+<circle cx="131.85" cy="322.64" r="3.8"/>
+<circle cx="133.01" cy="321.64" r="3.8"/>
+<circle cx="132.41" cy="321.01" r="3.8"/>
+<circle cx="132.90" cy="266.82" r="3.8"/>
+<circle cx="133.46" cy="196.67" r="3.8"/>
+<circle cx="161.19" cy="164.58" r="3.8"/>
+<circle cx="202.55" cy="164.90" r="3.8"/>
+<circle cx="240.22" cy="165.65" r="3.8"/>
+<circle cx="276.83" cy="165.46" r="3.8"/>
+<circle cx="313.37" cy="164.34" r="3.8"/>
+<circle cx="346.42" cy="164.02" r="3.8"/>
+<circle cx="381.20" cy="164.56" r="3.8"/>
+<circle cx="417.33" cy="164.92" r="3.8"/>
+<circle cx="452.19" cy="165.34" r="3.8"/>
+<circle cx="490.23" cy="164.38" r="3.8"/>
+<circle cx="527.48" cy="164.73" r="3.8"/>
+<circle cx="569.37" cy="164.59" r="3.8"/>
+<circle cx="613.86" cy="165.58" r="3.8"/>
+<circle cx="655.02" cy="176.76" r="3.8"/>
+<circle cx="655.91" cy="173.20" r="3.8"/>
+<circle cx="654.81" cy="174.20" r="3.8"/>
+<circle cx="655.72" cy="172.02" r="3.8"/>
+<circle cx="656.15" cy="173.48" r="3.8"/>
+<circle cx="655.91" cy="174.20" r="3.8"/>
+<circle cx="618.06" cy="165.47" r="3.8"/>
+<circle cx="576.45" cy="165.47" r="3.8"/>
+<circle cx="538.81" cy="164.95" r="3.8"/>
+<circle cx="505.07" cy="165.47" r="3.8"/>
+<circle cx="474.63" cy="165.50" r="3.8"/>
+<circle cx="446.40" cy="165.48" r="3.8"/>
+<circle cx="419.12" cy="164.56" r="3.8"/>
+<circle cx="391.37" cy="164.54" r="3.8"/>
+<circle cx="391.47" cy="164.56" r="3.8"/>
+<circle cx="391.23" cy="165.61" r="3.8"/>
+<circle cx="392.15" cy="164.91" r="3.8"/>
+<circle cx="391.66" cy="164.83" r="3.8"/>
+<circle cx="391.49" cy="164.68" r="3.8"/>
+<circle cx="392.28" cy="165.34" r="3.8"/>
+<circle cx="392.03" cy="164.63" r="3.8"/>
+<circle cx="391.58" cy="164.35" r="3.8"/>
+<circle cx="392.06" cy="164.87" r="3.8"/>
+<circle cx="392.55" cy="164.49" r="3.8"/>
+<circle cx="392.71" cy="164.27" r="3.8"/>
+<circle cx="393.15" cy="164.53" r="3.8"/>
+</g>
+<polyline points="394.10,652.00 393.93,648.08 393.42,644.10 392.58,640.27 391.34,636.34 389.81,632.63 387.91,628.98 385.80,625.67 383.30,622.40 378.19,616.32 373.02,610.17 367.86,604.01 362.77,597.91 357.75,591.88 355.26,588.60 353.08,585.11 351.25,581.53 349.78,577.90 348.62,574.15 347.77,570.32 347.26,566.33 347.09,562.42 347.26,558.40 347.80,554.32 348.67,550.40 349.89,546.57 351.39,542.95 353.20,539.47 355.36,536.08 357.80,532.88 362.94,526.70 367.94,520.66 373.00,514.54 378.07,508.42 383.33,502.09 385.71,498.97 387.90,495.49 389.78,491.83 391.32,488.01 392.46,484.26 393.30,480.33 393.78,476.44 393.93,472.33 393.87,464.48 393.80,456.35 393.74,448.31 393.69,440.36 393.63,432.33 393.58,424.19 393.53,416.15 393.48,408.11 393.42,400.17 393.38,391.94 393.36,384.00 393.34,376.15" fill="none" stroke="#00796c" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="394.10" cy="652.00" r="7" fill="white" stroke="#00796c" stroke-width="3"/>
+<g transform="translate(393.34 376.15) rotate(359.948)">
+  <circle r="20" fill="#fff" fill-opacity=".72"/>
+  <path d="M0 -19 L12 12 L0 7 L-12 12 Z" fill="#db581f" stroke="white" stroke-width="2"/>
+</g>
+<path d="M40 729v9h118.81v-9" stroke="#19333a" fill="none" stroke-width="2"/>
+<text x="173.81" y="742">20 cm</text>
+<text x="748" y="742" class="note" text-anchor="end">Up is the initial direction</text>
+<text x="790" y="145" class="label">ESTIMATED POSE</text>
+<text x="790" y="192">X</text><text x="1060" y="192" text-anchor="end" class="value">-0.1 cm</text>
+<text x="790" y="236">Y</text><text x="1060" y="236" text-anchor="end" class="value">46.4 cm</text>
+<text x="790" y="280">Bearing</text><text x="1060" y="280" text-anchor="end" class="value">359.9°</text>
+<text x="790" y="311" class="note">Clockwise from the start</text>
+<path d="M790 342h270 M790 571h270" stroke="#cbd9d9"/>
+<text x="790" y="383" class="label">MAP KEY</text>
+<circle cx="803" cy="423" r="6" fill="white" stroke="#00796c" stroke-width="3"/>
+<text x="830" y="429">Start</text>
+<path d="M791 461h24" stroke="#00796c" stroke-width="4"/>
+<text x="830" y="467">Estimated route</text>
+<path d="M803 488l8 18-8-3-8 3Z" fill="#db581f"/>
+<text x="830" y="505">Latest pose</text>
+<circle cx="803" cy="537" r="4" fill="#2069ac"/>
+<text x="830" y="543">Sonar returns (55)</text>
+<text x="790" y="614" class="value">Blank space is unknown</text>
+<text x="790" y="647" class="note">Wheel slip, gyro drift and sensor</text>
+<text x="790" y="670" class="note">offset can shift these estimates.</text>
+</svg>
